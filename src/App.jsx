@@ -1,11 +1,12 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import {
   ShieldCheck, UserCheck, Star, MapPin, Wallet,
   CheckCircle2, Globe, Search, Clock, CalendarDays,
   Award, Users, ClipboardCheck, LayoutDashboard,
   Briefcase, X, LogOut, BadgeCheck,
   TrendingUp, AlertTriangle, Bell, ChevronRight,
-  Check, Menu
+  Check, Menu, MessageSquare, Send, Image as ImageIcon,
+  Mic, Square, Play, Pause
 } from 'lucide-react';
 
 const INITIAL_WORKERS = [
@@ -192,6 +193,9 @@ const getUpcomingDates = () => {
 
 const UPCOMING_DATES = getUpcomingDates();
 
+const formatTimeNow = () =>
+  new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
+
 export default function App() {
   const [authScreen, setAuthScreen] = useState('splash'); // splash | login
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -223,9 +227,27 @@ export default function App() {
 
   // Dual-way rating state
   const [customerRating, setCustomerRating] = useState({ score: 4.9, count: 14 });
-  const [ratingTarget, setRatingTarget] = useState(null); // { bookingId, type: 'customerToWorker' | 'workerToCustomer', name, workerId }
+  const [ratingTarget, setRatingTarget] = useState(null);
   const [ratingStars, setRatingStars] = useState(5);
   const [ratingComment, setRatingComment] = useState('');
+
+  // Direct Chatbox state (Text, Image, Voice — No AI Translator)
+  const [chatWorker, setChatWorker] = useState(null);
+  const [chatSender, setChatSender] = useState('customer'); // 'customer' | 'worker'
+  const [chatInput, setChatInput] = useState('');
+  const [isRecording, setIsRecording] = useState(false);
+  const [recordingSeconds, setRecordingSeconds] = useState(0);
+  const [playingVoiceId, setPlayingVoiceId] = useState(null);
+  const [messagesByWorker, setMessagesByWorker] = useState({
+    2: [
+      { id: 1, sender: 'worker', type: 'text', text: 'Namaste! Please share a photo of the switchboard if possible.', time: '10:15 AM' },
+      { id: 2, sender: 'customer', type: 'text', text: 'Sure, sending a photo and voice note in a moment.', time: '10:16 AM' }
+    ]
+  });
+
+  const fileInputRef = useRef(null);
+  const recordTimerRef = useRef(null);
+  const chatEndRef = useRef(null);
 
   const [checklist, setChecklist] = useState({
     skill: 8,
@@ -234,9 +256,104 @@ export default function App() {
     professionalism: 9
   });
 
+  useEffect(() => {
+    if (chatWorker && chatEndRef.current) {
+      chatEndRef.current.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, [chatWorker, messagesByWorker]);
+
+  useEffect(() => {
+    return () => {
+      if (recordTimerRef.current) clearInterval(recordTimerRef.current);
+    };
+  }, []);
+
   const showToast = (msg) => {
     setToast(msg);
     setTimeout(() => setToast(''), 3000);
+  };
+
+  const openChat = (worker, asSender = 'customer') => {
+    setChatSender(asSender);
+    setChatWorker(worker);
+    if (!messagesByWorker[worker.id]) {
+      setMessagesByWorker((prev) => ({
+        ...prev,
+        [worker.id]: [
+          {
+            id: Date.now(),
+            sender: 'worker',
+            type: 'text',
+            text: `Hello! I am ${worker.name} (${worker.trade}). You can message, send a photo, or send a voice note here.`,
+            time: formatTimeNow()
+          }
+        ]
+      }));
+    }
+  };
+
+  const appendMessage = (workerId, msgObj) => {
+    setMessagesByWorker((prev) => ({
+      ...prev,
+      [workerId]: [...(prev[workerId] || []), { id: Date.now() + Math.random(), time: formatTimeNow(), ...msgObj }]
+    }));
+  };
+
+  const handleSendText = (e) => {
+    e.preventDefault();
+    if (!chatWorker || !chatInput.trim()) return;
+    appendMessage(chatWorker.id, {
+      sender: chatSender,
+      type: 'text',
+      text: chatInput.trim()
+    });
+    setChatInput('');
+  };
+
+  const handleImagePick = (e) => {
+    const file = e.target.files?.[0];
+    if (!file || !chatWorker) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      appendMessage(chatWorker.id, {
+        sender: chatSender,
+        type: 'image',
+        imageUrl: reader.result,
+        fileName: file.name
+      });
+    };
+    reader.readAsDataURL(file);
+    e.target.value = '';
+  };
+
+  const toggleVoiceRecording = () => {
+    if (!chatWorker) return;
+    if (!isRecording) {
+      setIsRecording(true);
+      setRecordingSeconds(0);
+      recordTimerRef.current = setInterval(() => {
+        setRecordingSeconds((s) => s + 1);
+      }, 1000);
+    } else {
+      clearInterval(recordTimerRef.current);
+      const duration = Math.max(1, recordingSeconds);
+      setIsRecording(false);
+      setRecordingSeconds(0);
+      appendMessage(chatWorker.id, {
+        sender: chatSender,
+        type: 'voice',
+        duration: `0:${duration < 10 ? '0' : ''}${duration}`
+      });
+    }
+  };
+
+  const togglePlayVoice = (msgId) => {
+    if (playingVoiceId === msgId) {
+      setPlayingVoiceId(null);
+    } else {
+      setPlayingVoiceId(msgId);
+      setTimeout(() => setPlayingVoiceId(null), 2500);
+    }
   };
 
   const isSlotBooked = (workerId, dateId, slot) => {
@@ -460,7 +577,7 @@ export default function App() {
           </div>
 
           <div className="relative z-10 text-center text-[11px] text-emerald-200/80">
-            88% Direct to Workers • Dual-Way Trust Ratings
+            88% Direct to Workers • Direct Text, Photo & Voice Chat
           </div>
         </div>
       </div>
@@ -570,7 +687,7 @@ export default function App() {
               Thanks, your booking has been confirmed.
             </h3>
             <p className="text-xs text-slate-500 leading-relaxed">
-              Your ITI-verified professional is scheduled. After the job, both you and the worker can rate each other.
+              Your ITI-verified professional is scheduled. You can message, send photos, or send a voice note directly before the visit.
             </p>
           </div>
 
@@ -612,6 +729,16 @@ export default function App() {
           <div className="mt-auto space-y-2 pt-4">
             <button
               onClick={() => {
+                const w = workers.find((x) => x.id === confirmedBooking.workerId);
+                setConfirmedBooking(null);
+                if (w) openChat(w, 'customer');
+              }}
+              className="w-full bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold py-3 rounded-xl text-xs hover:bg-emerald-100 transition flex items-center justify-center gap-1.5"
+            >
+              <MessageSquare className="w-4 h-4" /> Chat / Send Photo or Voice Note
+            </button>
+            <button
+              onClick={() => {
                 const target = {
                   bookingId: confirmedBooking.id,
                   workerId: confirmedBooking.workerId,
@@ -621,7 +748,7 @@ export default function App() {
                 setConfirmedBooking(null);
                 setRatingTarget(target);
               }}
-              className="w-full bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold py-3 rounded-xl text-xs hover:bg-emerald-100 transition"
+              className="w-full bg-white border border-slate-200 text-slate-700 font-bold py-3 rounded-xl text-xs hover:bg-slate-50 transition"
             >
               ★ Rate {confirmedBooking.name}
             </button>
@@ -849,18 +976,24 @@ export default function App() {
                             <div className="flex flex-wrap items-center gap-1.5">
                               {renderBadge(worker.level)}
                             </div>
-                            <div className="flex items-center gap-3">
+                            <div className="flex items-center gap-2.5">
+                              <button
+                                onClick={() => openChat(worker, 'customer')}
+                                className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg hover:bg-emerald-100 transition"
+                              >
+                                <MessageSquare className="w-3.5 h-3.5" /> Chat
+                              </button>
                               <button
                                 onClick={() => setProfileWorker(worker)}
                                 className="text-xs font-semibold text-slate-600 hover:text-emerald-700"
                               >
-                                Profile & Reviews
+                                Profile
                               </button>
                               <button
                                 onClick={() => openBookingModal(worker)}
                                 className="text-xs font-bold text-emerald-700 hover:text-emerald-900 inline-flex items-center gap-0.5"
                               >
-                                Book Slot <ChevronRight className="w-3.5 h-3.5" />
+                                Book <ChevronRight className="w-3.5 h-3.5" />
                               </button>
                             </div>
                           </div>
@@ -909,7 +1042,15 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Rate Household (Mutual Trust) */}
+              {/* Open Chat as Worker */}
+              <button
+                onClick={() => openChat(activeWorker, 'worker')}
+                className="w-full bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 text-emerald-900 font-bold py-3 rounded-xl text-xs flex items-center justify-center gap-2 transition"
+              >
+                <MessageSquare className="w-4 h-4 text-emerald-700" /> Open Household Chat (Reply with Text / Photo / Voice)
+              </button>
+
+              {/* Rate Household */}
               {recentBookings.length > 0 && (
                 <div className="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm space-y-2.5">
                   <h3 className="text-xs font-extrabold text-slate-900 uppercase tracking-wide">Rate Household (Mutual Trust)</h3>
@@ -1094,6 +1235,198 @@ export default function App() {
           })}
         </nav>
 
+        {/* Direct Chatbox Modal (Text, Image, Voice — No AI Translator) */}
+        {chatWorker && (
+          <div className="fixed inset-0 bg-emerald-950/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 z-50">
+            <div className="bg-white w-full max-w-md h-[88vh] sm:h-[640px] sm:rounded-3xl rounded-t-3xl flex flex-col shadow-2xl overflow-hidden">
+              {/* Chat Header */}
+              <div className="bg-emerald-800 text-white px-4 py-3.5 flex items-center justify-between">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="w-9 h-9 rounded-full bg-emerald-600 flex items-center justify-center font-bold text-xs shrink-0">
+                    {chatWorker.initials}
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="font-bold text-sm truncate">{chatWorker.name}</h3>
+                    <p className="text-[10px] text-emerald-200 truncate">
+                      {chatWorker.trade} • Direct Chat (No auto-translation)
+                    </p>
+                  </div>
+                </div>
+                <button
+                  onClick={() => {
+                    if (isRecording) {
+                      clearInterval(recordTimerRef.current);
+                      setIsRecording(false);
+                      setRecordingSeconds(0);
+                    }
+                    setChatWorker(null);
+                  }}
+                  className="p-1.5 rounded-full bg-emerald-700 hover:bg-emerald-600 text-white"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              {/* Demo Sender Toggle (Household <-> Worker) */}
+              <div className="bg-emerald-50 border-b border-emerald-100 px-4 py-2 flex items-center justify-between text-[11px]">
+                <span className="font-semibold text-emerald-900">Send message as:</span>
+                <div className="flex bg-white border border-emerald-200 rounded-lg p-0.5">
+                  <button
+                    type="button"
+                    onClick={() => setChatSender('customer')}
+                    className={`px-2.5 py-1 rounded-md font-bold transition ${
+                      chatSender === 'customer' ? 'bg-emerald-700 text-white' : 'text-slate-600'
+                    }`}
+                  >
+                    Household
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setChatSender('worker')}
+                    className={`px-2.5 py-1 rounded-md font-bold transition ${
+                      chatSender === 'worker' ? 'bg-emerald-700 text-white' : 'text-slate-600'
+                    }`}
+                  >
+                    Worker
+                  </button>
+                </div>
+              </div>
+
+              {/* Messages Area */}
+              <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50">
+                {(messagesByWorker[chatWorker.id] || []).map((msg) => {
+                  const isMine = msg.sender === chatSender;
+                  return (
+                    <div key={msg.id} className={`flex flex-col ${isMine ? 'items-end' : 'items-start'}`}>
+                      <span className="text-[9px] font-bold text-slate-400 mb-0.5 px-1">
+                        {msg.sender === 'customer' ? 'Household' : chatWorker.name}
+                      </span>
+                      <div
+                        className={`max-w-[80%] rounded-2xl px-3.5 py-2.5 text-xs shadow-sm ${
+                          isMine
+                            ? 'bg-emerald-700 text-white rounded-br-sm'
+                            : 'bg-white text-slate-800 border border-slate-100 rounded-bl-sm'
+                        }`}
+                      >
+                        {msg.type === 'text' && <p className="leading-relaxed">{msg.text}</p>}
+
+                        {msg.type === 'image' && (
+                          <div className="space-y-1">
+                            <img
+                              src={msg.imageUrl}
+                              alt={msg.fileName || 'Sent attachment'}
+                              className="rounded-xl max-h-48 w-full object-cover border border-black/10"
+                            />
+                            {msg.fileName && (
+                              <p className={`text-[10px] truncate ${isMine ? 'text-emerald-100' : 'text-slate-400'}`}>
+                                {msg.fileName}
+                              </p>
+                            )}
+                          </div>
+                        )}
+
+                        {msg.type === 'voice' && (
+                          <button
+                            type="button"
+                            onClick={() => togglePlayVoice(msg.id)}
+                            className="flex items-center gap-2.5 min-w-[160px]"
+                          >
+                            <div
+                              className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 ${
+                                isMine ? 'bg-white text-emerald-800' : 'bg-emerald-100 text-emerald-800'
+                              }`}
+                            >
+                              {playingVoiceId === msg.id ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 ml-0.5" />}
+                            </div>
+                            <div className="flex items-center gap-0.5 flex-1">
+                              {[10, 16, 8, 18, 12, 14, 9, 17, 11].map((h, i) => (
+                                <span
+                                  key={i}
+                                  className={`w-1 rounded-full ${isMine ? 'bg-emerald-200' : 'bg-emerald-600/60'} ${
+                                    playingVoiceId === msg.id ? 'animate-pulse' : ''
+                                  }`}
+                                  style={{ height: `${h}px` }}
+                                />
+                              ))}
+                            </div>
+                            <span className={`text-[10px] font-bold ${isMine ? 'text-emerald-100' : 'text-slate-500'}`}>
+                              {msg.duration}
+                            </span>
+                          </button>
+                        )}
+                      </div>
+                      <span className="text-[9px] text-slate-400 mt-0.5 px-1">{msg.time}</span>
+                    </div>
+                  );
+                })}
+                <div ref={chatEndRef} />
+              </div>
+
+              {/* Hidden Image File Input */}
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*"
+                onChange={handleImagePick}
+                className="hidden"
+              />
+
+              {/* Input Composer (Image + Textbox + Voice + Send) */}
+              <form onSubmit={handleSendText} className="p-3 bg-white border-t border-slate-100 flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="p-2.5 rounded-full bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition shrink-0"
+                  title="Send Image"
+                >
+                  <ImageIcon className="w-4 h-4" />
+                </button>
+
+                {isRecording ? (
+                  <div className="flex-1 bg-red-50 border border-red-200 text-red-700 rounded-full px-4 py-2 text-xs font-bold flex items-center justify-between">
+                    <span className="flex items-center gap-2">
+                      <span className="w-2 h-2 rounded-full bg-red-600 animate-pulse" />
+                      Recording voice note...
+                    </span>
+                    <span>0:{recordingSeconds < 10 ? '0' : ''}{recordingSeconds}</span>
+                  </div>
+                ) : (
+                  <input
+                    type="text"
+                    value={chatInput}
+                    onChange={(e) => setChatInput(e.target.value)}
+                    placeholder="Type a message..."
+                    className="flex-1 bg-slate-100 rounded-full px-4 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                  />
+                )}
+
+                {chatInput.trim() && !isRecording ? (
+                  <button
+                    type="submit"
+                    className="p-2.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white transition shrink-0"
+                    title="Send Message"
+                  >
+                    <Send className="w-4 h-4" />
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={toggleVoiceRecording}
+                    className={`p-2.5 rounded-full transition shrink-0 ${
+                      isRecording
+                        ? 'bg-red-600 hover:bg-red-700 text-white'
+                        : 'bg-emerald-700 hover:bg-emerald-800 text-white'
+                    }`}
+                    title={isRecording ? 'Stop & Send Voice Note' : 'Record Voice Note'}
+                  >
+                    {isRecording ? <Square className="w-4 h-4 fill-white" /> : <Mic className="w-4 h-4" />}
+                  </button>
+                )}
+              </form>
+            </div>
+          </div>
+        )}
+
         {/* Worker Profile & Previous Reviews Modal */}
         {profileWorker && (
           <div className="fixed inset-0 bg-emerald-950/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-4 z-50">
@@ -1163,16 +1496,28 @@ export default function App() {
                 </div>
               </div>
 
-              <button
-                onClick={() => {
-                  const w = profileWorker;
-                  setProfileWorker(null);
-                  openBookingModal(w);
-                }}
-                className="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-xl text-sm shadow-md transition"
-              >
-                Book Slot • ₹{profileWorker.rate}
-              </button>
+              <div className="flex gap-2">
+                <button
+                  onClick={() => {
+                    const w = profileWorker;
+                    setProfileWorker(null);
+                    openChat(w, 'customer');
+                  }}
+                  className="flex-1 bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold py-3 rounded-xl text-xs hover:bg-emerald-100 transition flex items-center justify-center gap-1.5"
+                >
+                  <MessageSquare className="w-4 h-4" /> Message
+                </button>
+                <button
+                  onClick={() => {
+                    const w = profileWorker;
+                    setProfileWorker(null);
+                    openBookingModal(w);
+                  }}
+                  className="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-xl text-xs shadow-md transition"
+                >
+                  Book Slot • ₹{profileWorker.rate}
+                </button>
+              </div>
             </div>
           </div>
         )}
