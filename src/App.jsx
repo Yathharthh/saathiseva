@@ -14,7 +14,7 @@ const INITIAL_WORKERS = [
   { id: 4, name: "Vikram Yadav", initials: "VY", avatarBg: "bg-amber-600", trade: "Plumber", rate: 500, distance: "1.9 km", rating: 4.6, level: 2, itiId: "ITI-UP-2024-5532", matchScore: 89, jobsValue: 11200, completedJobs: 23 },
   { id: 5, name: "Sunita Devi", initials: "SD", avatarBg: "bg-teal-600", trade: "Cook", rate: 450, distance: "0.8 km", rating: 4.9, level: 2, itiId: "ITI-UP-2024-1190", matchScore: 96, jobsValue: 18500, completedJobs: 42 },
   { id: 6, name: "Meena Sharma", initials: "MS", avatarBg: "bg-emerald-600", trade: "Cleaner", rate: 350, distance: "0.5 km", rating: 4.8, level: 3, itiId: "ITI-UP-2023-2044", matchScore: 96, jobsValue: 26400, completedJobs: 68 },
-  { id: 7, name: "Ananya Joshi", initials: "AJ", avatarBg: "bg-violet-600", trade: "Tutor", rate: 500, distance: "1.1 km", rating: 4.9, level: 3, itiId: "B.Ed / ITI-CERT-771", matchScore: 97, jobsValue: 34200, completedJobs: 62 },
+  
   { id: 8, name: "Kavita Nair", initials: "KN", avatarBg: "bg-rose-600", trade: "Caregiver", rate: 700, distance: "1.3 km", rating: 4.9, level: 3, itiId: "ITI-HC-2023-903", matchScore: 97, jobsValue: 32400, completedJobs: 46 },
   { id: 9, name: "Ramesh Vishwakarma", initials: "RV", avatarBg: "bg-orange-600", trade: "Carpenter", rate: 550, distance: "1.6 km", rating: 4.8, level: 2, itiId: "ITI-UP-2024-6620", matchScore: 92, jobsValue: 15900, completedJobs: 31 },
   { id: 10, name: "Deepak Singh", initials: "DS", avatarBg: "bg-sky-600", trade: "AC & Appliance", rate: 650, distance: "2.3 km", rating: 4.9, level: 3, itiId: "ITI-UP-2022-3318", matchScore: 95, jobsValue: 29100, completedJobs: 54 }
@@ -26,7 +26,7 @@ const TRADES = [
   "Plumber",
   "Cook",
   "Cleaner",
-  "Tutor",
+  
   "Caregiver",
   "Carpenter",
   "AC & Appliance"
@@ -37,7 +37,7 @@ const CATEGORY_META = {
   Plumber: { emoji: "🔧", label: "Plumbers" },
   Cook: { emoji: "🍳", label: "Cooks & Kitchen Help" },
   Cleaner: { emoji: "🧹", label: "Home Cleaners" },
-  Tutor: { emoji: "📚", label: "Home Tutors" },
+  
   Caregiver: { emoji: "👵", label: "Caregivers" },
   Carpenter: { emoji: "🪚", label: "Carpenters" },
   "AC & Appliance": { emoji: "❄️", label: "AC & Appliance Repair" }
