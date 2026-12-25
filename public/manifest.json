@@ -1,0 +1,8 @@
+{
+  "name": "SaathiSeva Cooperative",
+  "short_name": "SaathiSeva",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0f766e"
+}
