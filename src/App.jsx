@@ -9,6 +9,47 @@ import {
   Mic, Square, Play, Pause
 } from 'lucide-react';
 
+const HardHatIcon = ({ color = '#16a34a', className = 'w-4 h-4' }) => (
+  <svg
+    viewBox="0 0 64 48"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+    aria-hidden="true"
+  >
+    {/* Inner suspension strap */}
+    <path
+      d="M24 33C28 40 42 42 49 36L47 32C41 36 31 35 28 31L24 33Z"
+      fill="#64748b"
+      stroke="#0f172a"
+      strokeWidth="2"
+      strokeLinejoin="round"
+    />
+    {/* Main dome */}
+    <path
+      d="M11 28C11 15 21 6 33 6C45 6 53 14 54 27L52 29L12 29L11 28Z"
+      fill={color}
+      stroke="#0f172a"
+      strokeWidth="2.5"
+      strokeLinejoin="round"
+    />
+    {/* Top ribs */}
+    <path d="M23 9C27 7.5 31 7 35 7.5" stroke="#0f172a" strokeWidth="2" strokeLinecap="round" />
+    <path d="M26 14C32 10 41 10 47 14" stroke="#0f172a" strokeWidth="2" strokeLinecap="round" />
+    <path d="M20 17C24 13 29 10 34 8" stroke="#0f172a" strokeWidth="2" strokeLinecap="round" />
+    {/* Brim */}
+    <path
+      d="M4 28C16 26 42 26 60 31C61 33 58 35 52 34C36 32 16 32 5 31C3 30.5 3 29 4 28Z"
+      fill={color}
+      stroke="#0f172a"
+      strokeWidth="2.5"
+      strokeLinejoin="round"
+    />
+    {/* Side badge clip */}
+    <rect x="29" y="21" width="9" height="6" rx="1.5" fill="#ffffff" stroke="#0f172a" strokeWidth="2" />
+  </svg>
+);
+
 const INITIAL_WORKERS = [
   // Electricians
   {
@@ -20,7 +61,7 @@ const INITIAL_WORKERS = [
     ]
   },
   {
-    id: 2, name: "Amit Verma", initials: "AV", trade: "Electrician", rate: 600, distance: "1.8 km", rating: 4.9, level: 2, itiId: "ITI-UP-2024-8821", matchScore: 95, jobsValue: 18400, completedJobs: 31,
+    id: 2, name: "Amit Verma", initials: "AV", trade: "Electrician", rate: 600, distance: "1.8 km", rating: 4.9, level: 4, itiId: "ITI-UP-2024-8821", matchScore: 95, jobsValue: 18400, completedJobs: 31,
     area: "Indirapuram, Ghaziabad", experience: "6 yrs exp", languages: "Hindi, English",
     reviews: [
       { user: "Ritu M.", area: "Vaishali Sec-4", rating: 5, text: "Fixed our MCB board quickly and explained everything clearly." },
@@ -54,7 +95,7 @@ const INITIAL_WORKERS = [
     ]
   },
   {
-    id: 6, name: "Pooja Gupta", initials: "PG", trade: "Cook", rate: 400, distance: "1.5 km", rating: 4.7, level: 2, itiId: "ITI-UP-2024-3012", matchScore: 90, jobsValue: 9600, completedJobs: 19,
+    id: 6, name: "Pooja Gupta", initials: "PG", trade: "Cook", rate: 400, distance: "1.5 km", rating: 4.7, level: 1, itiId: "ITI-UP-2024-3012", matchScore: 90, jobsValue: 9600, completedJobs: 19,
     area: "Indirapuram, Ghaziabad", experience: "4 yrs exp", languages: "Hindi",
     reviews: [
       { user: "Neha R.", area: "Indirapuram", rating: 5, text: "Makes delicious tiffin meals with less oil." },
@@ -105,7 +146,7 @@ const INITIAL_WORKERS = [
   },
   // Carpenters + Team
   {
-    id: 16, name: "Sharma & Vishwakarma", initials: "2C", trade: "Carpenter", rate: 1050, distance: "1.4 km", rating: 4.9, level: 3, itiId: "2x ITI Verified", isTeam: true, teamSize: 2, members: ["Ramesh Vishwakarma", "Manoj Sharma"], matchScore: 96, jobsValue: 41200, completedJobs: 38,
+    id: 16, name: "Sharma & Vishwakarma", initials: "2C", trade: "Carpenter", rate: 1050, distance: "1.4 km", rating: 4.9, level: 4, itiId: "2x ITI Verified", isTeam: true, teamSize: 2, members: ["Ramesh Vishwakarma", "Manoj Sharma"], matchScore: 96, jobsValue: 41200, completedJobs: 38,
     area: "Indirapuram & Vaishali, GZB", experience: "10+ yrs team exp", languages: "Hindi",
     reviews: [
       { user: "Pankaj M.", area: "Indirapuram", rating: 5, text: "Assembled our entire wardrobe and bed in one afternoon!" },
@@ -121,7 +162,7 @@ const INITIAL_WORKERS = [
     ]
   },
   {
-    id: 12, name: "Manoj Sharma", initials: "MS", trade: "Carpenter", rate: 600, distance: "1.1 km", rating: 4.9, level: 3, itiId: "ITI-UP-2022-1984", matchScore: 95, jobsValue: 28400, completedJobs: 57,
+    id: 12, name: "Manoj Sharma", initials: "MS", trade: "Carpenter", rate: 600, distance: "1.1 km", rating: 4.9, level: 4, itiId: "ITI-UP-2022-1984", matchScore: 95, jobsValue: 28400, completedJobs: 57,
     area: "Indirapuram, Ghaziabad", experience: "11 yrs exp", languages: "Hindi",
     reviews: [
       { user: "Sanjay R.", area: "Indirapuram", rating: 5, text: "Master craftsman—repaired our main teak door lock cleanly." },
@@ -138,7 +179,7 @@ const INITIAL_WORKERS = [
     ]
   },
   {
-    id: 15, name: "Arjun Chauhan", initials: "AC", trade: "AC & Appliance", rate: 600, distance: "1.7 km", rating: 4.7, level: 2, itiId: "ITI-UP-2024-5109", matchScore: 90, jobsValue: 12800, completedJobs: 24,
+    id: 15, name: "Arjun Chauhan", initials: "AC", trade: "AC & Appliance", rate: 600, distance: "1.7 km", rating: 4.7, level: 1, itiId: "ITI-UP-2024-5109", matchScore: 90, jobsValue: 12800, completedJobs: 24,
     area: "Vasundhara Sec-9, Ghaziabad", experience: "5 yrs exp", languages: "Hindi",
     reviews: [
       { user: "Kunal M.", area: "Vasundhara", rating: 5, text: "Fixed our washing machine drain pump on the first visit." },
@@ -175,6 +216,13 @@ const POPULAR_SERVICES = [
   { title: "AC Servicing", trade: "AC & Appliance", price: "₹650", emoji: "❄️" }
 ];
 
+const BATCHES = [
+  { id: 'neptune', title: 'Neptune', subtitle: 'Green • Level 1', level: 1, color: '#16a34a', pillBg: 'bg-green-600 text-white border-green-600' },
+  { id: 'prime', title: 'Prime', subtitle: 'Yellow • Level 2', level: 2, color: '#eab308', pillBg: 'bg-yellow-500 text-slate-900 border-yellow-500' },
+  { id: 'audition', title: 'Audition', subtitle: 'Orange • Level 3', level: 3, color: '#f97316', pillBg: 'bg-orange-500 text-white border-orange-500' },
+  { id: 'vanguard', title: 'Vanguard', subtitle: 'Red • Level 4', level: 4, color: '#dc2626', pillBg: 'bg-red-600 text-white border-red-600' }
+];
+
 const TIME_SLOTS = ["9:00 AM", "11:00 AM", "1:30 PM", "3:30 PM", "5:30 PM"];
 const PLATFORM_FEE_RATE = 0.12;
 
@@ -208,7 +256,7 @@ export default function App() {
   const [workers, setWorkers] = useState(INITIAL_WORKERS);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedTrade, setSelectedTrade] = useState('All');
-  const [onlyVerified, setOnlyVerified] = useState(false);
+  const [selectedBatch, setSelectedBatch] = useState('All'); // 'All' | 'neptune' | 'prime' | 'audition' | 'vanguard'
 
   const [profileWorker, setProfileWorker] = useState(null);
   const [selectedWorker, setSelectedWorker] = useState(null);
@@ -249,15 +297,16 @@ export default function App() {
   const [ratingStars, setRatingStars] = useState(5);
   const [ratingComment, setRatingComment] = useState('');
 
-  // Direct Chatbox state (Text, Image, Voice + AI Language Translator)
+  // Direct Chatbox state (Per-Customer Threads: `${workerId}_${customerName}`)
   const [chatWorker, setChatWorker] = useState(null);
+  const [chatCustomerName, setChatCustomerName] = useState('Household Customer');
   const [chatSender, setChatSender] = useState('customer');
   const [chatInput, setChatInput] = useState('');
   const [isRecording, setIsRecording] = useState(false);
   const [recordingSeconds, setRecordingSeconds] = useState(0);
   const [playingVoiceId, setPlayingVoiceId] = useState(null);
   const [messagesByWorker, setMessagesByWorker] = useState({
-    2: [
+    '2_Priya Sharma': [
       { id: 1, sender: 'worker', type: 'text', text: 'Namaste! Please share a photo of the switchboard if possible.', time: '10:15 AM' },
       { id: 2, sender: 'customer', type: 'text', text: 'Sure, sending a photo and voice note in a moment.', time: '10:16 AM' }
     ]
@@ -274,7 +323,7 @@ export default function App() {
       "Sure, sending a photo and voice note in a moment.": "ज़रूर, मैं अभी एक फोटो और वॉइस नोट भेज रहा/रही हूँ।"
     },
     en: {
-      "नमस्ते! यदि संभव हो तो कृपया स्विचबोर्ड की एक फोटो भेज दें।": "Hello! If possible, please share a photo of the switchboard.",
+      "Namaste! Please share a photo of the switchboard if possible.": "Hello! If possible, please share a photo of the switchboard.",
       "ज़रूर, मैं अभी एक फोटो और वॉइस नोट भेज रहा/रही हूँ।": "Sure, I am sending a photo and voice note right away."
     }
   };
@@ -290,11 +339,13 @@ export default function App() {
     professionalism: 9
   });
 
+  const activeThreadKey = chatWorker ? `${chatWorker.id}_${chatCustomerName}` : null;
+
   useEffect(() => {
     if (chatWorker && chatEndRef.current) {
       chatEndRef.current.scrollIntoView({ behavior: 'smooth' });
     }
-  }, [chatWorker, messagesByWorker]);
+  }, [chatWorker, chatCustomerName, messagesByWorker]);
 
   useEffect(() => {
     return () => {
@@ -380,19 +431,21 @@ export default function App() {
     }
   };
 
-  const openChat = (worker) => {
+  const openChat = (worker, customerName = 'Household Customer') => {
     const lockedSender = authRole === 'worker' ? 'worker' : 'customer';
+    const threadKey = `${worker.id}_${customerName}`;
     setChatSender(lockedSender);
+    setChatCustomerName(customerName);
     setChatWorker(worker);
-    if (!messagesByWorker[worker.id]) {
+    if (!messagesByWorker[threadKey]) {
       setMessagesByWorker((prev) => ({
         ...prev,
-        [worker.id]: [
+        [threadKey]: [
           {
             id: Date.now(),
             sender: 'worker',
             type: 'text',
-            text: `Hello! I am ${worker.name} (${worker.trade}). You can message, send a photo, or send a voice note here.`,
+            text: `Hello ${customerName}! I am ${worker.name} (${worker.trade}). You can message, send a photo, or send a voice note here.`,
             time: formatTimeNow()
           }
         ]
@@ -400,17 +453,18 @@ export default function App() {
     }
   };
 
-  const appendMessage = (workerId, msgObj) => {
+  const appendMessage = (threadKey, msgObj) => {
+    if (!threadKey) return;
     setMessagesByWorker((prev) => ({
       ...prev,
-      [workerId]: [...(prev[workerId] || []), { id: Date.now() + Math.random(), time: formatTimeNow(), ...msgObj }]
+      [threadKey]: [...(prev[threadKey] || []), { id: Date.now() + Math.random(), time: formatTimeNow(), ...msgObj }]
     }));
   };
 
   const handleSendText = (e) => {
     e.preventDefault();
-    if (!chatWorker || !chatInput.trim()) return;
-    appendMessage(chatWorker.id, {
+    if (!activeThreadKey || !chatInput.trim()) return;
+    appendMessage(activeThreadKey, {
       sender: chatSender,
       type: 'text',
       text: chatInput.trim()
@@ -420,10 +474,10 @@ export default function App() {
 
   const handleImagePick = (e) => {
     const file = e.target.files?.[0];
-    if (!file || !chatWorker) return;
+    if (!file || !activeThreadKey) return;
     const reader = new FileReader();
     reader.onload = () => {
-      appendMessage(chatWorker.id, {
+      appendMessage(activeThreadKey, {
         sender: chatSender,
         type: 'image',
         imageUrl: reader.result,
@@ -435,7 +489,7 @@ export default function App() {
   };
 
   const toggleVoiceRecording = () => {
-    if (!chatWorker) return;
+    if (!activeThreadKey) return;
     if (!isRecording) {
       setIsRecording(true);
       setRecordingSeconds(0);
@@ -447,7 +501,7 @@ export default function App() {
       const duration = Math.max(1, recordingSeconds);
       setIsRecording(false);
       setRecordingSeconds(0);
-      appendMessage(chatWorker.id, {
+      appendMessage(activeThreadKey, {
         sender: chatSender,
         type: 'voice',
         duration: `0:${duration < 10 ? '0' : ''}${duration}`
@@ -574,56 +628,63 @@ export default function App() {
           w.id === workerId
             ? {
                 ...w,
-                level: 2,
+                level: Math.min(4, w.level + 1),
                 itiId: `ITI-UP-2026-${Math.floor(1000 + Math.random() * 9000)}`,
                 matchScore: Math.min(99, w.matchScore + 8)
               }
             : w
         )
       );
-      showToast(`ITI Verification Passed (${avgScore.toFixed(1)}/10)! Upgraded to L2 Verified.`);
+      showToast(`ITI Verification Passed (${avgScore.toFixed(1)}/10)! Upgraded batch level.`);
     } else {
       showToast(`Score ${avgScore.toFixed(1)}/10 is below ITI pass threshold (7.0).`);
     }
   };
 
   const renderBadge = (level) => {
+    if (level === 4) {
+      return (
+        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-50 text-red-800 border border-red-300">
+          <HardHatIcon color="#dc2626" className="w-4 h-3.5" /> Vanguard
+        </span>
+      );
+    }
     if (level === 3) {
       return (
-        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">
-          <ShieldCheck className="w-3 h-3" /> L3 ITI Master
+        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-50 text-orange-800 border border-orange-300">
+          <HardHatIcon color="#f97316" className="w-4 h-3.5" /> Audition
         </span>
       );
     }
     if (level === 2) {
       return (
-        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-green-100 text-green-800">
-          <UserCheck className="w-3 h-3" /> L2 ITI Verified
+        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-yellow-50 text-yellow-800 border border-yellow-300">
+          <HardHatIcon color="#eab308" className="w-4 h-3.5" /> Prime
         </span>
       );
     }
     return (
-      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-        Pending ITI Check
+      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-green-50 text-green-800 border border-green-300">
+        <HardHatIcon color="#16a34a" className="w-4 h-3.5" /> Neptune
       </span>
     );
   };
 
   const filteredWorkers = workers
     .filter((w) => selectedTrade === 'All' || w.trade === selectedTrade)
-    .filter((w) => !onlyVerified || w.level >= 2)
+    .filter((w) => {
+      if (selectedBatch === 'neptune') return w.level === 1;
+      if (selectedBatch === 'prime') return w.level === 2;
+      if (selectedBatch === 'audition') return w.level === 3;
+      if (selectedBatch === 'vanguard') return w.level === 4;
+      return true;
+    })
     .filter(
       (w) =>
         w.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
         w.trade.toLowerCase().includes(searchQuery.toLowerCase())
     )
-    .sort((a, b) => b.matchScore - a.matchScore);
-
-  const groupedWorkers = filteredWorkers.reduce((acc, worker) => {
-    if (!acc[worker.trade]) acc[worker.trade] = [];
-    acc[worker.trade].push(worker);
-    return acc;
-  }, {});
+    .sort((a, b) => a.level - b.level || b.matchScore - a.matchScore);
 
   const verifiedCount = workers.filter((w) => w.level >= 2).length;
   const activeWorker = workers[1];
@@ -800,7 +861,7 @@ export default function App() {
               Thanks, your booking request has been sent.
             </h3>
             <p className="text-xs text-slate-500 leading-relaxed">
-              Your ITI-verified professional can now accept or reject your request. You can message, send photos, send a voice note, or use the AI Translator below.
+              Your professional can now accept or reject your request. You can message, send photos, send a voice note, or use the AI Translator below.
             </p>
           </div>
 
@@ -844,7 +905,7 @@ export default function App() {
               onClick={() => {
                 const w = workers.find((x) => x.id === confirmedBooking.workerId);
                 setConfirmedBooking(null);
-                if (w) openChat(w);
+                if (w) openChat(w, confirmedBooking.customerName || 'Household Customer');
               }}
               className="w-full bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold py-3 rounded-xl text-xs hover:bg-emerald-100 transition flex items-center justify-center gap-1.5"
             >
@@ -995,16 +1056,6 @@ export default function App() {
               <section className="space-y-2.5">
                 <div className="flex items-center justify-between">
                   <h2 className="text-sm font-extrabold text-slate-900">Browse all categories</h2>
-                  <button
-                    onClick={() => setOnlyVerified(!onlyVerified)}
-                    className={`text-[10px] font-bold px-2.5 py-1 rounded-full border transition ${
-                      onlyVerified
-                        ? 'bg-emerald-700 text-white border-emerald-700'
-                        : 'bg-white text-emerald-800 border-emerald-200'
-                    }`}
-                  >
-                    {onlyVerified ? 'ITI Only ✓' : 'ITI Only'}
-                  </button>
                 </div>
                 <div className="flex gap-3 overflow-x-auto pb-1">
                   {TRADES.map((trade) => {
@@ -1033,87 +1084,128 @@ export default function App() {
                 </div>
               </section>
 
-              <div className="space-y-5">
-                {Object.entries(groupedWorkers).map(([trade, list]) => (
-                  <section key={trade} className="space-y-2.5">
-                    <div className="flex items-center justify-between">
-                      <h3 className="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
-                        <span>{CATEGORY_META[trade]?.emoji}</span>
-                        <span>{CATEGORY_META[trade]?.label || trade}</span>
-                      </h3>
-                      <span className="text-[10px] font-bold text-emerald-700">
-                        {list.length} available
-                      </span>
-                    </div>
+              {/* 4-Batch Level Filter Pills (Green -> Yellow -> Orange -> Red) */}
+              <div className="flex gap-2 overflow-x-auto pb-1">
+                <button
+                  onClick={() => setSelectedBatch('All')}
+                  className={`px-3 py-1.5 rounded-full text-[11px] font-bold border shrink-0 transition ${
+                    selectedBatch === 'All'
+                      ? 'bg-emerald-800 text-white border-emerald-800 shadow-sm'
+                      : 'bg-white text-slate-600 border-slate-200'
+                  }`}
+                >
+                  All Levels
+                </button>
+                {BATCHES.map((batch) => {
+                  const active = selectedBatch === batch.id;
+                  return (
+                    <button
+                      key={batch.id}
+                      onClick={() => setSelectedBatch(batch.id)}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold border shrink-0 transition ${
+                        active
+                          ? `${batch.pillBg} shadow-sm`
+                          : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300'
+                      }`}
+                    >
+                      <HardHatIcon color={active ? '#ffffff' : batch.color} className="w-4 h-3.5" />
+                      {batch.title}
+                    </button>
+                  );
+                })}
+              </div>
 
-                    <div className="space-y-2.5">
-                      {list.map((worker) => (
-                        <div
-                          key={worker.id}
-                          className="bg-white border border-slate-100 rounded-2xl p-3.5 shadow-sm hover:shadow-md transition space-y-2.5"
-                        >
-                          <div className="flex items-start gap-3">
-                            <div className={`w-11 h-11 rounded-full flex items-center justify-center font-bold text-xs text-white shrink-0 ${
-                              worker.isTeam ? 'bg-emerald-900' : 'bg-emerald-700'
-                            }`}>
-                              {worker.initials}
+              {/* Workers Grouped by Batch (Neptune -> Prime -> Audition -> Vanguard) */}
+              <div className="space-y-5">
+                {BATCHES.map((batch) => {
+                  const list = filteredWorkers.filter((w) => w.level === batch.level);
+                  if (list.length === 0) return null;
+                  return (
+                    <section key={batch.id} className="space-y-2.5">
+                      <div className="flex items-center justify-between border-b border-slate-200 pb-1.5">
+                        <div className="flex items-center gap-2">
+                          <HardHatIcon color={batch.color} className="w-6 h-5" />
+                          <div>
+                            <h3 className="text-sm font-extrabold text-slate-900">{batch.title}</h3>
+                            <p className="text-[10px] text-slate-500">{batch.subtitle}</p>
+                          </div>
+                        </div>
+                        <span className="text-[10px] font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-full">
+                          {list.length} worker{list.length > 1 ? 's' : ''}
+                        </span>
+                      </div>
+
+                      <div className="space-y-2.5">
+                        {list.map((worker) => (
+                          <div
+                            key={worker.id}
+                            className="bg-white border border-slate-100 rounded-2xl p-3.5 shadow-sm hover:shadow-md transition space-y-2.5"
+                          >
+                            <div className="flex items-start gap-3">
+                              <div className={`w-11 h-11 rounded-full flex items-center justify-center font-bold text-xs text-white shrink-0 ${
+                                worker.isTeam ? 'bg-emerald-900' : 'bg-emerald-700'
+                              }`}>
+                                {worker.initials}
+                              </div>
+
+                              <div className="flex-1 min-w-0">
+                                <div className="flex justify-between items-start gap-2">
+                                  <div>
+                                    <h4 className="font-bold text-slate-900 text-sm truncate">{worker.name}</h4>
+                                    <p className="text-[11px] text-slate-500 flex items-center gap-1 mt-0.5">
+                                      <MapPin className="w-3 h-3 text-emerald-600" /> {worker.area}
+                                    </p>
+                                    <p className="text-[10px] text-slate-400 flex items-center gap-1 mt-0.5">
+                                      <span>{worker.trade}</span>
+                                      <span>•</span>
+                                      <span>{worker.distance} away</span>
+                                      <span>•</span>
+                                      <Star className="w-3 h-3 text-emerald-600 fill-emerald-600" /> {worker.rating} ({worker.completedJobs} jobs)
+                                    </p>
+                                    {worker.isTeam && worker.members && (
+                                      <p className="text-[10px] text-emerald-700 font-semibold mt-0.5">
+                                        Team of {worker.teamSize}: {worker.members.join(' + ')}
+                                      </p>
+                                    )}
+                                  </div>
+                                  <span className="bg-emerald-700 text-white text-[10px] font-bold px-2.5 py-1 rounded-full shrink-0">
+                                    ₹{worker.rate}
+                                  </span>
+                                </div>
+                              </div>
                             </div>
 
-                            <div className="flex-1 min-w-0">
-                              <div className="flex justify-between items-start gap-2">
-                                <div>
-                                  <h4 className="font-bold text-slate-900 text-sm truncate">{worker.name}</h4>
-                                  <p className="text-[11px] text-slate-500 flex items-center gap-1 mt-0.5">
-                                    <MapPin className="w-3 h-3 text-emerald-600" /> {worker.area}
-                                  </p>
-                                  <p className="text-[10px] text-slate-400 flex items-center gap-1 mt-0.5">
-                                    <span>{worker.distance} away</span>
-                                    <span>•</span>
-                                    <Star className="w-3 h-3 text-emerald-600 fill-emerald-600" /> {worker.rating} ({worker.completedJobs} jobs)
-                                  </p>
-                                  {worker.isTeam && worker.members && (
-                                    <p className="text-[10px] text-emerald-700 font-semibold mt-0.5">
-                                      Team of {worker.teamSize}: {worker.members.join(' + ')}
-                                    </p>
-                                  )}
-                                </div>
-                                <span className="bg-emerald-700 text-white text-[10px] font-bold px-2.5 py-1 rounded-full shrink-0">
-                                  ₹{worker.rate}
-                                </span>
+                            <div className="flex items-center justify-between pt-2 border-t border-slate-100">
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                {renderBadge(worker.level)}
+                              </div>
+                              <div className="flex items-center gap-2.5">
+                                <button
+                                  onClick={() => openChat(worker, 'Household Customer')}
+                                  className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg hover:bg-emerald-100 transition"
+                                >
+                                  <MessageSquare className="w-3.5 h-3.5" /> Chat
+                                </button>
+                                <button
+                                  onClick={() => setProfileWorker(worker)}
+                                  className="text-xs font-semibold text-slate-600 hover:text-emerald-700"
+                                >
+                                  Profile
+                                </button>
+                                <button
+                                  onClick={() => openBookingModal(worker)}
+                                  className="text-xs font-bold text-emerald-700 hover:text-emerald-900 inline-flex items-center gap-0.5"
+                                >
+                                  Book <ChevronRight className="w-3.5 h-3.5" />
+                                </button>
                               </div>
                             </div>
                           </div>
-
-                          <div className="flex items-center justify-between pt-2 border-t border-slate-100">
-                            <div className="flex flex-wrap items-center gap-1.5">
-                              {renderBadge(worker.level)}
-                            </div>
-                            <div className="flex items-center gap-2.5">
-                              <button
-                                onClick={() => openChat(worker)}
-                                className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg hover:bg-emerald-100 transition"
-                              >
-                                <MessageSquare className="w-3.5 h-3.5" /> Chat
-                              </button>
-                              <button
-                                onClick={() => setProfileWorker(worker)}
-                                className="text-xs font-semibold text-slate-600 hover:text-emerald-700"
-                              >
-                                Profile
-                              </button>
-                              <button
-                                onClick={() => openBookingModal(worker)}
-                                className="text-xs font-bold text-emerald-700 hover:text-emerald-900 inline-flex items-center gap-0.5"
-                              >
-                                Book <ChevronRight className="w-3.5 h-3.5" />
-                              </button>
-                            </div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </section>
-                ))}
+                        ))}
+                      </div>
+                    </section>
+                  );
+                })}
               </div>
             </>
           )}
@@ -1154,7 +1246,7 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Incoming Customer Requests (Accept / Reject) */}
+              {/* Incoming Customer Requests (Accept / Reject + Chat with Specific Customer) */}
               <div className="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm space-y-3">
                 <div className="flex items-center justify-between">
                   <h3 className="text-xs font-extrabold text-slate-900 uppercase tracking-wide">
@@ -1221,17 +1313,19 @@ export default function App() {
                           </button>
                         </div>
                       )}
+
+                      <button
+                        type="button"
+                        onClick={() => openChat(activeWorker, b.customerName || 'Household Customer')}
+                        className="w-full py-2 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs flex items-center justify-center gap-1.5 transition"
+                      >
+                        <MessageSquare className="w-3.5 h-3.5" />
+                        Chat with {b.customerName || 'Customer'}
+                      </button>
                     </div>
                   ))
                 )}
               </div>
-
-              <button
-                onClick={() => openChat(activeWorker)}
-                className="w-full bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 text-emerald-900 font-bold py-3 rounded-xl text-xs flex items-center justify-center gap-2 transition"
-              >
-                <MessageSquare className="w-4 h-4 text-emerald-700" /> Open Household Chat (Text / Photo / Voice / AI Translate)
-              </button>
 
               {recentBookings.length > 0 && (
                 <div className="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm space-y-2.5">
@@ -1239,7 +1333,7 @@ export default function App() {
                   {recentBookings.map((b) => (
                     <div key={b.id} className="flex justify-between items-center bg-slate-50 rounded-xl p-3 text-xs">
                       <div>
-                        <p className="font-bold text-slate-800">Household • {b.date}</p>
+                        <p className="font-bold text-slate-800">{b.customerName || 'Household'} • {b.date}</p>
                         <p className="text-[11px] text-slate-500">
                           Current score: ★ {customerRating.score} ({customerRating.count})
                         </p>
@@ -1250,7 +1344,7 @@ export default function App() {
                         </span>
                       ) : (
                         <button
-                          onClick={() => setRatingTarget({ bookingId: b.id, type: 'workerToCustomer', name: 'Household Customer' })}
+                          onClick={() => setRatingTarget({ bookingId: b.id, type: 'workerToCustomer', name: b.customerName || 'Household Customer' })}
                           className="text-[11px] font-bold bg-emerald-700 text-white px-3 py-1.5 rounded-lg"
                         >
                           Rate Customer
@@ -1289,7 +1383,7 @@ export default function App() {
               <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4">
                 <h2 className="text-sm font-bold text-emerald-900">ITI Practical Skill Verification</h2>
                 <p className="text-xs text-emerald-700 mt-0.5">
-                  Assess workers practically before issuing an ITI Verified ID.
+                  Assess workers practically to upgrade their batch (Neptune → Prime → Audition → Vanguard).
                 </p>
               </div>
 
@@ -1333,7 +1427,7 @@ export default function App() {
                   onClick={() => handlePassAssessment(pendingWorker.id)}
                   className="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-xl text-sm shadow-sm transition"
                 >
-                  Approve & Issue ITI Verification ID
+                  Approve & Upgrade Worker Level
                 </button>
               </div>
             </div>
@@ -1363,7 +1457,7 @@ export default function App() {
               <div className="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm space-y-2 text-xs">
                 <div className="flex justify-between font-bold text-slate-800">
                   <span>Commission Split</span>
-                  <span className="text-emerald-700">{verifiedCount}/{workers.length} ITI Verified</span>
+                  <span className="text-emerald-700">{verifiedCount}/{workers.length} Level 2+</span>
                 </div>
                 <div className="w-full h-2.5 rounded-full overflow-hidden flex bg-slate-100">
                   <div className="bg-emerald-700 h-full" style={{ width: '88%' }} />
@@ -1381,7 +1475,7 @@ export default function App() {
                   {recentBookings.map((b) => (
                     <div key={b.id} className="flex justify-between items-center text-xs py-1.5 border-b last:border-0 border-slate-100">
                       <div>
-                        <p className="font-bold text-slate-800">{b.name}</p>
+                        <p className="font-bold text-slate-800">{b.name} ↔ {b.customerName || 'Customer'}</p>
                         <p className="text-[11px] text-slate-400">{b.date} • {b.slot} • {b.status}</p>
                       </div>
                       <span className="font-bold text-emerald-700">₹{b.rate}</span>
@@ -1444,19 +1538,23 @@ export default function App() {
           </button>
         </nav>
 
-        {/* Direct Chatbox Modal — Sender Locked to authRole */}
+        {/* Direct Chatbox Modal — Per-Customer Thread */}
         {chatWorker && (
           <div className="fixed inset-0 bg-emerald-950/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 z-50">
             <div className="bg-white w-full max-w-md h-[88vh] sm:h-[640px] sm:rounded-3xl rounded-t-3xl flex flex-col shadow-2xl overflow-hidden">
               <div className="bg-emerald-800 text-white px-4 py-3.5 flex items-center justify-between">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div className="w-9 h-9 rounded-full bg-emerald-600 flex items-center justify-center font-bold text-xs shrink-0">
-                    {chatWorker.initials}
+                    {authRole === 'worker'
+                      ? chatCustomerName.slice(0, 2).toUpperCase()
+                      : chatWorker.initials}
                   </div>
                   <div className="min-w-0">
-                    <h3 className="font-bold text-sm truncate">{chatWorker.name}</h3>
+                    <h3 className="font-bold text-sm truncate">
+                      {authRole === 'worker' ? chatCustomerName : chatWorker.name}
+                    </h3>
                     <p className="text-[10px] text-emerald-200 truncate">
-                      {chatWorker.trade} • AI Translator Enabled
+                      {authRole === 'worker' ? 'Booking Request Chat' : chatWorker.trade} • AI Translator Enabled
                     </p>
                   </div>
                 </div>
@@ -1477,7 +1575,7 @@ export default function App() {
 
               <div className="bg-emerald-50 border-b border-emerald-100 px-3 py-2 flex items-center justify-between gap-2 text-[11px]">
                 <span className="font-bold text-emerald-800">
-                  Sending as: {chatSender === 'worker' ? 'Worker' : 'Household'}
+                  Sending as: {chatSender === 'worker' ? 'Worker' : chatCustomerName}
                 </span>
 
                 <select
@@ -1497,12 +1595,12 @@ export default function App() {
               </div>
 
               <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50">
-                {(messagesByWorker[chatWorker.id] || []).map((msg) => {
+                {(messagesByWorker[activeThreadKey] || []).map((msg) => {
                   const isMine = msg.sender === chatSender;
                   return (
                     <div key={msg.id} className={`flex flex-col ${isMine ? 'items-end' : 'items-start'}`}>
                       <span className="text-[9px] font-bold text-slate-400 mb-0.5 px-1">
-                        {msg.sender === 'customer' ? 'Household' : chatWorker.name}
+                        {msg.sender === 'customer' ? chatCustomerName : chatWorker.name}
                       </span>
                       <div
                         className={`max-w-[80%] rounded-2xl px-3.5 py-2.5 text-xs shadow-sm ${
@@ -1672,6 +1770,7 @@ export default function App() {
                   <div>
                     <h3 className="font-extrabold text-slate-900 text-base">{profileWorker.name}</h3>
                     <p className="text-xs text-slate-500">{profileWorker.trade} • {profileWorker.itiId}</p>
+                    <div className="mt-1">{renderBadge(profileWorker.level)}</div>
                   </div>
                 </div>
                 <button
@@ -1732,7 +1831,7 @@ export default function App() {
                   onClick={() => {
                     const w = profileWorker;
                     setProfileWorker(null);
-                    openChat(w);
+                    openChat(w, 'Household Customer');
                   }}
                   className="flex-1 bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold py-3 rounded-xl text-xs hover:bg-emerald-100 transition flex items-center justify-center gap-1.5"
                 >
@@ -1900,7 +1999,7 @@ export default function App() {
                   <p className="text-xs text-slate-500">
                     {ratingTarget.type === 'customerToWorker'
                       ? `How was your service with ${ratingTarget.name}?`
-                      : 'Rate behavior, safety & timely payment'}
+                      : `Rate ${ratingTarget.name}'s behavior, safety & timely payment`}
                   </p>
                 </div>
                 <button onClick={() => setRatingTarget(null)} className="p-1.5 rounded-full bg-slate-100 text-slate-500">
