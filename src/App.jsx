@@ -4,27 +4,27 @@ import {
   CheckCircle2, Globe, Search, Clock, CalendarDays,
   Award, Users, ClipboardCheck, LayoutDashboard,
   Briefcase, X, ArrowRight, LogOut, BadgeCheck,
-  TrendingUp, AlertTriangle
+  TrendingUp, AlertTriangle, Bell, ChevronRight,
+  Heart, MessageSquare, Check, Menu
 } from 'lucide-react';
 
 const INITIAL_WORKERS = [
-  // Electricians (2)
-  { id: 1, name: "Rajesh Kumar", initials: "RK", avatarBg: "bg-blue-600", trade: "Electrician", rate: 550, distance: "1.2 km", rating: 4.8, level: 1, itiId: "ITI-PENDING", matchScore: 86, jobsValue: 4200, completedJobs: 7 },
-  { id: 2, name: "Amit Verma", initials: "AV", avatarBg: "bg-indigo-600", trade: "Electrician", rate: 600, distance: "1.8 km", rating: 4.9, level: 2, itiId: "ITI-UP-2024-8821", matchScore: 95, jobsValue: 18400, completedJobs: 31 },
-  // Plumbers (2)
-  { id: 3, name: "Suresh Pal", initials: "SP", avatarBg: "bg-cyan-600", trade: "Plumber", rate: 450, distance: "1.0 km", rating: 4.7, level: 3, itiId: "ITI-UP-2023-4109", matchScore: 94, jobsValue: 21500, completedJobs: 51 },
-  { id: 4, name: "Vikram Yadav", initials: "VY", avatarBg: "bg-amber-600", trade: "Plumber", rate: 500, distance: "1.9 km", rating: 4.6, level: 2, itiId: "ITI-UP-2024-5532", matchScore: 89, jobsValue: 11200, completedJobs: 23 },
-  // Cooks (2)
-  { id: 5, name: "Sunita Devi", initials: "SD", avatarBg: "bg-teal-600", trade: "Cook", rate: 450, distance: "0.8 km", rating: 4.9, level: 2, itiId: "ITI-UP-2024-1190", matchScore: 96, jobsValue: 18500, completedJobs: 42 },
-  { id: 6, name: "Pooja Gupta", initials: "PG", avatarBg: "bg-emerald-700", trade: "Cook", rate: 400, distance: "1.5 km", rating: 4.7, level: 2, itiId: "ITI-UP-2024-3012", matchScore: 90, jobsValue: 9600, completedJobs: 19 },
-  // Cleaners (2 + 1 Team)
-  { id: 7, name: "Meena Sharma", initials: "MS", avatarBg: "bg-emerald-600", trade: "Cleaner", rate: 350, distance: "0.5 km", rating: 4.8, level: 3, itiId: "ITI-UP-2023-2044", matchScore: 96, jobsValue: 26400, completedJobs: 68 },
-  { id: 8, name: "Rekha Kumari", initials: "RK", avatarBg: "bg-lime-600", trade: "Cleaner", rate: 380, distance: "1.4 km", rating: 4.6, level: 2, itiId: "ITI-UP-2024-7741", matchScore: 88, jobsValue: 8100, completedJobs: 21 },
+  // Electricians
+  { id: 1, name: "Rajesh Kumar", initials: "RK", trade: "Electrician", rate: 550, distance: "1.2 km", rating: 4.8, level: 1, itiId: "ITI-PENDING", matchScore: 86, jobsValue: 4200, completedJobs: 7 },
+  { id: 2, name: "Amit Verma", initials: "AV", trade: "Electrician", rate: 600, distance: "1.8 km", rating: 4.9, level: 2, itiId: "ITI-UP-2024-8821", matchScore: 95, jobsValue: 18400, completedJobs: 31 },
+  // Plumbers
+  { id: 3, name: "Suresh Pal", initials: "SP", trade: "Plumber", rate: 450, distance: "1.0 km", rating: 4.7, level: 3, itiId: "ITI-UP-2023-4109", matchScore: 94, jobsValue: 21500, completedJobs: 51 },
+  { id: 4, name: "Vikram Yadav", initials: "VY", trade: "Plumber", rate: 500, distance: "1.9 km", rating: 4.6, level: 2, itiId: "ITI-UP-2024-5532", matchScore: 89, jobsValue: 11200, completedJobs: 23 },
+  // Cooks
+  { id: 5, name: "Sunita Devi", initials: "SD", trade: "Cook", rate: 450, distance: "0.8 km", rating: 4.9, level: 2, itiId: "ITI-UP-2024-1190", matchScore: 96, jobsValue: 18500, completedJobs: 42 },
+  { id: 6, name: "Pooja Gupta", initials: "PG", trade: "Cook", rate: 400, distance: "1.5 km", rating: 4.7, level: 2, itiId: "ITI-UP-2024-3012", matchScore: 90, jobsValue: 9600, completedJobs: 19 },
+  // Cleaners + Team
+  { id: 7, name: "Meena Sharma", initials: "MS", trade: "Cleaner", rate: 350, distance: "0.5 km", rating: 4.8, level: 3, itiId: "ITI-UP-2023-2044", matchScore: 96, jobsValue: 26400, completedJobs: 68 },
+  { id: 8, name: "Rekha Kumari", initials: "RK", trade: "Cleaner", rate: 380, distance: "1.4 km", rating: 4.6, level: 2, itiId: "ITI-UP-2024-7741", matchScore: 88, jobsValue: 8100, completedJobs: 21 },
   {
     id: 17,
-    name: "Meena & Rekha Deep Clean Crew",
+    name: "Meena & Rekha Crew",
     initials: "2H",
-    avatarBg: "bg-teal-700",
     trade: "Cleaner",
     rate: 680,
     distance: "0.9 km",
@@ -38,15 +38,14 @@ const INITIAL_WORKERS = [
     jobsValue: 22400,
     completedJobs: 29
   },
-  // Caregivers (2)
-  { id: 9, name: "Kavita Nair", initials: "KN", avatarBg: "bg-rose-600", trade: "Caregiver", rate: 700, distance: "1.3 km", rating: 4.9, level: 3, itiId: "ITI-HC-2023-903", matchScore: 97, jobsValue: 32400, completedJobs: 46 },
-  { id: 10, name: "Neha Rawat", initials: "NR", avatarBg: "bg-pink-600", trade: "Caregiver", rate: 650, distance: "2.0 km", rating: 4.8, level: 2, itiId: "ITI-HC-2024-412", matchScore: 91, jobsValue: 14900, completedJobs: 22 },
-  // Carpenters (3 + 1 Team)
+  // Caregivers
+  { id: 9, name: "Kavita Nair", initials: "KN", trade: "Caregiver", rate: 700, distance: "1.3 km", rating: 4.9, level: 3, itiId: "ITI-HC-2023-903", matchScore: 97, jobsValue: 32400, completedJobs: 46 },
+  { id: 10, name: "Neha Rawat", initials: "NR", trade: "Caregiver", rate: 650, distance: "2.0 km", rating: 4.8, level: 2, itiId: "ITI-HC-2024-412", matchScore: 91, jobsValue: 14900, completedJobs: 22 },
+  // Carpenters + Team
   {
     id: 16,
-    name: "Sharma & Vishwakarma Team",
+    name: "Sharma & Vishwakarma",
     initials: "2C",
-    avatarBg: "bg-orange-700",
     trade: "Carpenter",
     rate: 1050,
     distance: "1.4 km",
@@ -60,12 +59,11 @@ const INITIAL_WORKERS = [
     jobsValue: 41200,
     completedJobs: 38
   },
-  { id: 11, name: "Ramesh Vishwakarma", initials: "RV", avatarBg: "bg-orange-600", trade: "Carpenter", rate: 550, distance: "1.6 km", rating: 4.8, level: 2, itiId: "ITI-UP-2024-6620", matchScore: 92, jobsValue: 15900, completedJobs: 31 },
-  { id: 12, name: "Manoj Sharma", initials: "MS", avatarBg: "bg-amber-700", trade: "Carpenter", rate: 600, distance: "1.1 km", rating: 4.9, level: 3, itiId: "ITI-UP-2022-1984", matchScore: 95, jobsValue: 28400, completedJobs: 57 },
-  { id: 13, name: "Dinesh Mistri", initials: "DM", avatarBg: "bg-yellow-600", trade: "Carpenter", rate: 500, distance: "2.4 km", rating: 4.6, level: 2, itiId: "ITI-UP-2024-8210", matchScore: 87, jobsValue: 9200, completedJobs: 18 },
-  // AC & Appliance (2)
-  { id: 14, name: "Deepak Singh", initials: "DS", avatarBg: "bg-sky-600", trade: "AC & Appliance", rate: 650, distance: "2.3 km", rating: 4.9, level: 3, itiId: "ITI-UP-2022-3318", matchScore: 95, jobsValue: 29100, completedJobs: 54 },
-  { id: 15, name: "Arjun Chauhan", initials: "AC", avatarBg: "bg-blue-700", trade: "AC & Appliance", rate: 600, distance: "1.7 km", rating: 4.7, level: 2, itiId: "ITI-UP-2024-5109", matchScore: 90, jobsValue: 12800, completedJobs: 24 }
+  { id: 11, name: "Ramesh Vishwakarma", initials: "RV", trade: "Carpenter", rate: 550, distance: "1.6 km", rating: 4.8, level: 2, itiId: "ITI-UP-2024-6620", matchScore: 92, jobsValue: 15900, completedJobs: 31 },
+  { id: 12, name: "Manoj Sharma", initials: "MS", trade: "Carpenter", rate: 600, distance: "1.1 km", rating: 4.9, level: 3, itiId: "ITI-UP-2022-1984", matchScore: 95, jobsValue: 28400, completedJobs: 57 },
+  // AC & Appliance
+  { id: 14, name: "Deepak Singh", initials: "DS", trade: "AC & Appliance", rate: 650, distance: "2.3 km", rating: 4.9, level: 3, itiId: "ITI-UP-2022-3318", matchScore: 95, jobsValue: 29100, completedJobs: 54 },
+  { id: 15, name: "Arjun Chauhan", initials: "AC", trade: "AC & Appliance", rate: 600, distance: "1.7 km", rating: 4.7, level: 2, itiId: "ITI-UP-2024-5109", matchScore: 90, jobsValue: 12800, completedJobs: 24 }
 ];
 
 const TRADES = [
@@ -80,19 +78,25 @@ const TRADES = [
 ];
 
 const CATEGORY_META = {
-  Carpenter: { emoji: "🪚", label: "Carpenters" },
-  Electrician: { emoji: "⚡", label: "Electricians" },
-  Plumber: { emoji: "🔧", label: "Plumbers" },
-  Cook: { emoji: "🍳", label: "Cooks & Kitchen Help" },
-  Cleaner: { emoji: "🧹", label: "Home Cleaners" },
-  Caregiver: { emoji: "👵", label: "Caregivers" },
-  "AC & Appliance": { emoji: "❄️", label: "AC & Appliance Repair" }
+  Carpenter: { emoji: "🪚", label: "Carpentry" },
+  Electrician: { emoji: "⚡", label: "Electrical" },
+  Plumber: { emoji: "🔧", label: "Plumbing" },
+  Cook: { emoji: "🍳", label: "Cooking" },
+  Cleaner: { emoji: "🧹", label: "Cleaning" },
+  Caregiver: { emoji: "👵", label: "Caregiving" },
+  "AC & Appliance": { emoji: "❄️", label: "AC Repair" }
 };
 
-const TIME_SLOTS = ["9:00 AM", "11:00 AM", "1:30 PM", "3:30 PM", "5:30 PM"];
-const PLATFORM_FEE_RATE = 0.12; // 12% transparent commission, 88% direct to worker
+const POPULAR_SERVICES = [
+  { title: "Deep Home Cleaning", trade: "Cleaner", price: "₹350", emoji: "🧹" },
+  { title: "Wiring & Fan Repair", trade: "Electrician", price: "₹550", emoji: "⚡" },
+  { title: "Furniture Assembly", trade: "Carpenter", price: "₹1,050", emoji: "🪚" },
+  { title: "AC Servicing", trade: "AC & Appliance", price: "₹650", emoji: "❄️" }
+];
 
-// Generate next 5 upcoming dates dynamically
+const TIME_SLOTS = ["9:00 AM", "11:00 AM", "1:30 PM", "3:30 PM", "5:30 PM"];
+const PLATFORM_FEE_RATE = 0.12;
+
 const getUpcomingDates = () => {
   const days = [];
   for (let i = 0; i < 5; i++) {
@@ -109,6 +113,7 @@ const getUpcomingDates = () => {
 const UPCOMING_DATES = getUpcomingDates();
 
 export default function App() {
+  const [authScreen, setAuthScreen] = useState('splash'); // splash | login
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [loginInput, setLoginInput] = useState('');
   const [selectedLoginRole, setSelectedLoginRole] = useState('customer');
@@ -120,10 +125,10 @@ export default function App() {
   const [selectedTrade, setSelectedTrade] = useState('All');
   const [onlyVerified, setOnlyVerified] = useState(false);
 
-  // Booking & Pre-booking state
   const [selectedWorker, setSelectedWorker] = useState(null);
   const [selectedDate, setSelectedDate] = useState(UPCOMING_DATES[0].id);
   const [selectedSlot, setSelectedSlot] = useState(TIME_SLOTS[0]);
+  const [confirmedBooking, setConfirmedBooking] = useState(null);
   const [bookedSlots, setBookedSlots] = useState({
     [`2_${UPCOMING_DATES[0].id}_11:00 AM`]: true,
     [`11_${UPCOMING_DATES[0].id}_1:30 PM`]: true,
@@ -135,7 +140,6 @@ export default function App() {
   const [recentBookings, setRecentBookings] = useState([]);
   const [toast, setToast] = useState('');
 
-  // ITI Assessor checklist state
   const [checklist, setChecklist] = useState({
     skill: 8,
     safety: 9,
@@ -145,7 +149,7 @@ export default function App() {
 
   const showToast = (msg) => {
     setToast(msg);
-    setTimeout(() => setToast(''), 3200);
+    setTimeout(() => setToast(''), 3000);
   };
 
   const isSlotBooked = (workerId, dateId, slot) => {
@@ -181,12 +185,21 @@ export default function App() {
           : w
       )
     );
-    setRecentBookings((prev) => [
-      { id: Date.now(), name: worker.name, trade: worker.trade, rate: total, fee, date: dateDisplay, slot: selectedSlot },
-      ...prev.slice(0, 4)
-    ]);
+    const bookingRecord = {
+      id: Date.now(),
+      name: worker.name,
+      trade: worker.trade,
+      rate: total,
+      fee,
+      workerEarns,
+      date: dateDisplay,
+      slot: selectedSlot,
+      isTeam: worker.isTeam,
+      members: worker.members
+    };
+    setRecentBookings((prev) => [bookingRecord, ...prev.slice(0, 4)]);
     setSelectedWorker(null);
-    showToast(`Pre-booked ${worker.name} for ${dateDisplay} at ${selectedSlot}!`);
+    setConfirmedBooking(bookingRecord);
   };
 
   const handlePassAssessment = (workerId) => {
@@ -214,20 +227,20 @@ export default function App() {
   const renderBadge = (level) => {
     if (level === 3) {
       return (
-        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">
+        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">
           <ShieldCheck className="w-3 h-3" /> L3 ITI Master
         </span>
       );
     }
     if (level === 2) {
       return (
-        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-100 text-blue-800 border border-blue-200">
+        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-green-100 text-green-800">
           <UserCheck className="w-3 h-3" /> L2 ITI Verified
         </span>
       );
     }
     return (
-      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
         Pending ITI Check
       </span>
     );
@@ -250,32 +263,95 @@ export default function App() {
   }, {});
 
   const verifiedCount = workers.filter((w) => w.level >= 2).length;
-  const activeWorker = workers[1]; // Amit Verma
-  const pendingWorker = workers[0]; // Rajesh Kumar
+  const activeWorker = workers[1];
+  const pendingWorker = workers[0];
   const avgChecklistScore = (
     (checklist.skill + checklist.safety + checklist.accuracy + checklist.professionalism) / 4
   ).toFixed(1);
 
-  // 1. LOGIN GATE SCREEN
-  if (!isLoggedIn) {
+  // 1. SPLASH / ONBOARDING SCREEN (Matches Right-Side Reference in Green)
+  if (!isLoggedIn && authScreen === 'splash') {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-teal-900 via-teal-700 to-emerald-800 flex items-center justify-center p-4">
-        <div className="w-full max-w-sm bg-white rounded-3xl shadow-2xl p-6 space-y-5">
-          <div className="text-center space-y-1">
-            <div className="w-14 h-14 bg-teal-100 text-teal-700 rounded-2xl flex items-center justify-center mx-auto mb-2 shadow-sm">
-              <BadgeCheck className="w-8 h-8" />
-            </div>
-            <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">SaathiSeva</h1>
-            <p className="text-xs text-slate-500">
-              {lang === 'en'
-                ? 'ITI-Verified Skilled Workers for Every Home'
-                : 'हर घर के लिए ITI-सत्यापित कुशल कामगार'}
-            </p>
+      <div className="min-h-screen bg-slate-100 flex justify-center items-center p-0 sm:p-4">
+        <div className="w-full max-w-md min-h-screen sm:min-h-[760px] sm:rounded-[36px] bg-gradient-to-b from-emerald-800 via-emerald-700 to-green-900 text-white flex flex-col justify-between p-8 shadow-2xl overflow-hidden relative">
+          {/* Decorative subtle circles */}
+          <div className="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-emerald-500/20 blur-2xl" />
+          <div className="absolute -bottom-24 -left-20 w-72 h-72 rounded-full bg-green-400/15 blur-2xl" />
+
+          <div className="relative z-10 flex justify-end">
+            <button
+              onClick={() => setLang(lang === 'en' ? 'hi' : 'en')}
+              className="flex items-center gap-1.5 bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-full text-xs font-semibold backdrop-blur-sm transition"
+            >
+              <Globe className="w-3.5 h-3.5" /> {lang === 'en' ? 'हिंदी' : 'EN'}
+            </button>
           </div>
 
-          <div className="space-y-2">
-            <p className="text-xs font-bold text-slate-700">Continue as</p>
-            <div className="grid grid-cols-2 gap-2">
+          <div className="relative z-10 text-center space-y-4 my-auto">
+            <div className="w-16 h-16 bg-white/15 border border-white/25 rounded-2xl flex items-center justify-center mx-auto backdrop-blur-sm shadow-lg">
+              <BadgeCheck className="w-9 h-9 text-emerald-200" />
+            </div>
+            <div>
+              <h1 className="text-4xl font-extrabold tracking-tight">SaathiSeva</h1>
+              <p className="text-sm text-emerald-100/90 mt-2 max-w-[260px] mx-auto leading-relaxed">
+                {lang === 'en'
+                  ? 'Finding and connecting with ITI-verified skilled professionals around you.'
+                  : 'अपने आसपास ITI-सत्यापित कुशल कामगारों से सीधे जुड़ें।'}
+              </p>
+            </div>
+
+            <div className="pt-6 space-y-3">
+              <button
+                onClick={() => setAuthScreen('login')}
+                className="w-full bg-white text-emerald-800 hover:bg-emerald-50 font-bold py-3.5 rounded-xl text-sm shadow-lg transition active:scale-95"
+              >
+                Sign up for SaathiSeva
+              </button>
+              <button
+                onClick={() => setAuthScreen('login')}
+                className="w-full bg-transparent border border-white/70 hover:bg-white/10 text-white font-semibold py-3.5 rounded-xl text-sm transition active:scale-95"
+              >
+                Login
+              </button>
+              <button
+                onClick={() => {
+                  setRole('customer');
+                  setIsLoggedIn(true);
+                }}
+                className="w-full text-xs font-semibold text-emerald-100 underline underline-offset-4 pt-1 hover:text-white"
+              >
+                Skip this step
+              </button>
+            </div>
+          </div>
+
+          <div className="relative z-10 text-center text-[11px] text-emerald-200/80">
+            88% Direct to Workers • 100% Transparent
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // 2. LOGIN / ROLE PICKER SCREEN
+  if (!isLoggedIn && authScreen === 'login') {
+    return (
+      <div className="min-h-screen bg-slate-100 flex justify-center items-center p-0 sm:p-4">
+        <div className="w-full max-w-md min-h-screen sm:min-h-[760px] sm:rounded-[36px] bg-white shadow-2xl flex flex-col justify-between p-6">
+          <div>
+            <button
+              onClick={() => setAuthScreen('splash')}
+              className="text-xs font-semibold text-emerald-700 hover:underline mb-6 inline-flex items-center gap-1"
+            >
+              ← Back
+            </button>
+
+            <div className="space-y-1 mb-6">
+              <h1 className="text-2xl font-extrabold text-slate-900">Welcome back</h1>
+              <p className="text-xs text-slate-500">Choose your account type to continue</p>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5 mb-6">
               {[
                 { id: 'customer', label: 'Household', icon: Users },
                 { id: 'worker', label: 'Skilled Worker', icon: Briefcase },
@@ -286,10 +362,10 @@ export default function App() {
                   key={id}
                   type="button"
                   onClick={() => setSelectedLoginRole(id)}
-                  className={`flex items-center gap-2 p-2.5 rounded-xl border text-xs font-semibold transition ${
+                  className={`flex items-center gap-2 p-3 rounded-xl border text-xs font-semibold transition ${
                     selectedLoginRole === id
-                      ? 'bg-teal-50 border-teal-600 text-teal-800 shadow-sm'
-                      : 'bg-slate-50 border-slate-200 text-slate-600 hover:border-teal-300'
+                      ? 'bg-emerald-50 border-emerald-600 text-emerald-800 shadow-sm'
+                      : 'bg-slate-50 border-slate-200 text-slate-600 hover:border-emerald-300'
                   }`}
                 >
                   <Icon className="w-4 h-4 shrink-0" />
@@ -297,94 +373,176 @@ export default function App() {
                 </button>
               ))}
             </div>
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                setRole(selectedLoginRole);
+                setIsLoggedIn(true);
+                showToast(`Signed in as ${selectedLoginRole}`);
+              }}
+              className="space-y-4"
+            >
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                  Phone Number or Email
+                </label>
+                <input
+                  type="text"
+                  value={loginInput}
+                  onChange={(e) => setLoginInput(e.target.value)}
+                  placeholder="e.g. 98765 43210 or name@email.com"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="w-full bg-emerald-700 hover:bg-emerald-800 active:scale-95 text-white font-bold py-3.5 rounded-xl text-sm shadow-md transition"
+              >
+                Continue to SaathiSeva
+              </button>
+            </form>
           </div>
 
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              setRole(selectedLoginRole);
-              setIsLoggedIn(true);
-              showToast(`Signed in as ${selectedLoginRole}`);
-            }}
-            className="space-y-3"
-          >
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
-                Phone Number or Email
-              </label>
-              <input
-                type="text"
-                value={loginInput}
-                onChange={(e) => setLoginInput(e.target.value)}
-                placeholder="e.g. 98765 43210 or name@email.com"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
-              />
-            </div>
-
-            <button
-              type="submit"
-              className="w-full bg-teal-700 hover:bg-teal-800 active:scale-95 text-white font-bold py-3 rounded-xl text-sm shadow-md transition"
-            >
-              Sign In & Continue
-            </button>
-          </form>
-
-          <div className="pt-2 border-t border-slate-100 flex justify-center">
-            <button
-              onClick={() => setLang(lang === 'en' ? 'hi' : 'en')}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-teal-700"
-            >
-              <Globe className="w-3.5 h-3.5" /> {lang === 'en' ? 'हिंदी में देखें' : 'View in English'}
-            </button>
-          </div>
+          <p className="text-center text-[11px] text-slate-400">
+            ITI-Verified Skilled Labor Marketplace
+          </p>
         </div>
       </div>
     );
   }
 
-  // 2. MAIN APP VIEW
-  return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-100 via-teal-50/40 to-slate-200 flex justify-center">
-      <div className="w-full max-w-md bg-slate-50 min-h-screen shadow-2xl flex flex-col relative">
+  // 3. BOOKING CONFIRMATION SCREEN (Matches Reference Checkmark Screen in Green)
+  if (confirmedBooking) {
+    return (
+      <div className="min-h-screen bg-slate-100 flex justify-center items-center p-0 sm:p-4">
+        <div className="w-full max-w-md min-h-screen sm:min-h-[760px] sm:rounded-[36px] bg-white shadow-2xl flex flex-col p-6">
+          <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+            <h2 className="text-sm font-bold text-slate-900">Booking Confirmation</h2>
+            <button
+              onClick={() => setConfirmedBooking(null)}
+              className="p-1.5 rounded-full bg-slate-100 text-slate-600 hover:text-slate-900"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
 
-        {/* Top Header */}
-        <header className="bg-gradient-to-r from-teal-800 to-teal-600 text-white p-4 pb-5 rounded-b-3xl shadow-md sticky top-0 z-20">
-          <div className="flex items-center justify-between">
-            <div>
-              <div className="flex items-center gap-1.5">
-                <BadgeCheck className="w-5 h-5 text-emerald-300" />
-                <h1 className="text-xl font-extrabold tracking-tight">SaathiSeva</h1>
-              </div>
-              <p className="text-xs text-teal-100 mt-0.5">
-                {lang === 'en' ? 'ITI-Verified Skilled Professionals' : 'ITI-सत्यापित कुशल कामगार'}
-              </p>
+          <div className="py-6 space-y-3">
+            <div className="w-12 h-12 rounded-full bg-emerald-700 text-white flex items-center justify-center shadow-md">
+              <Check className="w-6 h-6 stroke-[3]" />
             </div>
+            <h3 className="text-xl font-extrabold text-slate-900 leading-snug">
+              Thanks, your booking has been confirmed.
+            </h3>
+            <p className="text-xs text-slate-500 leading-relaxed">
+              Your ITI-verified professional is scheduled. You can review this booking anytime in the Admin tab.
+            </p>
+          </div>
+
+          <div className="bg-emerald-50/60 border border-emerald-100 rounded-2xl p-4 space-y-4">
+            <div className="flex items-center justify-between border-b border-emerald-100 pb-3">
+              <span className="text-xs font-bold text-emerald-900">{confirmedBooking.trade} Service</span>
+              <span className="text-xs font-extrabold text-emerald-700">₹{confirmedBooking.rate}</span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4 text-xs">
+              <div>
+                <p className="text-[10px] font-semibold text-slate-400 uppercase">Date</p>
+                <p className="font-bold text-slate-800 mt-0.5">{confirmedBooking.date}</p>
+              </div>
+              <div>
+                <p className="text-[10px] font-semibold text-slate-400 uppercase">Start Time</p>
+                <p className="font-bold text-slate-800 mt-0.5">{confirmedBooking.slot}</p>
+              </div>
+              <div className="col-span-2">
+                <p className="text-[10px] font-semibold text-slate-400 uppercase">Assigned Professional</p>
+                <p className="font-bold text-slate-800 mt-0.5">{confirmedBooking.name}</p>
+                {confirmedBooking.isTeam && confirmedBooking.members && (
+                  <p className="text-[11px] text-emerald-700 mt-0.5">
+                    Team: {confirmedBooking.members.join(' + ')}
+                  </p>
+                )}
+              </div>
+              <div>
+                <p className="text-[10px] font-semibold text-slate-400 uppercase">Worker Earnings (88%)</p>
+                <p className="font-bold text-emerald-700 mt-0.5">₹{confirmedBooking.workerEarns}</p>
+              </div>
+              <div>
+                <p className="text-[10px] font-semibold text-slate-400 uppercase">Platform Fee (12%)</p>
+                <p className="font-bold text-slate-700 mt-0.5">₹{confirmedBooking.fee}</p>
+              </div>
+            </div>
+          </div>
+
+          <button
+            onClick={() => setConfirmedBooking(null)}
+            className="mt-auto w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3.5 rounded-xl text-sm shadow-md transition"
+          >
+            Back to Explore
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // 4. MAIN APP VIEW (Matches Right-Side Green Explore & Profile Aesthetic)
+  return (
+    <div className="min-h-screen bg-slate-100 flex justify-center sm:py-4">
+      <div className="w-full max-w-md bg-white min-h-screen sm:min-h-[760px] sm:rounded-[36px] shadow-2xl flex flex-col relative overflow-hidden">
+
+        {/* Top Green Header */}
+        <header className="bg-emerald-800 text-white px-4 pt-5 pb-5">
+          <div className="flex items-center justify-between mb-3">
+            <div className="flex items-center gap-2">
+              <div className="w-7 h-7 rounded-full bg-emerald-600 flex items-center justify-center">
+                <BadgeCheck className="w-4 h-4 text-emerald-100" />
+              </div>
+              <div>
+                <p className="text-[11px] text-emerald-200 leading-none">
+                  {lang === 'en' ? 'Good Afternoon' : 'नमस्कार'}
+                </p>
+                <h1 className="text-sm font-bold tracking-tight mt-0.5">SaathiSeva</h1>
+              </div>
+            </div>
+
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setLang(lang === 'en' ? 'hi' : 'en')}
-                className="flex items-center gap-1 bg-white/15 hover:bg-white/25 border border-white/20 px-2.5 py-1.5 rounded-full text-xs font-semibold transition"
+                className="text-[11px] font-bold bg-emerald-700 hover:bg-emerald-600 px-2.5 py-1 rounded-full transition"
               >
-                <Globe className="w-3.5 h-3.5" /> {lang === 'en' ? 'हिंदी' : 'EN'}
+                {lang === 'en' ? 'हिंदी' : 'EN'}
               </button>
               <button
-                onClick={() => setIsLoggedIn(false)}
-                className="flex items-center gap-1 bg-white/15 hover:bg-white/25 border border-white/20 px-2.5 py-1.5 rounded-full text-xs font-semibold transition"
+                onClick={() => showToast('All ITI verifications are up to date.')}
+                className="p-1.5 rounded-full bg-emerald-700 hover:bg-emerald-600 transition"
+                title="Notifications"
+              >
+                <Bell className="w-4 h-4" />
+              </button>
+              <button
+                onClick={() => {
+                  setIsLoggedIn(false);
+                  setAuthScreen('splash');
+                }}
+                className="p-1.5 rounded-full bg-emerald-700 hover:bg-emerald-600 transition"
                 title="Logout"
               >
-                <LogOut className="w-3.5 h-3.5" />
+                <LogOut className="w-4 h-4" />
               </button>
             </div>
           </div>
 
+          {/* Pill-shaped Search Bar */}
           {role === 'customer' && (
-            <div className="mt-3 relative">
-              <Search className="w-4 h-4 text-teal-200 absolute left-3 top-1/2 -translate-y-1/2" />
+            <div className="relative">
+              <Search className="w-4 h-4 text-emerald-700 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={lang === 'en' ? 'Search carpenter, electrician, team...' : 'बढ़ई, इलेक्ट्रीशियन या टीम खोजें...'}
-                className="w-full bg-white/15 placeholder-teal-100/80 text-white text-sm pl-9 pr-3 py-2 rounded-xl border border-white/20 focus:outline-none focus:bg-white/25 transition"
+                placeholder={lang === 'en' ? 'Search for "Home Cleaning", "Carpenter"...' : '"सफाई", "बढ़ई" या काम खोजें...'}
+                className="w-full bg-white text-slate-800 placeholder-slate-400 text-xs font-medium pl-10 pr-4 py-2.5 rounded-full shadow-sm focus:outline-none focus:ring-2 focus:ring-emerald-400"
               />
             </div>
           )}
@@ -392,156 +550,156 @@ export default function App() {
 
         {/* Floating Toast */}
         {toast && (
-          <div className="fixed top-20 left-1/2 -translate-x-1/2 w-[90%] max-w-sm z-50 p-3 bg-slate-900 text-white text-xs font-medium rounded-2xl flex items-center gap-2 shadow-xl border border-white/10">
+          <div className="fixed top-20 left-1/2 -translate-x-1/2 w-[90%] max-w-sm z-50 p-3 bg-emerald-950 text-white text-xs font-medium rounded-2xl flex items-center gap-2 shadow-xl">
             <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
             <span>{toast}</span>
           </div>
         )}
 
-        {/* Main Content */}
-        <main className="p-4 pb-24 flex-1 space-y-4">
+        {/* Main Scrollable Content */}
+        <main className="p-4 pb-24 flex-1 overflow-y-auto space-y-5 bg-slate-50/60">
 
-          {/* CUSTOMER VIEW */}
+          {/* CUSTOMER / EXPLORE TAB */}
           {role === 'customer' && (
             <>
-              <div className="bg-white border border-teal-100 rounded-2xl p-3.5 shadow-sm flex items-center justify-between gap-3">
-                <div className="flex items-start gap-2.5">
-                  <div className="p-2 bg-teal-50 rounded-xl text-teal-700 shrink-0">
-                    <ShieldCheck className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h2 className="text-sm font-bold text-slate-900">
-                      {lang === 'en' ? 'Skill-First Matching' : 'कौशल-आधारित मिलान'}
-                    </h2>
-                    <p className="text-[11px] text-slate-500 mt-0.5">
-                      Book solo pros or 2-person ITI-verified teams.
-                    </p>
-                  </div>
-                </div>
-                <button
-                  onClick={() => setOnlyVerified(!onlyVerified)}
-                  className={`px-2.5 py-1.5 rounded-xl text-[11px] font-bold border transition shrink-0 ${
-                    onlyVerified
-                      ? 'bg-emerald-600 text-white border-emerald-600'
-                      : 'bg-slate-50 text-slate-600 border-slate-200'
-                  }`}
-                >
-                  {onlyVerified ? 'ITI Only ✓' : 'ITI Only'}
-                </button>
-              </div>
-
-              {/* Category Filter Chips */}
-              <div className="flex gap-2 overflow-x-auto pb-1">
-                {TRADES.map((trade) => (
+              {/* Popular Services Row */}
+              <section className="space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <h2 className="text-sm font-extrabold text-slate-900">Popular Services</h2>
                   <button
-                    key={trade}
-                    onClick={() => setSelectedTrade(trade)}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition border ${
-                      selectedTrade === trade
-                        ? 'bg-teal-700 text-white border-teal-700 shadow-sm'
-                        : 'bg-white text-slate-600 border-slate-200 hover:border-teal-300'
+                    onClick={() => setSelectedTrade('All')}
+                    className="text-[11px] font-semibold text-emerald-700"
+                  >
+                    View all ›
+                  </button>
+                </div>
+                <div className="flex gap-3 overflow-x-auto pb-1">
+                  {POPULAR_SERVICES.map((svc) => (
+                    <button
+                      key={svc.title}
+                      onClick={() => setSelectedTrade(svc.trade)}
+                      className="min-w-[145px] bg-white border border-slate-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition text-left shrink-0"
+                    >
+                      <div className="h-20 bg-gradient-to-br from-emerald-700 to-green-600 flex items-center justify-center text-3xl relative">
+                        <span>{svc.emoji}</span>
+                        <span className="absolute top-2 right-2 bg-emerald-950/70 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">
+                          From {svc.price}
+                        </span>
+                      </div>
+                      <div className="p-2.5">
+                        <p className="text-xs font-bold text-slate-800 truncate">{svc.title}</p>
+                        <p className="text-[10px] text-emerald-700 font-semibold mt-0.5">ITI Verified</p>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </section>
+
+              {/* Browse All Categories (Circular Icons) */}
+              <section className="space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <h2 className="text-sm font-extrabold text-slate-900">Browse all categories</h2>
+                  <button
+                    onClick={() => setOnlyVerified(!onlyVerified)}
+                    className={`text-[10px] font-bold px-2.5 py-1 rounded-full border transition ${
+                      onlyVerified
+                        ? 'bg-emerald-700 text-white border-emerald-700'
+                        : 'bg-white text-emerald-800 border-emerald-200'
                     }`}
                   >
-                    {trade !== 'All' && CATEGORY_META[trade] ? `${CATEGORY_META[trade].emoji} ` : ''}
-                    {trade}
+                    {onlyVerified ? 'ITI Only ✓' : 'ITI Only'}
                   </button>
-                ))}
-              </div>
+                </div>
+                <div className="flex gap-3 overflow-x-auto pb-1">
+                  {TRADES.map((trade) => {
+                    const active = selectedTrade === trade;
+                    return (
+                      <button
+                        key={trade}
+                        onClick={() => setSelectedTrade(trade)}
+                        className="flex flex-col items-center gap-1.5 shrink-0"
+                      >
+                        <div
+                          className={`w-12 h-12 rounded-full flex items-center justify-center text-lg border transition ${
+                            active
+                              ? 'bg-emerald-700 text-white border-emerald-700 shadow-md'
+                              : 'bg-emerald-50 text-emerald-800 border-emerald-100'
+                          }`}
+                        >
+                          {trade === 'All' ? '✨' : CATEGORY_META[trade]?.emoji}
+                        </div>
+                        <span className={`text-[10px] font-semibold ${active ? 'text-emerald-800' : 'text-slate-600'}`}>
+                          {trade === 'All' ? 'All' : CATEGORY_META[trade]?.label}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </section>
 
-              {/* Grouped Worker Sections */}
+              {/* Grouped Worker & Team Listings */}
               <div className="space-y-5">
                 {Object.entries(groupedWorkers).map(([trade, list]) => (
                   <section key={trade} className="space-y-2.5">
-                    <div className="flex items-center justify-between px-1">
-                      <h3 className="text-sm font-extrabold text-slate-800 flex items-center gap-1.5">
+                    <div className="flex items-center justify-between">
+                      <h3 className="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
                         <span>{CATEGORY_META[trade]?.emoji}</span>
                         <span>{CATEGORY_META[trade]?.label || trade}</span>
                       </h3>
-                      <span className="text-[11px] font-bold text-teal-700 bg-teal-50 border border-teal-100 px-2 py-0.5 rounded-full">
-                        {list.length} listings
+                      <span className="text-[10px] font-bold text-emerald-700">
+                        {list.length} available
                       </span>
                     </div>
 
-                    <div className="space-y-3">
+                    <div className="space-y-2.5">
                       {list.map((worker) => (
                         <div
                           key={worker.id}
-                          className={`bg-white border rounded-2xl p-4 shadow-sm hover:shadow-md transition space-y-3 ${
-                            worker.isTeam ? 'border-purple-200 ring-1 ring-purple-100' : 'border-slate-200/80'
-                          }`}
+                          className="bg-white border border-slate-100 rounded-2xl p-3.5 shadow-sm hover:shadow-md transition space-y-2.5"
                         >
                           <div className="flex items-start gap-3">
-                            <div
-                              className={`w-12 h-12 rounded-2xl ${worker.avatarBg} text-white font-bold flex items-center justify-center text-sm shadow-sm shrink-0`}
-                            >
+                            <div className={`w-11 h-11 rounded-full flex items-center justify-center font-bold text-xs text-white shrink-0 ${
+                              worker.isTeam ? 'bg-emerald-900' : 'bg-emerald-700'
+                            }`}>
                               {worker.initials}
                             </div>
 
                             <div className="flex-1 min-w-0">
                               <div className="flex justify-between items-start gap-2">
                                 <div>
-                                  <h4 className="font-bold text-slate-900 truncate">{worker.name}</h4>
-                                  <div className="flex items-center gap-2 text-xs text-slate-500 mt-0.5">
-                                    <span>{worker.trade}</span>
+                                  <h4 className="font-bold text-slate-900 text-sm truncate">{worker.name}</h4>
+                                  <p className="text-[11px] text-slate-500 flex items-center gap-1 mt-0.5">
+                                    <MapPin className="w-3 h-3 text-emerald-600" /> {worker.distance}
                                     <span>•</span>
-                                    <span className="inline-flex items-center gap-0.5">
-                                      <MapPin className="w-3 h-3 text-teal-600" /> {worker.distance}
-                                    </span>
-                                  </div>
+                                    <Star className="w-3 h-3 text-emerald-600 fill-emerald-600" /> {worker.rating}
+                                  </p>
                                   {worker.isTeam && worker.members && (
-                                    <p className="text-[11px] text-purple-700 font-medium mt-1">
-                                      Includes: {worker.members.join(' + ')}
+                                    <p className="text-[10px] text-emerald-700 font-semibold mt-0.5">
+                                      Team of {worker.teamSize}: {worker.members.join(' + ')}
                                     </p>
                                   )}
                                 </div>
-                                <div className="text-right shrink-0">
-                                  <p className="font-extrabold text-teal-700 text-base">₹{worker.rate}</p>
-                                  <p className="text-[10px] text-slate-400">
-                                    {worker.isTeam ? 'team rate' : 'per visit'}
-                                  </p>
-                                </div>
+                                <span className="bg-emerald-700 text-white text-[10px] font-bold px-2.5 py-1 rounded-full shrink-0">
+                                  ₹{worker.rate}
+                                </span>
                               </div>
                             </div>
                           </div>
 
-                          <div className="flex flex-wrap items-center gap-1.5">
-                            {worker.isTeam && (
-                              <span className="inline-flex items-center gap-1 text-[11px] bg-purple-100 text-purple-800 border border-purple-200 px-2 py-0.5 rounded-full font-semibold">
-                                <Users className="w-3 h-3" /> Team of {worker.teamSize}
-                              </span>
-                            )}
-                            {renderBadge(worker.level)}
-                            {worker.level >= 2 && (
-                              <span className="inline-flex items-center gap-1 text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full font-mono font-semibold">
-                                {worker.itiId}
-                              </span>
-                            )}
-                            <span className="inline-flex items-center gap-1 text-xs text-slate-700 ml-auto font-bold bg-slate-100 px-2 py-0.5 rounded-full">
-                              <Star className="w-3 h-3 text-amber-500 fill-amber-500" /> {worker.rating}
-                            </span>
-                          </div>
-
-                          <div className="flex items-center gap-3 pt-2.5 border-t border-slate-100">
-                            <div className="flex-1">
-                              <div className="flex justify-between text-[11px] mb-1">
-                                <span className="text-slate-500 font-medium">Skill Match</span>
-                                <span className="font-bold text-teal-700">{worker.matchScore}%</span>
-                              </div>
-                              <div className="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
-                                <div
-                                  className="bg-gradient-to-r from-teal-500 to-emerald-500 h-full rounded-full transition-all duration-500"
-                                  style={{ width: `${worker.matchScore}%` }}
-                                />
-                              </div>
+                          <div className="flex items-center justify-between pt-2 border-t border-slate-100">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              {renderBadge(worker.level)}
+                              {worker.isTeam && (
+                                <span className="text-[10px] font-bold bg-emerald-900 text-white px-2 py-0.5 rounded-full">
+                                  2-Person Crew
+                                </span>
+                              )}
                             </div>
                             <button
                               onClick={() => openBookingModal(worker)}
-                              className={`active:scale-95 text-white text-xs font-semibold px-4 py-2.5 rounded-xl flex items-center gap-1 shadow-sm transition shrink-0 ${
-                                worker.isTeam ? 'bg-purple-700 hover:bg-purple-800' : 'bg-teal-700 hover:bg-teal-800'
-                              }`}
+                              className="text-xs font-bold text-emerald-700 hover:text-emerald-900 inline-flex items-center gap-0.5"
                             >
-                              {worker.isTeam ? 'Book Team' : lang === 'en' ? 'Book Slot' : 'बुक करें'}
-                              <ArrowRight className="w-3.5 h-3.5" />
+                              Book Slot <ChevronRight className="w-3.5 h-3.5" />
                             </button>
                           </div>
                         </div>
@@ -556,8 +714,8 @@ export default function App() {
           {/* WORKER DASHBOARD */}
           {role === 'worker' && (
             <div className="space-y-4">
-              <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex items-center gap-3">
-                <div className={`w-12 h-12 rounded-2xl ${activeWorker.avatarBg} text-white font-bold flex items-center justify-center`}>
+              <div className="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm flex items-center gap-3">
+                <div className="w-12 h-12 rounded-full bg-emerald-700 text-white font-bold flex items-center justify-center">
                   {activeWorker.initials}
                 </div>
                 <div className="flex-1">
@@ -568,50 +726,47 @@ export default function App() {
               </div>
 
               <div className="grid grid-cols-2 gap-3">
-                <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
-                  <div className="flex items-center gap-1.5 text-xs text-slate-500 font-medium">
-                    <Wallet className="w-3.5 h-3.5 text-teal-600" /> Direct Earnings
-                  </div>
-                  <p className="text-2xl font-extrabold text-slate-900 mt-1.5">
+                <div className="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm">
+                  <p className="text-xs text-slate-500 font-medium flex items-center gap-1">
+                    <Wallet className="w-3.5 h-3.5 text-emerald-700" /> Direct Earnings
+                  </p>
+                  <p className="text-2xl font-extrabold text-slate-900 mt-1">
                     ₹{activeWorker.jobsValue.toLocaleString()}
                   </p>
-                  <p className="text-[10px] text-emerald-700 font-semibold mt-0.5">88% of every booking</p>
+                  <p className="text-[10px] text-emerald-700 font-semibold">88% payout</p>
                 </div>
-                <div className="bg-gradient-to-br from-blue-50 to-teal-50 border border-blue-200 rounded-2xl p-4 shadow-sm">
-                  <div className="flex items-center gap-1.5 text-xs text-blue-800 font-medium">
-                    <Award className="w-3.5 h-3.5" /> Verified Jobs
-                  </div>
-                  <p className="text-2xl font-extrabold text-blue-900 mt-1.5">
+                <div className="bg-emerald-50 border border-emerald-100 rounded-2xl p-4 shadow-sm">
+                  <p className="text-xs text-emerald-800 font-medium flex items-center gap-1">
+                    <Award className="w-3.5 h-3.5" /> Completed
+                  </p>
+                  <p className="text-2xl font-extrabold text-emerald-900 mt-1">
                     {activeWorker.completedJobs}
                   </p>
-                  <p className="text-[10px] text-blue-700 font-semibold mt-0.5">{activeWorker.rating}★ avg rating</p>
+                  <p className="text-[10px] text-emerald-700 font-semibold">{activeWorker.rating}★ rating</p>
                 </div>
               </div>
 
-              <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-2.5">
-                <div className="flex justify-between items-center">
-                  <h3 className="text-sm font-bold text-slate-900">ITI Skill Passport</h3>
-                  <span className="text-xs font-bold text-teal-700">{activeWorker.completedJobs}/50 jobs</span>
+              <div className="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm space-y-2">
+                <div className="flex justify-between text-xs font-bold">
+                  <span className="text-slate-900">ITI Skill Passport</span>
+                  <span className="text-emerald-700">{activeWorker.completedJobs}/50 jobs</span>
                 </div>
-                <p className="text-xs text-slate-500">
-                  Zero middlemen. Your ITI verification boosts your ranking and direct household bookings.
-                </p>
-                <div className="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                <div className="w-full bg-emerald-50 h-2.5 rounded-full overflow-hidden">
                   <div
-                    className="bg-gradient-to-r from-teal-600 to-emerald-500 h-full rounded-full transition-all"
+                    className="bg-emerald-700 h-full rounded-full"
                     style={{ width: `${Math.min(100, (activeWorker.completedJobs / 50) * 100)}%` }}
                   />
                 </div>
                 <p className="text-[11px] text-slate-500">
-                  {Math.max(0, 50 - activeWorker.completedJobs)} more jobs to unlock L3 ITI Master badge.
+                  {Math.max(0, 50 - activeWorker.completedJobs)} more jobs to reach L3 ITI Master.
                 </p>
               </div>
 
               <button
-                onClick={() => showToast('SOS Alert sent with live location to emergency contact.')}
-                className="w-full flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 active:scale-95 text-white font-bold py-3.5 rounded-2xl text-sm shadow-md transition"
+                onClick={() => showToast('Emergency SOS alert sent with live location.')}
+                className="w-full bg-emerald-900 hover:bg-emerald-950 text-white font-bold py-3.5 rounded-xl text-sm flex items-center justify-center gap-2 shadow-sm"
               >
-                <AlertTriangle className="w-4 h-4" /> One-Tap Safety SOS
+                <AlertTriangle className="w-4 h-4" /> Safety SOS Check-in
               </button>
             </div>
           )}
@@ -619,17 +774,17 @@ export default function App() {
           {/* ITI ASSESSOR VIEW */}
           {role === 'assessor' && (
             <div className="space-y-4">
-              <div className="bg-blue-50 border border-blue-200 rounded-2xl p-3.5">
-                <h2 className="text-sm font-bold text-blue-900">ITI Practical Skill Verification</h2>
-                <p className="text-xs text-blue-700 mt-0.5">
-                  Assess workers practically before granting the L2 ITI Verified badge.
+              <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4">
+                <h2 className="text-sm font-bold text-emerald-900">ITI Practical Skill Verification</h2>
+                <p className="text-xs text-emerald-700 mt-0.5">
+                  Assess workers practically before issuing an ITI Verified ID.
                 </p>
               </div>
 
-              <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-4">
+              <div className="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm space-y-4">
                 <div className="flex justify-between items-center pb-3 border-b border-slate-100">
                   <div className="flex items-center gap-2.5">
-                    <div className={`w-10 h-10 rounded-xl ${pendingWorker.avatarBg} text-white font-bold flex items-center justify-center text-xs`}>
+                    <div className="w-10 h-10 rounded-full bg-emerald-700 text-white font-bold flex items-center justify-center text-xs">
                       {pendingWorker.initials}
                     </div>
                     <div>
@@ -641,12 +796,10 @@ export default function App() {
                 </div>
 
                 {Object.keys(checklist).map((key) => (
-                  <div key={key} className="space-y-1.5">
+                  <div key={key} className="space-y-1">
                     <div className="flex justify-between text-xs">
-                      <span className="capitalize font-semibold text-slate-700">{key} Score</span>
-                      <span className="font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded-md">
-                        {checklist[key]}/10
-                      </span>
+                      <span className="capitalize font-semibold text-slate-700">{key}</span>
+                      <span className="font-bold text-emerald-700">{checklist[key]}/10</span>
                     </div>
                     <input
                       type="range"
@@ -654,21 +807,19 @@ export default function App() {
                       max="10"
                       value={checklist[key]}
                       onChange={(e) => setChecklist({ ...checklist, [key]: Number(e.target.value) })}
-                      className="w-full accent-teal-700 cursor-pointer"
+                      className="w-full accent-emerald-700"
                     />
                   </div>
                 ))}
 
-                <div className="bg-slate-50 rounded-xl p-3 flex justify-between items-center text-xs">
-                  <span className="text-slate-600 font-medium">ITI Pass Threshold (7.0+)</span>
-                  <span className={`font-extrabold text-sm ${avgChecklistScore >= 7 ? 'text-emerald-700' : 'text-red-600'}`}>
-                    {avgChecklistScore} / 10
-                  </span>
+                <div className="bg-emerald-50 rounded-xl p-3 flex justify-between items-center text-xs">
+                  <span className="text-emerald-900 font-medium">Average (Pass: 7.0+)</span>
+                  <span className="font-extrabold text-emerald-800 text-sm">{avgChecklistScore} / 10</span>
                 </div>
 
                 <button
                   onClick={() => handlePassAssessment(pendingWorker.id)}
-                  className="w-full bg-blue-700 hover:bg-blue-800 active:scale-95 text-white font-bold py-3 rounded-xl text-sm shadow-sm transition"
+                  className="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-xl text-sm shadow-sm transition"
                 >
                   Approve & Issue ITI Verification ID
                 </button>
@@ -676,48 +827,52 @@ export default function App() {
             </div>
           )}
 
-          {/* ADMIN PLATFORM OVERVIEW */}
+          {/* ADMIN / MORE VIEW */}
           {role === 'admin' && (
             <div className="space-y-4">
-              <h2 className="text-base font-bold text-slate-900">Platform Overview</h2>
+              <div className="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm">
+                <h2 className="text-base font-extrabold text-slate-900">Hello, Admin</h2>
+                <p className="text-xs text-slate-500 mt-0.5">SaathiSeva Platform Overview</p>
+              </div>
+
               <div className="grid grid-cols-2 gap-3">
-                <div className="bg-gradient-to-br from-teal-700 to-teal-800 text-white rounded-2xl p-4 shadow-md">
-                  <p className="text-xs text-teal-100 flex items-center gap-1">
+                <div className="bg-emerald-800 text-white rounded-2xl p-4 shadow-sm">
+                  <p className="text-[11px] text-emerald-100 flex items-center gap-1">
                     <TrendingUp className="w-3.5 h-3.5" /> Commission (12%)
                   </p>
-                  <p className="text-2xl font-extrabold mt-1">₹{totalCommission.toLocaleString()}</p>
+                  <p className="text-xl font-extrabold mt-1">₹{totalCommission.toLocaleString()}</p>
                 </div>
-                <div className="bg-gradient-to-br from-slate-800 to-slate-900 text-white rounded-2xl p-4 shadow-md">
-                  <p className="text-xs text-slate-300">Total Bookings</p>
-                  <p className="text-2xl font-extrabold mt-1">₹{totalBookingValue.toLocaleString()}</p>
+                <div className="bg-emerald-600 text-white rounded-2xl p-4 shadow-sm">
+                  <p className="text-[11px] text-emerald-50">Total Bookings</p>
+                  <p className="text-xl font-extrabold mt-1">₹{totalBookingValue.toLocaleString()}</p>
                 </div>
               </div>
 
-              <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm text-xs text-slate-600 space-y-2">
-                <p className="font-bold text-slate-800 text-sm mb-1">Commission-Driven Split</p>
-                <div className="w-full h-3 rounded-full overflow-hidden flex">
-                  <div className="bg-emerald-500 h-full" style={{ width: '88%' }} />
-                  <div className="bg-teal-600 h-full" style={{ width: '12%' }} />
+              <div className="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm space-y-2 text-xs">
+                <div className="flex justify-between font-bold text-slate-800">
+                  <span>Commission Split</span>
+                  <span className="text-emerald-700">{verifiedCount}/{workers.length} ITI Verified</span>
                 </div>
-                <div className="flex justify-between pt-1">
-                  <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-emerald-500" /> 88% Direct to Worker</span>
-                  <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-teal-600" /> 12% Platform Fee</span>
+                <div className="w-full h-2.5 rounded-full overflow-hidden flex bg-slate-100">
+                  <div className="bg-emerald-700 h-full" style={{ width: '88%' }} />
+                  <div className="bg-emerald-300 h-full" style={{ width: '12%' }} />
                 </div>
-                <p className="pt-2 border-t border-slate-100">
-                  <strong>ITI-Verified Listings:</strong> {verifiedCount} / {workers.length} (including 2-person teams)
-                </p>
+                <div className="flex justify-between text-[11px] text-slate-500">
+                  <span>88% Direct to Worker</span>
+                  <span>12% Platform Fee</span>
+                </div>
               </div>
 
               {recentBookings.length > 0 && (
-                <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-2">
-                  <h3 className="text-sm font-bold text-slate-800">Recent Pre-Bookings</h3>
+                <div className="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm space-y-2">
+                  <h3 className="text-xs font-extrabold text-slate-800 uppercase tracking-wide">Recent Pre-Bookings</h3>
                   {recentBookings.map((b) => (
                     <div key={b.id} className="flex justify-between items-center text-xs py-1.5 border-b last:border-0 border-slate-100">
                       <div>
-                        <p className="font-semibold text-slate-800">{b.name} ({b.trade})</p>
-                        <p className="text-slate-400">{b.date} • {b.slot} • Fee: ₹{b.fee}</p>
+                        <p className="font-bold text-slate-800">{b.name}</p>
+                        <p className="text-[11px] text-slate-400">{b.date} • {b.slot}</p>
                       </div>
-                      <span className="font-bold text-teal-700">₹{b.rate}</span>
+                      <span className="font-bold text-emerald-700">₹{b.rate}</span>
                     </div>
                   ))}
                 </div>
@@ -726,13 +881,13 @@ export default function App() {
           )}
         </main>
 
-        {/* Bottom Navigation */}
-        <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white/95 backdrop-blur-md border-t border-slate-200 px-2 py-2 grid grid-cols-4 gap-1 z-30">
+        {/* Clean Bottom Navigation */}
+        <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md sm:rounded-b-[36px] bg-white border-t border-slate-100 px-3 py-2 grid grid-cols-4 gap-1 z-30">
           {[
-            { id: 'customer', label: 'Book', icon: Users },
+            { id: 'customer', label: 'Explore', icon: Search },
             { id: 'worker', label: 'Worker', icon: Briefcase },
             { id: 'assessor', label: 'ITI Verify', icon: ClipboardCheck },
-            { id: 'admin', label: 'Admin', icon: LayoutDashboard }
+            { id: 'admin', label: 'More', icon: Menu }
           ].map(({ id, label, icon: Icon }) => {
             const active = role === id;
             return (
@@ -740,19 +895,19 @@ export default function App() {
                 key={id}
                 onClick={() => setRole(id)}
                 className={`flex flex-col items-center justify-center py-1.5 rounded-xl transition ${
-                  active ? 'text-teal-700 bg-teal-50' : 'text-slate-400 hover:text-slate-600'
+                  active ? 'text-emerald-700' : 'text-slate-400 hover:text-emerald-600'
                 }`}
               >
                 <Icon className="w-5 h-5" />
-                <span className="text-[10px] font-semibold mt-0.5">{label}</span>
+                <span className="text-[10px] font-bold mt-0.5">{label}</span>
               </button>
             );
           })}
         </nav>
 
-        {/* Pre-Booking Modal with Upcoming Dates & Available Slots */}
+        {/* Pre-Booking Modal */}
         {selectedWorker && (
-          <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-4 z-50">
+          <div className="fixed inset-0 bg-emerald-950/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-4 z-50">
             <div className="bg-white w-full max-w-sm rounded-3xl p-5 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
               <div className="flex justify-between items-start">
                 <div>
@@ -763,23 +918,23 @@ export default function App() {
                     {selectedWorker.name} • {selectedWorker.trade}
                   </p>
                   {selectedWorker.isTeam && selectedWorker.members && (
-                    <p className="text-[11px] text-purple-700 font-semibold mt-0.5">
+                    <p className="text-[11px] text-emerald-700 font-semibold mt-0.5">
                       Team of {selectedWorker.teamSize}: {selectedWorker.members.join(' & ')}
                     </p>
                   )}
                 </div>
                 <button
                   onClick={() => setSelectedWorker(null)}
-                  className="p-1.5 rounded-full bg-slate-100 text-slate-500 hover:text-slate-800"
+                  className="p-1.5 rounded-full bg-slate-100 text-slate-500"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
 
-              {/* Date Picker (Next 5 Days) */}
+              {/* Date Picker */}
               <div>
                 <p className="text-xs font-semibold text-slate-700 mb-2 flex items-center gap-1.5">
-                  <CalendarDays className="w-3.5 h-3.5 text-teal-600" /> Select Date
+                  <CalendarDays className="w-3.5 h-3.5 text-emerald-700" /> Select Upcoming Date
                 </p>
                 <div className="flex gap-2 overflow-x-auto pb-1">
                   {UPCOMING_DATES.map((d) => {
@@ -795,11 +950,11 @@ export default function App() {
                         }}
                         className={`flex flex-col items-center justify-center min-w-[72px] py-2 px-2 rounded-xl border text-center transition shrink-0 ${
                           active
-                            ? 'bg-teal-700 text-white border-teal-700 shadow-sm'
-                            : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-teal-300'
+                            ? 'bg-emerald-700 text-white border-emerald-700'
+                            : 'bg-slate-50 text-slate-700 border-slate-200'
                         }`}
                       >
-                        <span className={`text-[10px] font-semibold ${active ? 'text-teal-100' : 'text-slate-400'}`}>
+                        <span className={`text-[10px] font-semibold ${active ? 'text-emerald-100' : 'text-slate-400'}`}>
                           {d.dayName}
                         </span>
                         <span className="text-xs font-extrabold mt-0.5">{d.dateLabel}</span>
@@ -813,9 +968,9 @@ export default function App() {
               <div>
                 <div className="flex items-center justify-between mb-2">
                   <p className="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-teal-600" /> Available Time Slots
+                    <Clock className="w-3.5 h-3.5 text-emerald-700" /> Available Slots
                   </p>
-                  <span className="text-[10px] font-semibold text-emerald-700">
+                  <span className="text-[10px] font-bold text-emerald-700">
                     {TIME_SLOTS.filter((s) => !isSlotBooked(selectedWorker.id, selectedDate, s)).length} open
                   </span>
                 </div>
@@ -833,12 +988,12 @@ export default function App() {
                           booked
                             ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed line-through'
                             : active
-                            ? 'bg-teal-700 text-white border-teal-700 shadow-sm'
-                            : 'bg-emerald-50/60 text-emerald-800 border-emerald-200 hover:border-teal-400'
+                            ? 'bg-emerald-700 text-white border-emerald-700'
+                            : 'bg-emerald-50/70 text-emerald-800 border-emerald-200'
                         }`}
                       >
                         <span>{slot}</span>
-                        <span className={`text-[9px] font-bold mt-0.5 ${booked ? 'text-slate-400 no-underline' : active ? 'text-teal-100' : 'text-emerald-600'}`}>
+                        <span className={`text-[9px] font-bold mt-0.5 ${booked ? 'text-slate-400' : active ? 'text-emerald-100' : 'text-emerald-700'}`}>
                           {booked ? 'Booked' : 'Available'}
                         </span>
                       </button>
@@ -848,23 +1003,22 @@ export default function App() {
               </div>
 
               {/* Fee Breakdown */}
-              <div className="bg-slate-50 border border-slate-100 rounded-2xl p-3.5 space-y-2 text-xs">
-                <p className="font-bold text-slate-800 mb-1">Transparent Fee Breakdown</p>
+              <div className="bg-emerald-50/60 border border-emerald-100 rounded-2xl p-3.5 space-y-2 text-xs">
                 <div className="flex justify-between">
                   <span className="text-slate-600">
                     {selectedWorker.isTeam ? 'Team Earnings (88%)' : 'Worker Earnings (88%)'}
                   </span>
-                  <span className="font-bold text-emerald-700">
+                  <span className="font-bold text-emerald-800">
                     ₹{selectedWorker.rate - Math.round(selectedWorker.rate * PLATFORM_FEE_RATE)}
                   </span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-600">Platform Commission (12%)</span>
-                  <span className="text-teal-700 font-bold">
+                  <span className="text-emerald-700 font-bold">
                     ₹{Math.round(selectedWorker.rate * PLATFORM_FEE_RATE)}
                   </span>
                 </div>
-                <div className="border-t border-slate-200 pt-2 flex justify-between text-sm font-extrabold text-slate-900">
+                <div className="border-t border-emerald-100 pt-2 flex justify-between text-sm font-extrabold text-slate-900">
                   <span>Total Payable</span>
                   <span>₹{selectedWorker.rate}</span>
                 </div>
@@ -880,11 +1034,9 @@ export default function App() {
                 <button
                   disabled={!selectedSlot}
                   onClick={() => handleConfirmBooking(selectedWorker)}
-                  className={`flex-1 py-3 rounded-xl disabled:bg-slate-300 text-white text-xs font-bold shadow-md transition ${
-                    selectedWorker.isTeam ? 'bg-purple-700 hover:bg-purple-800' : 'bg-teal-700 hover:bg-teal-800'
-                  }`}
+                  className="flex-1 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 disabled:bg-slate-300 text-white text-xs font-bold shadow-md transition"
                 >
-                  Pre-Book ₹{selectedWorker.rate}
+                  Confirm Booking
                 </button>
               </div>
             </div>
