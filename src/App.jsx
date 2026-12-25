@@ -223,7 +223,24 @@ export default function App() {
 
   const [totalCommission, setTotalCommission] = useState(24480);
   const [totalBookingValue, setTotalBookingValue] = useState(204000);
-  const [recentBookings, setRecentBookings] = useState([]);
+  const [recentBookings, setRecentBookings] = useState([
+    {
+      id: 101,
+      workerId: 2,
+      name: "Amit Verma",
+      customerName: "Priya Sharma",
+      area: "Indirapuram, Ghaziabad",
+      trade: "Electrician",
+      rate: 600,
+      fee: 72,
+      workerEarns: 528,
+      date: "Today",
+      slot: "3:30 PM",
+      status: "pending", // 'pending' | 'accepted' | 'rejected'
+      workerRated: false,
+      customerRated: false
+    }
+  ]);
   const [toast, setToast] = useState('');
 
   // Dual-way rating state
@@ -306,6 +323,17 @@ export default function App() {
     setAuthScreen(targetScreen);
   };
 
+  const handleBookingDecision = (bookingId, decision) => {
+    setRecentBookings((prev) =>
+      prev.map((b) => (b.id === bookingId ? { ...b, status: decision } : b))
+    );
+    if (decision === 'accepted') {
+      showToast('Booking accepted! The customer has been notified.');
+    } else {
+      showToast('Booking rejected.');
+    }
+  };
+
   const handleTranslateMessage = async (msg) => {
     if (!msg.text) return;
     if (translatedTexts[msg.id]) {
@@ -353,7 +381,6 @@ export default function App() {
   };
 
   const openChat = (worker) => {
-    // Strictly lock chat sender identity to the logged-in role
     const lockedSender = authRole === 'worker' ? 'worker' : 'customer';
     setChatSender(lockedSender);
     setChatWorker(worker);
@@ -474,6 +501,8 @@ export default function App() {
       id: Date.now(),
       workerId: worker.id,
       name: worker.name,
+      customerName: "Household Customer",
+      area: "Ghaziabad, UP",
       trade: worker.trade,
       rate: total,
       fee,
@@ -482,6 +511,7 @@ export default function App() {
       slot: selectedSlot,
       isTeam: worker.isTeam,
       members: worker.members,
+      status: 'pending',
       workerRated: false,
       customerRated: false
     };
@@ -767,10 +797,10 @@ export default function App() {
               <Check className="w-6 h-6 stroke-[3]" />
             </div>
             <h3 className="text-xl font-extrabold text-slate-900 leading-snug">
-              Thanks, your booking has been confirmed.
+              Thanks, your booking request has been sent.
             </h3>
             <p className="text-xs text-slate-500 leading-relaxed">
-              Your ITI-verified professional is scheduled. You can message, send photos, send a voice note, or use the AI Translator before the visit.
+              Your ITI-verified professional can now accept or reject your request. You can message, send photos, send a voice note, or use the AI Translator below.
             </p>
           </div>
 
@@ -1124,6 +1154,78 @@ export default function App() {
                 </div>
               </div>
 
+              {/* Incoming Customer Requests (Accept / Reject) */}
+              <div className="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm space-y-3">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-xs font-extrabold text-slate-900 uppercase tracking-wide">
+                    Booking Requests
+                  </h3>
+                  <span className="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">
+                    {recentBookings.filter((b) => b.status === 'pending').length} pending
+                  </span>
+                </div>
+
+                {recentBookings.length === 0 ? (
+                  <p className="text-xs text-slate-400">No requests yet.</p>
+                ) : (
+                  recentBookings.map((b) => (
+                    <div
+                      key={b.id}
+                      className="bg-slate-50 border border-slate-100 rounded-xl p-3 space-y-2.5 text-xs"
+                    >
+                      <div className="flex justify-between items-start gap-2">
+                        <div>
+                          <p className="font-bold text-slate-900">
+                            {b.customerName || 'Household Customer'}
+                          </p>
+                          <p className="text-[11px] text-slate-500">
+                            {b.date} • {b.slot} • {b.area || 'Ghaziabad'}
+                          </p>
+                          <p className="text-[11px] font-bold text-emerald-700 mt-0.5">
+                            Your payout: ₹{b.workerEarns} (88%)
+                          </p>
+                        </div>
+
+                        {b.status === 'accepted' && (
+                          <span className="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">
+                            Accepted ✓
+                          </span>
+                        )}
+                        {b.status === 'rejected' && (
+                          <span className="text-[10px] font-bold bg-red-100 text-red-700 px-2 py-0.5 rounded-full">
+                            Rejected
+                          </span>
+                        )}
+                        {b.status === 'pending' && (
+                          <span className="text-[10px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">
+                            Pending
+                          </span>
+                        )}
+                      </div>
+
+                      {b.status === 'pending' && (
+                        <div className="flex gap-2 pt-1">
+                          <button
+                            type="button"
+                            onClick={() => handleBookingDecision(b.id, 'rejected')}
+                            className="flex-1 py-2 rounded-lg border border-red-200 bg-white text-red-600 hover:bg-red-50 font-bold text-xs transition"
+                          >
+                            Reject
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleBookingDecision(b.id, 'accepted')}
+                            className="flex-1 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-sm transition"
+                          >
+                            Accept
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  ))
+                )}
+              </div>
+
               <button
                 onClick={() => openChat(activeWorker)}
                 className="w-full bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 text-emerald-900 font-bold py-3 rounded-xl text-xs flex items-center justify-center gap-2 transition"
@@ -1280,7 +1382,7 @@ export default function App() {
                     <div key={b.id} className="flex justify-between items-center text-xs py-1.5 border-b last:border-0 border-slate-100">
                       <div>
                         <p className="font-bold text-slate-800">{b.name}</p>
-                        <p className="text-[11px] text-slate-400">{b.date} • {b.slot}</p>
+                        <p className="text-[11px] text-slate-400">{b.date} • {b.slot} • {b.status}</p>
                       </div>
                       <span className="font-bold text-emerald-700">₹{b.rate}</span>
                     </div>
@@ -1291,7 +1393,7 @@ export default function App() {
           )}
         </main>
 
-        {/* Bottom Navigation — Only Shows Logged-In Role + Switch Role */}
+        {/* Bottom Navigation — Only Shows Logged-In Role + Log Out */}
         <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md sm:rounded-b-[36px] bg-white border-t border-slate-100 px-3 py-2 flex items-center justify-around z-30">
           {authRole === 'customer' && (
             <button
@@ -1334,11 +1436,11 @@ export default function App() {
           )}
 
           <button
-            onClick={() => handleLogout('login')}
-            className="flex flex-col items-center justify-center py-1.5 px-4 rounded-xl text-slate-400 hover:text-emerald-600 transition"
+            onClick={() => handleLogout('splash')}
+            className="flex flex-col items-center justify-center py-1.5 px-4 rounded-xl text-slate-400 hover:text-red-600 transition"
           >
             <LogOut className="w-5 h-5" />
-            <span className="text-[10px] font-bold mt-0.5">Switch Role</span>
+            <span className="text-[10px] font-bold mt-0.5">Log Out</span>
           </button>
         </nav>
 
@@ -1373,7 +1475,6 @@ export default function App() {
                 </button>
               </div>
 
-              {/* Locked Sender Badge + AI Translator Language Selector */}
               <div className="bg-emerald-50 border-b border-emerald-100 px-3 py-2 flex items-center justify-between gap-2 text-[11px]">
                 <span className="font-bold text-emerald-800">
                   Sending as: {chatSender === 'worker' ? 'Worker' : 'Household'}
@@ -1395,7 +1496,6 @@ export default function App() {
                 </select>
               </div>
 
-              {/* Messages Area */}
               <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50">
                 {(messagesByWorker[chatWorker.id] || []).map((msg) => {
                   const isMine = msg.sender === chatSender;
