@@ -231,7 +231,7 @@ export default function App() {
   const [ratingStars, setRatingStars] = useState(5);
   const [ratingComment, setRatingComment] = useState('');
 
-  // Direct Chatbox state (Text, Image, Voice — No AI Translator)
+  // Direct Chatbox state (Text, Image, Voice + AI Language Translator)
   const [chatWorker, setChatWorker] = useState(null);
   const [chatSender, setChatSender] = useState('customer'); // 'customer' | 'worker'
   const [chatInput, setChatInput] = useState('');
@@ -244,6 +244,22 @@ export default function App() {
       { id: 2, sender: 'customer', type: 'text', text: 'Sure, sending a photo and voice note in a moment.', time: '10:16 AM' }
     ]
   });
+
+  // AI Language Translator state
+  const [translateTargetLang, setTranslateTargetLang] = useState('hi'); // 'hi' | 'en' | 'bn' | 'mr' | 'ta'
+  const [translatedTexts, setTranslatedTexts] = useState({}); // { [msgId]: string }
+  const [translatingId, setTranslatingId] = useState(null);
+
+  const FALLBACK_TRANSLATIONS = {
+    hi: {
+      "Namaste! Please share a photo of the switchboard if possible.": "नमस्ते! यदि संभव हो तो कृपया स्विचबोर्ड की एक फोटो भेज दें।",
+      "Sure, sending a photo and voice note in a moment.": "ज़रूर, मैं अभी एक फोटो और वॉइस नोट भेज रहा/रही हूँ।"
+    },
+    en: {
+      "नमस्ते! यदि संभव हो तो कृपया स्विचबोर्ड की एक फोटो भेज दें।": "Hello! If possible, please share a photo of the switchboard.",
+      "ज़रूर, मैं अभी एक फोटो और वॉइस नोट भेज रहा/रही हूँ।": "Sure, I am sending a photo and voice note right away."
+    }
+  };
 
   const fileInputRef = useRef(null);
   const recordTimerRef = useRef(null);
@@ -271,6 +287,52 @@ export default function App() {
   const showToast = (msg) => {
     setToast(msg);
     setTimeout(() => setToast(''), 3000);
+  };
+
+  const handleTranslateMessage = async (msg) => {
+    if (!msg.text) return;
+    if (translatedTexts[msg.id]) {
+      setTranslatedTexts((prev) => {
+        const copy = { ...prev };
+        delete copy[msg.id];
+        return copy;
+      });
+      return;
+    }
+
+    setTranslatingId(msg.id);
+    try {
+      if ('Translator' in self) {
+        let sourceLang = translateTargetLang === 'hi' ? 'en' : 'hi';
+        if ('LanguageDetector' in self) {
+          const detector = await self.LanguageDetector.create();
+          const detected = await detector.detect(msg.text);
+          if (detected?.[0]?.detectedLanguage) {
+            sourceLang = detected[0].detectedLanguage;
+          }
+          detector.destroy?.();
+        }
+        const translator = await self.Translator.create({
+          sourceLanguage: sourceLang,
+          targetLanguage: translateTargetLang
+        });
+        const result = await translator.translate(msg.text);
+        translator.destroy?.();
+        setTranslatedTexts((prev) => ({ ...prev, [msg.id]: result }));
+      } else {
+        const preset = FALLBACK_TRANSLATIONS[translateTargetLang]?.[msg.text];
+        const fallbackResult = preset || `[${translateTargetLang.toUpperCase()}] ${msg.text}`;
+        setTranslatedTexts((prev) => ({ ...prev, [msg.id]: fallbackResult }));
+      }
+    } catch {
+      const preset = FALLBACK_TRANSLATIONS[translateTargetLang]?.[msg.text];
+      setTranslatedTexts((prev) => ({
+        ...prev,
+        [msg.id]: preset || `[${translateTargetLang.toUpperCase()}] ${msg.text}`
+      }));
+    } finally {
+      setTranslatingId(null);
+    }
   };
 
   const openChat = (worker, asSender = 'customer') => {
@@ -577,7 +639,7 @@ export default function App() {
           </div>
 
           <div className="relative z-10 text-center text-[11px] text-emerald-200/80">
-            88% Direct to Workers • Direct Text, Photo & Voice Chat
+            88% Direct to Workers • AI-Translated Chat
           </div>
         </div>
       </div>
@@ -687,7 +749,7 @@ export default function App() {
               Thanks, your booking has been confirmed.
             </h3>
             <p className="text-xs text-slate-500 leading-relaxed">
-              Your ITI-verified professional is scheduled. You can message, send photos, or send a voice note directly before the visit.
+              Your ITI-verified professional is scheduled. You can message, send photos, send a voice note, or use the AI Translator before the visit.
             </p>
           </div>
 
@@ -735,7 +797,7 @@ export default function App() {
               }}
               className="w-full bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold py-3 rounded-xl text-xs hover:bg-emerald-100 transition flex items-center justify-center gap-1.5"
             >
-              <MessageSquare className="w-4 h-4" /> Chat / Send Photo or Voice Note
+              <MessageSquare className="w-4 h-4" /> Chat / AI Translate / Voice Note
             </button>
             <button
               onClick={() => {
@@ -1047,7 +1109,7 @@ export default function App() {
                 onClick={() => openChat(activeWorker, 'worker')}
                 className="w-full bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 text-emerald-900 font-bold py-3 rounded-xl text-xs flex items-center justify-center gap-2 transition"
               >
-                <MessageSquare className="w-4 h-4 text-emerald-700" /> Open Household Chat (Reply with Text / Photo / Voice)
+                <MessageSquare className="w-4 h-4 text-emerald-700" /> Open Household Chat (Text / Photo / Voice / AI Translate)
               </button>
 
               {/* Rate Household */}
@@ -1235,7 +1297,7 @@ export default function App() {
           })}
         </nav>
 
-        {/* Direct Chatbox Modal (Text, Image, Voice — No AI Translator) */}
+        {/* Direct Chatbox Modal (Text, Image, Voice + AI Language Translator) */}
         {chatWorker && (
           <div className="fixed inset-0 bg-emerald-950/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 z-50">
             <div className="bg-white w-full max-w-md h-[88vh] sm:h-[640px] sm:rounded-3xl rounded-t-3xl flex flex-col shadow-2xl overflow-hidden">
@@ -1248,7 +1310,7 @@ export default function App() {
                   <div className="min-w-0">
                     <h3 className="font-bold text-sm truncate">{chatWorker.name}</h3>
                     <p className="text-[10px] text-emerald-200 truncate">
-                      {chatWorker.trade} • Direct Chat (No auto-translation)
+                      {chatWorker.trade} • AI Translator Enabled
                     </p>
                   </div>
                 </div>
@@ -1267,14 +1329,13 @@ export default function App() {
                 </button>
               </div>
 
-              {/* Demo Sender Toggle (Household <-> Worker) */}
-              <div className="bg-emerald-50 border-b border-emerald-100 px-4 py-2 flex items-center justify-between text-[11px]">
-                <span className="font-semibold text-emerald-900">Send message as:</span>
-                <div className="flex bg-white border border-emerald-200 rounded-lg p-0.5">
+              {/* Demo Sender Toggle + AI Translator Language Selector */}
+              <div className="bg-emerald-50 border-b border-emerald-100 px-3 py-2 flex items-center justify-between gap-2 text-[11px]">
+                <div className="flex bg-white border border-emerald-200 rounded-lg p-0.5 shrink-0">
                   <button
                     type="button"
                     onClick={() => setChatSender('customer')}
-                    className={`px-2.5 py-1 rounded-md font-bold transition ${
+                    className={`px-2 py-1 rounded-md font-bold transition ${
                       chatSender === 'customer' ? 'bg-emerald-700 text-white' : 'text-slate-600'
                     }`}
                   >
@@ -1283,13 +1344,28 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setChatSender('worker')}
-                    className={`px-2.5 py-1 rounded-md font-bold transition ${
+                    className={`px-2 py-1 rounded-md font-bold transition ${
                       chatSender === 'worker' ? 'bg-emerald-700 text-white' : 'text-slate-600'
                     }`}
                   >
                     Worker
                   </button>
                 </div>
+
+                <select
+                  value={translateTargetLang}
+                  onChange={(e) => {
+                    setTranslateTargetLang(e.target.value);
+                    setTranslatedTexts({});
+                  }}
+                  className="text-[10px] font-bold bg-white border border-emerald-200 text-emerald-800 rounded-md px-2 py-1 focus:outline-none"
+                >
+                  <option value="hi">AI → हिंदी (Hindi)</option>
+                  <option value="en">AI → English</option>
+                  <option value="bn">AI → বাংলা (Bengali)</option>
+                  <option value="mr">AI → मराठी (Marathi)</option>
+                  <option value="ta">AI → தமிழ் (Tamil)</option>
+                </select>
               </div>
 
               {/* Messages Area */}
@@ -1308,7 +1384,37 @@ export default function App() {
                             : 'bg-white text-slate-800 border border-slate-100 rounded-bl-sm'
                         }`}
                       >
-                        {msg.type === 'text' && <p className="leading-relaxed">{msg.text}</p>}
+                        {msg.type === 'text' && (
+                          <div className="space-y-1.5">
+                            <p className="leading-relaxed">{msg.text}</p>
+                            {translatedTexts[msg.id] && (
+                              <p
+                                className={`text-[11px] leading-relaxed pt-1.5 border-t ${
+                                  isMine
+                                    ? 'border-emerald-500/50 text-emerald-50 italic'
+                                    : 'border-slate-200 text-emerald-800 italic'
+                                }`}
+                              >
+                                {translatedTexts[msg.id]}
+                              </p>
+                            )}
+                            <button
+                              type="button"
+                              onClick={() => handleTranslateMessage(msg)}
+                              disabled={translatingId === msg.id}
+                              className={`text-[10px] font-bold underline underline-offset-2 flex items-center gap-1 ${
+                                isMine ? 'text-emerald-200 hover:text-white' : 'text-emerald-700 hover:text-emerald-900'
+                              }`}
+                            >
+                              <Globe className="w-3 h-3" />
+                              {translatingId === msg.id
+                                ? 'Translating...'
+                                : translatedTexts[msg.id]
+                                ? 'Hide translation'
+                                : `Translate to ${translateTargetLang.toUpperCase()}`}
+                            </button>
+                          </div>
+                        )}
 
                         {msg.type === 'image' && (
                           <div className="space-y-1">
