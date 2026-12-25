@@ -249,15 +249,16 @@ export default function App() {
   const [ratingStars, setRatingStars] = useState(5);
   const [ratingComment, setRatingComment] = useState('');
 
-  // Direct Chatbox state (Text, Image, Voice + AI Language Translator)
+  // Direct Chatbox state (Per-Customer Threads: `${workerId}_${customerName}`)
   const [chatWorker, setChatWorker] = useState(null);
+  const [chatCustomerName, setChatCustomerName] = useState('Household Customer');
   const [chatSender, setChatSender] = useState('customer');
   const [chatInput, setChatInput] = useState('');
   const [isRecording, setIsRecording] = useState(false);
   const [recordingSeconds, setRecordingSeconds] = useState(0);
   const [playingVoiceId, setPlayingVoiceId] = useState(null);
   const [messagesByWorker, setMessagesByWorker] = useState({
-    2: [
+    '2_Priya Sharma': [
       { id: 1, sender: 'worker', type: 'text', text: 'Namaste! Please share a photo of the switchboard if possible.', time: '10:15 AM' },
       { id: 2, sender: 'customer', type: 'text', text: 'Sure, sending a photo and voice note in a moment.', time: '10:16 AM' }
     ]
@@ -274,7 +275,7 @@ export default function App() {
       "Sure, sending a photo and voice note in a moment.": "ज़रूर, मैं अभी एक फोटो और वॉइस नोट भेज रहा/रही हूँ।"
     },
     en: {
-      "नमस्ते! यदि संभव हो तो कृपया स्विचबोर्ड की एक फोटो भेज दें।": "Hello! If possible, please share a photo of the switchboard.",
+      "Namaste! Please share a photo of the switchboard if possible.": "Hello! If possible, please share a photo of the switchboard.",
       "ज़रूर, मैं अभी एक फोटो और वॉइस नोट भेज रहा/रही हूँ।": "Sure, I am sending a photo and voice note right away."
     }
   };
@@ -290,11 +291,13 @@ export default function App() {
     professionalism: 9
   });
 
+  const activeThreadKey = chatWorker ? `${chatWorker.id}_${chatCustomerName}` : null;
+
   useEffect(() => {
     if (chatWorker && chatEndRef.current) {
       chatEndRef.current.scrollIntoView({ behavior: 'smooth' });
     }
-  }, [chatWorker, messagesByWorker]);
+  }, [chatWorker, chatCustomerName, messagesByWorker]);
 
   useEffect(() => {
     return () => {
@@ -380,19 +383,21 @@ export default function App() {
     }
   };
 
-  const openChat = (worker) => {
+  const openChat = (worker, customerName = 'Household Customer') => {
     const lockedSender = authRole === 'worker' ? 'worker' : 'customer';
+    const threadKey = `${worker.id}_${customerName}`;
     setChatSender(lockedSender);
+    setChatCustomerName(customerName);
     setChatWorker(worker);
-    if (!messagesByWorker[worker.id]) {
+    if (!messagesByWorker[threadKey]) {
       setMessagesByWorker((prev) => ({
         ...prev,
-        [worker.id]: [
+        [threadKey]: [
           {
             id: Date.now(),
             sender: 'worker',
             type: 'text',
-            text: `Hello! I am ${worker.name} (${worker.trade}). You can message, send a photo, or send a voice note here.`,
+            text: `Hello ${customerName}! I am ${worker.name} (${worker.trade}). You can message, send a photo, or send a voice note here.`,
             time: formatTimeNow()
           }
         ]
@@ -400,17 +405,18 @@ export default function App() {
     }
   };
 
-  const appendMessage = (workerId, msgObj) => {
+  const appendMessage = (threadKey, msgObj) => {
+    if (!threadKey) return;
     setMessagesByWorker((prev) => ({
       ...prev,
-      [workerId]: [...(prev[workerId] || []), { id: Date.now() + Math.random(), time: formatTimeNow(), ...msgObj }]
+      [threadKey]: [...(prev[threadKey] || []), { id: Date.now() + Math.random(), time: formatTimeNow(), ...msgObj }]
     }));
   };
 
   const handleSendText = (e) => {
     e.preventDefault();
-    if (!chatWorker || !chatInput.trim()) return;
-    appendMessage(chatWorker.id, {
+    if (!activeThreadKey || !chatInput.trim()) return;
+    appendMessage(activeThreadKey, {
       sender: chatSender,
       type: 'text',
       text: chatInput.trim()
@@ -420,10 +426,10 @@ export default function App() {
 
   const handleImagePick = (e) => {
     const file = e.target.files?.[0];
-    if (!file || !chatWorker) return;
+    if (!file || !activeThreadKey) return;
     const reader = new FileReader();
     reader.onload = () => {
-      appendMessage(chatWorker.id, {
+      appendMessage(activeThreadKey, {
         sender: chatSender,
         type: 'image',
         imageUrl: reader.result,
@@ -435,7 +441,7 @@ export default function App() {
   };
 
   const toggleVoiceRecording = () => {
-    if (!chatWorker) return;
+    if (!activeThreadKey) return;
     if (!isRecording) {
       setIsRecording(true);
       setRecordingSeconds(0);
@@ -447,7 +453,7 @@ export default function App() {
       const duration = Math.max(1, recordingSeconds);
       setIsRecording(false);
       setRecordingSeconds(0);
-      appendMessage(chatWorker.id, {
+      appendMessage(activeThreadKey, {
         sender: chatSender,
         type: 'voice',
         duration: `0:${duration < 10 ? '0' : ''}${duration}`
@@ -844,7 +850,7 @@ export default function App() {
               onClick={() => {
                 const w = workers.find((x) => x.id === confirmedBooking.workerId);
                 setConfirmedBooking(null);
-                if (w) openChat(w);
+                if (w) openChat(w, confirmedBooking.customerName || 'Household Customer');
               }}
               className="w-full bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold py-3 rounded-xl text-xs hover:bg-emerald-100 transition flex items-center justify-center gap-1.5"
             >
@@ -1090,7 +1096,7 @@ export default function App() {
                             </div>
                             <div className="flex items-center gap-2.5">
                               <button
-                                onClick={() => openChat(worker)}
+                                onClick={() => openChat(worker, 'Household Customer')}
                                 className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg hover:bg-emerald-100 transition"
                               >
                                 <MessageSquare className="w-3.5 h-3.5" /> Chat
@@ -1154,7 +1160,7 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Incoming Customer Requests (Accept / Reject) */}
+              {/* Incoming Customer Requests (Accept / Reject + Chat with Specific Customer) */}
               <div className="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm space-y-3">
                 <div className="flex items-center justify-between">
                   <h3 className="text-xs font-extrabold text-slate-900 uppercase tracking-wide">
@@ -1221,17 +1227,19 @@ export default function App() {
                           </button>
                         </div>
                       )}
+
+                      <button
+                        type="button"
+                        onClick={() => openChat(activeWorker, b.customerName || 'Household Customer')}
+                        className="w-full py-2 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs flex items-center justify-center gap-1.5 transition"
+                      >
+                        <MessageSquare className="w-3.5 h-3.5" />
+                        Chat with {b.customerName || 'Customer'}
+                      </button>
                     </div>
                   ))
                 )}
               </div>
-
-              <button
-                onClick={() => openChat(activeWorker)}
-                className="w-full bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 text-emerald-900 font-bold py-3 rounded-xl text-xs flex items-center justify-center gap-2 transition"
-              >
-                <MessageSquare className="w-4 h-4 text-emerald-700" /> Open Household Chat (Text / Photo / Voice / AI Translate)
-              </button>
 
               {recentBookings.length > 0 && (
                 <div className="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm space-y-2.5">
@@ -1239,7 +1247,7 @@ export default function App() {
                   {recentBookings.map((b) => (
                     <div key={b.id} className="flex justify-between items-center bg-slate-50 rounded-xl p-3 text-xs">
                       <div>
-                        <p className="font-bold text-slate-800">Household • {b.date}</p>
+                        <p className="font-bold text-slate-800">{b.customerName || 'Household'} • {b.date}</p>
                         <p className="text-[11px] text-slate-500">
                           Current score: ★ {customerRating.score} ({customerRating.count})
                         </p>
@@ -1250,7 +1258,7 @@ export default function App() {
                         </span>
                       ) : (
                         <button
-                          onClick={() => setRatingTarget({ bookingId: b.id, type: 'workerToCustomer', name: 'Household Customer' })}
+                          onClick={() => setRatingTarget({ bookingId: b.id, type: 'workerToCustomer', name: b.customerName || 'Household Customer' })}
                           className="text-[11px] font-bold bg-emerald-700 text-white px-3 py-1.5 rounded-lg"
                         >
                           Rate Customer
@@ -1381,7 +1389,7 @@ export default function App() {
                   {recentBookings.map((b) => (
                     <div key={b.id} className="flex justify-between items-center text-xs py-1.5 border-b last:border-0 border-slate-100">
                       <div>
-                        <p className="font-bold text-slate-800">{b.name}</p>
+                        <p className="font-bold text-slate-800">{b.name} ↔ {b.customerName || 'Customer'}</p>
                         <p className="text-[11px] text-slate-400">{b.date} • {b.slot} • {b.status}</p>
                       </div>
                       <span className="font-bold text-emerald-700">₹{b.rate}</span>
@@ -1444,19 +1452,23 @@ export default function App() {
           </button>
         </nav>
 
-        {/* Direct Chatbox Modal — Sender Locked to authRole */}
+        {/* Direct Chatbox Modal — Per-Customer Thread */}
         {chatWorker && (
           <div className="fixed inset-0 bg-emerald-950/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 z-50">
             <div className="bg-white w-full max-w-md h-[88vh] sm:h-[640px] sm:rounded-3xl rounded-t-3xl flex flex-col shadow-2xl overflow-hidden">
               <div className="bg-emerald-800 text-white px-4 py-3.5 flex items-center justify-between">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div className="w-9 h-9 rounded-full bg-emerald-600 flex items-center justify-center font-bold text-xs shrink-0">
-                    {chatWorker.initials}
+                    {authRole === 'worker'
+                      ? chatCustomerName.slice(0, 2).toUpperCase()
+                      : chatWorker.initials}
                   </div>
                   <div className="min-w-0">
-                    <h3 className="font-bold text-sm truncate">{chatWorker.name}</h3>
+                    <h3 className="font-bold text-sm truncate">
+                      {authRole === 'worker' ? chatCustomerName : chatWorker.name}
+                    </h3>
                     <p className="text-[10px] text-emerald-200 truncate">
-                      {chatWorker.trade} • AI Translator Enabled
+                      {authRole === 'worker' ? 'Booking Request Chat' : chatWorker.trade} • AI Translator Enabled
                     </p>
                   </div>
                 </div>
@@ -1477,7 +1489,7 @@ export default function App() {
 
               <div className="bg-emerald-50 border-b border-emerald-100 px-3 py-2 flex items-center justify-between gap-2 text-[11px]">
                 <span className="font-bold text-emerald-800">
-                  Sending as: {chatSender === 'worker' ? 'Worker' : 'Household'}
+                  Sending as: {chatSender === 'worker' ? 'Worker' : chatCustomerName}
                 </span>
 
                 <select
@@ -1497,12 +1509,12 @@ export default function App() {
               </div>
 
               <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50">
-                {(messagesByWorker[chatWorker.id] || []).map((msg) => {
+                {(messagesByWorker[activeThreadKey] || []).map((msg) => {
                   const isMine = msg.sender === chatSender;
                   return (
                     <div key={msg.id} className={`flex flex-col ${isMine ? 'items-end' : 'items-start'}`}>
                       <span className="text-[9px] font-bold text-slate-400 mb-0.5 px-1">
-                        {msg.sender === 'customer' ? 'Household' : chatWorker.name}
+                        {msg.sender === 'customer' ? chatCustomerName : chatWorker.name}
                       </span>
                       <div
                         className={`max-w-[80%] rounded-2xl px-3.5 py-2.5 text-xs shadow-sm ${
@@ -1732,7 +1744,7 @@ export default function App() {
                   onClick={() => {
                     const w = profileWorker;
                     setProfileWorker(null);
-                    openChat(w);
+                    openChat(w, 'Household Customer');
                   }}
                   className="flex-1 bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold py-3 rounded-xl text-xs hover:bg-emerald-100 transition flex items-center justify-center gap-1.5"
                 >
@@ -1900,7 +1912,7 @@ export default function App() {
                   <p className="text-xs text-slate-500">
                     {ratingTarget.type === 'customerToWorker'
                       ? `How was your service with ${ratingTarget.name}?`
-                      : 'Rate behavior, safety & timely payment'}
+                      : `Rate ${ratingTarget.name}'s behavior, safety & timely payment`}
                   </p>
                 </div>
                 <button onClick={() => setRatingTarget(null)} className="p-1.5 rounded-full bg-slate-100 text-slate-500">
