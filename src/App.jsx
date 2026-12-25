@@ -3,67 +3,147 @@ import {
   ShieldCheck, UserCheck, Star, MapPin, Wallet,
   CheckCircle2, Globe, Search, Clock, CalendarDays,
   Award, Users, ClipboardCheck, LayoutDashboard,
-  Briefcase, X, ArrowRight, LogOut, BadgeCheck,
+  Briefcase, X, LogOut, BadgeCheck,
   TrendingUp, AlertTriangle, Bell, ChevronRight,
-  Heart, MessageSquare, Check, Menu
+  Check, Menu
 } from 'lucide-react';
 
 const INITIAL_WORKERS = [
   // Electricians
-  { id: 1, name: "Rajesh Kumar", initials: "RK", trade: "Electrician", rate: 550, distance: "1.2 km", rating: 4.8, level: 1, itiId: "ITI-PENDING", matchScore: 86, jobsValue: 4200, completedJobs: 7 },
-  { id: 2, name: "Amit Verma", initials: "AV", trade: "Electrician", rate: 600, distance: "1.8 km", rating: 4.9, level: 2, itiId: "ITI-UP-2024-8821", matchScore: 95, jobsValue: 18400, completedJobs: 31 },
-  // Plumbers
-  { id: 3, name: "Suresh Pal", initials: "SP", trade: "Plumber", rate: 450, distance: "1.0 km", rating: 4.7, level: 3, itiId: "ITI-UP-2023-4109", matchScore: 94, jobsValue: 21500, completedJobs: 51 },
-  { id: 4, name: "Vikram Yadav", initials: "VY", trade: "Plumber", rate: 500, distance: "1.9 km", rating: 4.6, level: 2, itiId: "ITI-UP-2024-5532", matchScore: 89, jobsValue: 11200, completedJobs: 23 },
-  // Cooks
-  { id: 5, name: "Sunita Devi", initials: "SD", trade: "Cook", rate: 450, distance: "0.8 km", rating: 4.9, level: 2, itiId: "ITI-UP-2024-1190", matchScore: 96, jobsValue: 18500, completedJobs: 42 },
-  { id: 6, name: "Pooja Gupta", initials: "PG", trade: "Cook", rate: 400, distance: "1.5 km", rating: 4.7, level: 2, itiId: "ITI-UP-2024-3012", matchScore: 90, jobsValue: 9600, completedJobs: 19 },
-  // Cleaners + Team
-  { id: 7, name: "Meena Sharma", initials: "MS", trade: "Cleaner", rate: 350, distance: "0.5 km", rating: 4.8, level: 3, itiId: "ITI-UP-2023-2044", matchScore: 96, jobsValue: 26400, completedJobs: 68 },
-  { id: 8, name: "Rekha Kumari", initials: "RK", trade: "Cleaner", rate: 380, distance: "1.4 km", rating: 4.6, level: 2, itiId: "ITI-UP-2024-7741", matchScore: 88, jobsValue: 8100, completedJobs: 21 },
   {
-    id: 17,
-    name: "Meena & Rekha Crew",
-    initials: "2H",
-    trade: "Cleaner",
-    rate: 680,
-    distance: "0.9 km",
-    rating: 4.8,
-    level: 3,
-    itiId: "2x ITI Verified",
-    isTeam: true,
-    teamSize: 2,
-    members: ["Meena Sharma", "Rekha Kumari"],
-    matchScore: 95,
-    jobsValue: 22400,
-    completedJobs: 29
+    id: 1, name: "Rajesh Kumar", initials: "RK", trade: "Electrician", rate: 550, distance: "1.2 km", rating: 4.8, level: 1, itiId: "ITI-PENDING", matchScore: 86, jobsValue: 4200, completedJobs: 7,
+    area: "Vaishali Sec-4, Ghaziabad", experience: "3 yrs exp", languages: "Hindi",
+    reviews: [
+      { user: "Nitin G.", area: "Vaishali Sec-3", rating: 5, text: "Installed ceiling fans and fixed a loose switchboard neatly." },
+      { user: "Asha D.", area: "Vasundhara", rating: 4, text: "Polite and on time. Waiting on final ITI verification badge." }
+    ]
+  },
+  {
+    id: 2, name: "Amit Verma", initials: "AV", trade: "Electrician", rate: 600, distance: "1.8 km", rating: 4.9, level: 2, itiId: "ITI-UP-2024-8821", matchScore: 95, jobsValue: 18400, completedJobs: 31,
+    area: "Indirapuram, Ghaziabad", experience: "6 yrs exp", languages: "Hindi, English",
+    reviews: [
+      { user: "Ritu M.", area: "Vaishali Sec-4", rating: 5, text: "Fixed our MCB board quickly and explained everything clearly." },
+      { user: "Sandeep K.", area: "Indirapuram", rating: 5, text: "Very punctual, neat wiring work, and fair pricing." }
+    ]
+  },
+  // Plumbers
+  {
+    id: 3, name: "Suresh Pal", initials: "SP", trade: "Plumber", rate: 450, distance: "1.0 km", rating: 4.7, level: 3, itiId: "ITI-UP-2023-4109", matchScore: 94, jobsValue: 21500, completedJobs: 51,
+    area: "Kaushambi, Ghaziabad", experience: "8 yrs exp", languages: "Hindi",
+    reviews: [
+      { user: "Manish T.", area: "Kaushambi", rating: 5, text: "Solved a stubborn bathroom leak in 20 minutes." },
+      { user: "Seema B.", area: "Vaishali Sec-1", rating: 4, text: "Clean geyser fitting and transparent rates." }
+    ]
+  },
+  {
+    id: 4, name: "Vikram Yadav", initials: "VY", trade: "Plumber", rate: 500, distance: "1.9 km", rating: 4.6, level: 2, itiId: "ITI-UP-2024-5532", matchScore: 89, jobsValue: 11200, completedJobs: 23,
+    area: "Vasundhara Sec-12, Ghaziabad", experience: "5 yrs exp", languages: "Hindi",
+    reviews: [
+      { user: "Deepa N.", area: "Vasundhara", rating: 5, text: "Replaced kitchen sink tap and checked all joints for leaks." },
+      { user: "Rahul S.", area: "Indirapuram", rating: 4, text: "Good work and polite behavior." }
+    ]
+  },
+  // Cooks
+  {
+    id: 5, name: "Sunita Devi", initials: "SD", trade: "Cook", rate: 450, distance: "0.8 km", rating: 4.9, level: 2, itiId: "ITI-UP-2024-1190", matchScore: 96, jobsValue: 18500, completedJobs: 42,
+    area: "Vaishali Sec-2, Ghaziabad", experience: "7 yrs exp", languages: "Hindi",
+    reviews: [
+      { user: "Priya K.", area: "Vaishali Sec-2", rating: 5, text: "Hygienic North Indian cooking and always leaves the kitchen spotless." },
+      { user: "Alok J.", area: "Kaushambi", rating: 5, text: "Great for family dinner prep, very reliable." }
+    ]
+  },
+  {
+    id: 6, name: "Pooja Gupta", initials: "PG", trade: "Cook", rate: 400, distance: "1.5 km", rating: 4.7, level: 2, itiId: "ITI-UP-2024-3012", matchScore: 90, jobsValue: 9600, completedJobs: 19,
+    area: "Indirapuram, Ghaziabad", experience: "4 yrs exp", languages: "Hindi",
+    reviews: [
+      { user: "Neha R.", area: "Indirapuram", rating: 5, text: "Makes delicious tiffin meals with less oil." },
+      { user: "Karan V.", area: "Vasundhara", rating: 4, text: "Punctual and listens to spice preferences." }
+    ]
+  },
+  // Cleaners + Team
+  {
+    id: 7, name: "Meena Sharma", initials: "MS", trade: "Cleaner", rate: 350, distance: "0.5 km", rating: 4.8, level: 3, itiId: "ITI-UP-2023-2044", matchScore: 96, jobsValue: 26400, completedJobs: 68,
+    area: "Vaishali Sec-5, Ghaziabad", experience: "6 yrs exp", languages: "Hindi",
+    reviews: [
+      { user: "Swati M.", area: "Vaishali Sec-5", rating: 5, text: "Deep cleaned the kitchen and balcony thoroughly." },
+      { user: "Vivek P.", area: "Vaishali Sec-3", rating: 5, text: "Very trustworthy and quick." }
+    ]
+  },
+  {
+    id: 8, name: "Rekha Kumari", initials: "RK", trade: "Cleaner", rate: 380, distance: "1.4 km", rating: 4.6, level: 2, itiId: "ITI-UP-2024-7741", matchScore: 88, jobsValue: 8100, completedJobs: 21,
+    area: "Vasundhara Sec-15, Ghaziabad", experience: "4 yrs exp", languages: "Hindi",
+    reviews: [
+      { user: "Anita S.", area: "Vasundhara", rating: 5, text: "Did a great job on bathroom descaling and windows." },
+      { user: "Rohit G.", area: "Kaushambi", rating: 4, text: "Polite and brings her own cleaning cloths." }
+    ]
+  },
+  {
+    id: 17, name: "Meena & Rekha Crew", initials: "2H", trade: "Cleaner", rate: 680, distance: "0.9 km", rating: 4.8, level: 3, itiId: "2x ITI Verified", isTeam: true, teamSize: 2, members: ["Meena Sharma", "Rekha Kumari"], matchScore: 95, jobsValue: 22400, completedJobs: 29,
+    area: "Vaishali & Vasundhara, GZB", experience: "6+ yrs team exp", languages: "Hindi",
+    reviews: [
+      { user: "Shruti A.", area: "Indirapuram", rating: 5, text: "Booked the 2-person crew for our 3BHK move-in clean. Finished in 3 hours!" },
+      { user: "Gaurav L.", area: "Vaishali Sec-4", rating: 5, text: "Great coordination and spotless floors." }
+    ]
   },
   // Caregivers
-  { id: 9, name: "Kavita Nair", initials: "KN", trade: "Caregiver", rate: 700, distance: "1.3 km", rating: 4.9, level: 3, itiId: "ITI-HC-2023-903", matchScore: 97, jobsValue: 32400, completedJobs: 46 },
-  { id: 10, name: "Neha Rawat", initials: "NR", trade: "Caregiver", rate: 650, distance: "2.0 km", rating: 4.8, level: 2, itiId: "ITI-HC-2024-412", matchScore: 91, jobsValue: 14900, completedJobs: 22 },
+  {
+    id: 9, name: "Kavita Nair", initials: "KN", trade: "Caregiver", rate: 700, distance: "1.3 km", rating: 4.9, level: 3, itiId: "ITI-HC-2023-903", matchScore: 97, jobsValue: 32400, completedJobs: 46,
+    area: "Indirapuram, Ghaziabad", experience: "9 yrs exp", languages: "Hindi, English, Malayalam",
+    reviews: [
+      { user: "Dr. Meera R.", area: "Indirapuram", rating: 5, text: "Took wonderful care of my mother post-surgery. Very patient." },
+      { user: "Harsh T.", area: "Vaishali Sec-2", rating: 5, text: "Reliable medication reminders and warm companionship." }
+    ]
+  },
+  {
+    id: 10, name: "Neha Rawat", initials: "NR", trade: "Caregiver", rate: 650, distance: "2.0 km", rating: 4.8, level: 2, itiId: "ITI-HC-2024-412", matchScore: 91, jobsValue: 14900, completedJobs: 22,
+    area: "Raj Nagar Ext, Ghaziabad", experience: "4 yrs exp", languages: "Hindi, English",
+    reviews: [
+      { user: "Sunil D.", area: "Raj Nagar Ext", rating: 5, text: "Gentle and attentive with senior citizens." },
+      { user: "Bhavna K.", area: "Vasundhara", rating: 5, text: "Always punctual and updates the family regularly." }
+    ]
+  },
   // Carpenters + Team
   {
-    id: 16,
-    name: "Sharma & Vishwakarma",
-    initials: "2C",
-    trade: "Carpenter",
-    rate: 1050,
-    distance: "1.4 km",
-    rating: 4.9,
-    level: 3,
-    itiId: "2x ITI Verified",
-    isTeam: true,
-    teamSize: 2,
-    members: ["Ramesh Vishwakarma", "Manoj Sharma"],
-    matchScore: 96,
-    jobsValue: 41200,
-    completedJobs: 38
+    id: 16, name: "Sharma & Vishwakarma", initials: "2C", trade: "Carpenter", rate: 1050, distance: "1.4 km", rating: 4.9, level: 3, itiId: "2x ITI Verified", isTeam: true, teamSize: 2, members: ["Ramesh Vishwakarma", "Manoj Sharma"], matchScore: 96, jobsValue: 41200, completedJobs: 38,
+    area: "Indirapuram & Vaishali, GZB", experience: "10+ yrs team exp", languages: "Hindi",
+    reviews: [
+      { user: "Pankaj M.", area: "Indirapuram", rating: 5, text: "Assembled our entire wardrobe and bed in one afternoon!" },
+      { user: "Divya S.", area: "Vaishali Sec-6", rating: 5, text: "Zero mess left behind, strong precision work." }
+    ]
   },
-  { id: 11, name: "Ramesh Vishwakarma", initials: "RV", trade: "Carpenter", rate: 550, distance: "1.6 km", rating: 4.8, level: 2, itiId: "ITI-UP-2024-6620", matchScore: 92, jobsValue: 15900, completedJobs: 31 },
-  { id: 12, name: "Manoj Sharma", initials: "MS", trade: "Carpenter", rate: 600, distance: "1.1 km", rating: 4.9, level: 3, itiId: "ITI-UP-2022-1984", matchScore: 95, jobsValue: 28400, completedJobs: 57 },
+  {
+    id: 11, name: "Ramesh Vishwakarma", initials: "RV", trade: "Carpenter", rate: 550, distance: "1.6 km", rating: 4.8, level: 2, itiId: "ITI-UP-2024-6620", matchScore: 92, jobsValue: 15900, completedJobs: 31,
+    area: "Vaishali Sec-6, Ghaziabad", experience: "7 yrs exp", languages: "Hindi",
+    reviews: [
+      { user: "Tarun B.", area: "Vaishali Sec-6", rating: 5, text: "Fixed sagging modular kitchen hinges perfectly." },
+      { user: "Komal P.", area: "Kaushambi", rating: 5, text: "Fair rate and brought all required tools." }
+    ]
+  },
+  {
+    id: 12, name: "Manoj Sharma", initials: "MS", trade: "Carpenter", rate: 600, distance: "1.1 km", rating: 4.9, level: 3, itiId: "ITI-UP-2022-1984", matchScore: 95, jobsValue: 28400, completedJobs: 57,
+    area: "Indirapuram, Ghaziabad", experience: "11 yrs exp", languages: "Hindi",
+    reviews: [
+      { user: "Sanjay R.", area: "Indirapuram", rating: 5, text: "Master craftsman—repaired our main teak door lock cleanly." },
+      { user: "Preeti G.", area: "Vasundhara", rating: 5, text: "Honest pricing and very neat finishing." }
+    ]
+  },
   // AC & Appliance
-  { id: 14, name: "Deepak Singh", initials: "DS", trade: "AC & Appliance", rate: 650, distance: "2.3 km", rating: 4.9, level: 3, itiId: "ITI-UP-2022-3318", matchScore: 95, jobsValue: 29100, completedJobs: 54 },
-  { id: 15, name: "Arjun Chauhan", initials: "AC", trade: "AC & Appliance", rate: 600, distance: "1.7 km", rating: 4.7, level: 2, itiId: "ITI-UP-2024-5109", matchScore: 90, jobsValue: 12800, completedJobs: 24 }
+  {
+    id: 14, name: "Deepak Singh", initials: "DS", trade: "AC & Appliance", rate: 650, distance: "2.3 km", rating: 4.9, level: 3, itiId: "ITI-UP-2022-3318", matchScore: 95, jobsValue: 29100, completedJobs: 54,
+    area: "Crossings Republik, Ghaziabad", experience: "8 yrs exp", languages: "Hindi, English",
+    reviews: [
+      { user: "Abhishek N.", area: "Crossings Republik", rating: 5, text: "Foam-jet AC service made cooling like new again." },
+      { user: "Sonia L.", area: "Indirapuram", rating: 5, text: "Did not push unnecessary gas refills—very honest!" }
+    ]
+  },
+  {
+    id: 15, name: "Arjun Chauhan", initials: "AC", trade: "AC & Appliance", rate: 600, distance: "1.7 km", rating: 4.7, level: 2, itiId: "ITI-UP-2024-5109", matchScore: 90, jobsValue: 12800, completedJobs: 24,
+    area: "Vasundhara Sec-9, Ghaziabad", experience: "5 yrs exp", languages: "Hindi",
+    reviews: [
+      { user: "Kunal M.", area: "Vasundhara", rating: 5, text: "Fixed our washing machine drain pump on the first visit." },
+      { user: "Renu J.", area: "Vaishali Sec-3", rating: 4, text: "Quick diagnosis and clean work." }
+    ]
+  }
 ];
 
 const TRADES = [
@@ -125,6 +205,7 @@ export default function App() {
   const [selectedTrade, setSelectedTrade] = useState('All');
   const [onlyVerified, setOnlyVerified] = useState(false);
 
+  const [profileWorker, setProfileWorker] = useState(null);
   const [selectedWorker, setSelectedWorker] = useState(null);
   const [selectedDate, setSelectedDate] = useState(UPCOMING_DATES[0].id);
   const [selectedSlot, setSelectedSlot] = useState(TIME_SLOTS[0]);
@@ -139,6 +220,12 @@ export default function App() {
   const [totalBookingValue, setTotalBookingValue] = useState(204000);
   const [recentBookings, setRecentBookings] = useState([]);
   const [toast, setToast] = useState('');
+
+  // Dual-way rating state
+  const [customerRating, setCustomerRating] = useState({ score: 4.9, count: 14 });
+  const [ratingTarget, setRatingTarget] = useState(null); // { bookingId, type: 'customerToWorker' | 'workerToCustomer', name, workerId }
+  const [ratingStars, setRatingStars] = useState(5);
+  const [ratingComment, setRatingComment] = useState('');
 
   const [checklist, setChecklist] = useState({
     skill: 8,
@@ -187,6 +274,7 @@ export default function App() {
     );
     const bookingRecord = {
       id: Date.now(),
+      workerId: worker.id,
       name: worker.name,
       trade: worker.trade,
       rate: total,
@@ -195,11 +283,58 @@ export default function App() {
       date: dateDisplay,
       slot: selectedSlot,
       isTeam: worker.isTeam,
-      members: worker.members
+      members: worker.members,
+      workerRated: false,
+      customerRated: false
     };
     setRecentBookings((prev) => [bookingRecord, ...prev.slice(0, 4)]);
     setSelectedWorker(null);
     setConfirmedBooking(bookingRecord);
+  };
+
+  const handleSubmitRating = () => {
+    if (!ratingTarget) return;
+
+    if (ratingTarget.type === 'customerToWorker') {
+      setWorkers((prev) =>
+        prev.map((w) => {
+          if (w.id !== ratingTarget.workerId) return w;
+          const newCount = w.reviews.length + 1;
+          const newAvg = Number((((w.rating * w.reviews.length) + ratingStars) / newCount).toFixed(1));
+          return {
+            ...w,
+            rating: newAvg,
+            reviews: [
+              {
+                user: "You (Household)",
+                area: "Verified Booking",
+                rating: ratingStars,
+                text: ratingComment.trim() || "Great service and very punctual."
+              },
+              ...w.reviews
+            ]
+          };
+        })
+      );
+      setRecentBookings((prev) =>
+        prev.map((b) => (b.id === ratingTarget.bookingId ? { ...b, workerRated: true } : b))
+      );
+      showToast(`You rated ${ratingTarget.name} ${ratingStars}★!`);
+    } else {
+      setCustomerRating((prev) => {
+        const newCount = prev.count + 1;
+        const newScore = Number((((prev.score * prev.count) + ratingStars) / newCount).toFixed(1));
+        return { score: newScore, count: newCount };
+      });
+      setRecentBookings((prev) =>
+        prev.map((b) => (b.id === ratingTarget.bookingId ? { ...b, customerRated: true } : b))
+      );
+      showToast(`Household rated ${ratingStars}★ for safety & behavior!`);
+    }
+
+    setRatingTarget(null);
+    setRatingStars(5);
+    setRatingComment('');
   };
 
   const handlePassAssessment = (workerId) => {
@@ -269,12 +404,11 @@ export default function App() {
     (checklist.skill + checklist.safety + checklist.accuracy + checklist.professionalism) / 4
   ).toFixed(1);
 
-  // 1. SPLASH / ONBOARDING SCREEN (Matches Right-Side Reference in Green)
+  // 1. SPLASH / ONBOARDING SCREEN
   if (!isLoggedIn && authScreen === 'splash') {
     return (
       <div className="min-h-screen bg-slate-100 flex justify-center items-center p-0 sm:p-4">
         <div className="w-full max-w-md min-h-screen sm:min-h-[760px] sm:rounded-[36px] bg-gradient-to-b from-emerald-800 via-emerald-700 to-green-900 text-white flex flex-col justify-between p-8 shadow-2xl overflow-hidden relative">
-          {/* Decorative subtle circles */}
           <div className="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-emerald-500/20 blur-2xl" />
           <div className="absolute -bottom-24 -left-20 w-72 h-72 rounded-full bg-green-400/15 blur-2xl" />
 
@@ -326,7 +460,7 @@ export default function App() {
           </div>
 
           <div className="relative z-10 text-center text-[11px] text-emerald-200/80">
-            88% Direct to Workers • 100% Transparent
+            88% Direct to Workers • Dual-Way Trust Ratings
           </div>
         </div>
       </div>
@@ -413,7 +547,7 @@ export default function App() {
     );
   }
 
-  // 3. BOOKING CONFIRMATION SCREEN (Matches Reference Checkmark Screen in Green)
+  // 3. BOOKING CONFIRMATION SCREEN
   if (confirmedBooking) {
     return (
       <div className="min-h-screen bg-slate-100 flex justify-center items-center p-0 sm:p-4">
@@ -436,7 +570,7 @@ export default function App() {
               Thanks, your booking has been confirmed.
             </h3>
             <p className="text-xs text-slate-500 leading-relaxed">
-              Your ITI-verified professional is scheduled. You can review this booking anytime in the Admin tab.
+              Your ITI-verified professional is scheduled. After the job, both you and the worker can rate each other.
             </p>
           </div>
 
@@ -475,18 +609,35 @@ export default function App() {
             </div>
           </div>
 
-          <button
-            onClick={() => setConfirmedBooking(null)}
-            className="mt-auto w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3.5 rounded-xl text-sm shadow-md transition"
-          >
-            Back to Explore
-          </button>
+          <div className="mt-auto space-y-2 pt-4">
+            <button
+              onClick={() => {
+                const target = {
+                  bookingId: confirmedBooking.id,
+                  workerId: confirmedBooking.workerId,
+                  type: 'customerToWorker',
+                  name: confirmedBooking.name
+                };
+                setConfirmedBooking(null);
+                setRatingTarget(target);
+              }}
+              className="w-full bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold py-3 rounded-xl text-xs hover:bg-emerald-100 transition"
+            >
+              ★ Rate {confirmedBooking.name}
+            </button>
+            <button
+              onClick={() => setConfirmedBooking(null)}
+              className="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3.5 rounded-xl text-sm shadow-md transition"
+            >
+              Back to Explore
+            </button>
+          </div>
         </div>
       </div>
     );
   }
 
-  // 4. MAIN APP VIEW (Matches Right-Side Green Explore & Profile Aesthetic)
+  // 4. MAIN APP VIEW
   return (
     <div className="min-h-screen bg-slate-100 flex justify-center sm:py-4">
       <div className="w-full max-w-md bg-white min-h-screen sm:min-h-[760px] sm:rounded-[36px] shadow-2xl flex flex-col relative overflow-hidden">
@@ -533,17 +684,25 @@ export default function App() {
             </div>
           </div>
 
-          {/* Pill-shaped Search Bar */}
           {role === 'customer' && (
-            <div className="relative">
-              <Search className="w-4 h-4 text-emerald-700 absolute left-3.5 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={lang === 'en' ? 'Search for "Home Cleaning", "Carpenter"...' : '"सफाई", "बढ़ई" या काम खोजें...'}
-                className="w-full bg-white text-slate-800 placeholder-slate-400 text-xs font-medium pl-10 pr-4 py-2.5 rounded-full shadow-sm focus:outline-none focus:ring-2 focus:ring-emerald-400"
-              />
+            <div className="space-y-2.5">
+              <div className="relative">
+                <Search className="w-4 h-4 text-emerald-700 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder={lang === 'en' ? 'Search for "Home Cleaning", "Carpenter"...' : '"सफाई", "बढ़ई" या काम खोजें...'}
+                  className="w-full bg-white text-slate-800 placeholder-slate-400 text-xs font-medium pl-10 pr-4 py-2.5 rounded-full shadow-sm focus:outline-none focus:ring-2 focus:ring-emerald-400"
+                />
+              </div>
+              <div className="flex items-center justify-between text-[11px] text-emerald-100 px-1">
+                <span>Ghaziabad, UP</span>
+                <span className="inline-flex items-center gap-1 bg-emerald-700/80 px-2 py-0.5 rounded-full font-semibold">
+                  <Star className="w-3 h-3 fill-emerald-300 text-emerald-300" />
+                  Your Household Score: {customerRating.score} ({customerRating.count})
+                </span>
+              </div>
             </div>
           )}
         </header>
@@ -562,7 +721,6 @@ export default function App() {
           {/* CUSTOMER / EXPLORE TAB */}
           {role === 'customer' && (
             <>
-              {/* Popular Services Row */}
               <section className="space-y-2.5">
                 <div className="flex items-center justify-between">
                   <h2 className="text-sm font-extrabold text-slate-900">Popular Services</h2>
@@ -595,7 +753,6 @@ export default function App() {
                 </div>
               </section>
 
-              {/* Browse All Categories (Circular Icons) */}
               <section className="space-y-2.5">
                 <div className="flex items-center justify-between">
                   <h2 className="text-sm font-extrabold text-slate-900">Browse all categories</h2>
@@ -637,7 +794,6 @@ export default function App() {
                 </div>
               </section>
 
-              {/* Grouped Worker & Team Listings */}
               <div className="space-y-5">
                 {Object.entries(groupedWorkers).map(([trade, list]) => (
                   <section key={trade} className="space-y-2.5">
@@ -669,9 +825,12 @@ export default function App() {
                                 <div>
                                   <h4 className="font-bold text-slate-900 text-sm truncate">{worker.name}</h4>
                                   <p className="text-[11px] text-slate-500 flex items-center gap-1 mt-0.5">
-                                    <MapPin className="w-3 h-3 text-emerald-600" /> {worker.distance}
+                                    <MapPin className="w-3 h-3 text-emerald-600" /> {worker.area}
+                                  </p>
+                                  <p className="text-[10px] text-slate-400 flex items-center gap-1 mt-0.5">
+                                    <span>{worker.distance} away</span>
                                     <span>•</span>
-                                    <Star className="w-3 h-3 text-emerald-600 fill-emerald-600" /> {worker.rating}
+                                    <Star className="w-3 h-3 text-emerald-600 fill-emerald-600" /> {worker.rating} ({worker.completedJobs} jobs)
                                   </p>
                                   {worker.isTeam && worker.members && (
                                     <p className="text-[10px] text-emerald-700 font-semibold mt-0.5">
@@ -689,18 +848,21 @@ export default function App() {
                           <div className="flex items-center justify-between pt-2 border-t border-slate-100">
                             <div className="flex flex-wrap items-center gap-1.5">
                               {renderBadge(worker.level)}
-                              {worker.isTeam && (
-                                <span className="text-[10px] font-bold bg-emerald-900 text-white px-2 py-0.5 rounded-full">
-                                  2-Person Crew
-                                </span>
-                              )}
                             </div>
-                            <button
-                              onClick={() => openBookingModal(worker)}
-                              className="text-xs font-bold text-emerald-700 hover:text-emerald-900 inline-flex items-center gap-0.5"
-                            >
-                              Book Slot <ChevronRight className="w-3.5 h-3.5" />
-                            </button>
+                            <div className="flex items-center gap-3">
+                              <button
+                                onClick={() => setProfileWorker(worker)}
+                                className="text-xs font-semibold text-slate-600 hover:text-emerald-700"
+                              >
+                                Profile & Reviews
+                              </button>
+                              <button
+                                onClick={() => openBookingModal(worker)}
+                                className="text-xs font-bold text-emerald-700 hover:text-emerald-900 inline-flex items-center gap-0.5"
+                              >
+                                Book Slot <ChevronRight className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
                           </div>
                         </div>
                       ))}
@@ -720,7 +882,8 @@ export default function App() {
                 </div>
                 <div className="flex-1">
                   <h2 className="text-base font-bold text-slate-900">{activeWorker.name}</h2>
-                  <p className="text-xs text-slate-500">{activeWorker.trade} • {activeWorker.itiId}</p>
+                  <p className="text-xs text-slate-500">{activeWorker.trade} • {activeWorker.area}</p>
+                  <p className="text-[11px] text-emerald-700 font-semibold">{activeWorker.itiId}</p>
                 </div>
                 {renderBadge(activeWorker.level)}
               </div>
@@ -746,20 +909,46 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm space-y-2">
-                <div className="flex justify-between text-xs font-bold">
-                  <span className="text-slate-900">ITI Skill Passport</span>
-                  <span className="text-emerald-700">{activeWorker.completedJobs}/50 jobs</span>
+              {/* Rate Household (Mutual Trust) */}
+              {recentBookings.length > 0 && (
+                <div className="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm space-y-2.5">
+                  <h3 className="text-xs font-extrabold text-slate-900 uppercase tracking-wide">Rate Household (Mutual Trust)</h3>
+                  {recentBookings.map((b) => (
+                    <div key={b.id} className="flex justify-between items-center bg-slate-50 rounded-xl p-3 text-xs">
+                      <div>
+                        <p className="font-bold text-slate-800">Household • {b.date}</p>
+                        <p className="text-[11px] text-slate-500">
+                          Current score: ★ {customerRating.score} ({customerRating.count})
+                        </p>
+                      </div>
+                      {b.customerRated ? (
+                        <span className="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-1 rounded-full">
+                          Rated ✓
+                        </span>
+                      ) : (
+                        <button
+                          onClick={() => setRatingTarget({ bookingId: b.id, type: 'workerToCustomer', name: 'Household Customer' })}
+                          className="text-[11px] font-bold bg-emerald-700 text-white px-3 py-1.5 rounded-lg"
+                        >
+                          Rate Customer
+                        </button>
+                      )}
+                    </div>
+                  ))}
                 </div>
-                <div className="w-full bg-emerald-50 h-2.5 rounded-full overflow-hidden">
-                  <div
-                    className="bg-emerald-700 h-full rounded-full"
-                    style={{ width: `${Math.min(100, (activeWorker.completedJobs / 50) * 100)}%` }}
-                  />
-                </div>
-                <p className="text-[11px] text-slate-500">
-                  {Math.max(0, 50 - activeWorker.completedJobs)} more jobs to reach L3 ITI Master.
-                </p>
+              )}
+
+              <div className="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm space-y-2.5">
+                <h3 className="text-xs font-extrabold text-slate-900 uppercase tracking-wide">Recent Customer Reviews</h3>
+                {activeWorker.reviews.map((rev, idx) => (
+                  <div key={idx} className="bg-slate-50 border border-slate-100 rounded-xl p-3 space-y-1">
+                    <div className="flex justify-between items-center text-[11px]">
+                      <span className="font-bold text-slate-800">{rev.user} <span className="font-normal text-slate-400">• {rev.area}</span></span>
+                      <span className="font-bold text-emerald-700">★ {rev.rating}.0</span>
+                    </div>
+                    <p className="text-xs text-slate-600">{rev.text}</p>
+                  </div>
+                ))}
               </div>
 
               <button
@@ -881,7 +1070,7 @@ export default function App() {
           )}
         </main>
 
-        {/* Clean Bottom Navigation */}
+        {/* Bottom Navigation */}
         <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md sm:rounded-b-[36px] bg-white border-t border-slate-100 px-3 py-2 grid grid-cols-4 gap-1 z-30">
           {[
             { id: 'customer', label: 'Explore', icon: Search },
@@ -904,6 +1093,89 @@ export default function App() {
             );
           })}
         </nav>
+
+        {/* Worker Profile & Previous Reviews Modal */}
+        {profileWorker && (
+          <div className="fixed inset-0 bg-emerald-950/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-4 z-50">
+            <div className="bg-white w-full max-w-sm rounded-3xl p-5 space-y-4 shadow-2xl max-h-[88vh] overflow-y-auto">
+              <div className="flex justify-between items-start">
+                <div className="flex items-center gap-3">
+                  <div className={`w-12 h-12 rounded-full flex items-center justify-center font-bold text-sm text-white shrink-0 ${
+                    profileWorker.isTeam ? 'bg-emerald-900' : 'bg-emerald-700'
+                  }`}>
+                    {profileWorker.initials}
+                  </div>
+                  <div>
+                    <h3 className="font-extrabold text-slate-900 text-base">{profileWorker.name}</h3>
+                    <p className="text-xs text-slate-500">{profileWorker.trade} • {profileWorker.itiId}</p>
+                  </div>
+                </div>
+                <button
+                  onClick={() => setProfileWorker(null)}
+                  className="p-1.5 rounded-full bg-slate-100 text-slate-500"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="bg-emerald-50/70 border border-emerald-100 rounded-2xl p-3.5 grid grid-cols-2 gap-3 text-xs">
+                <div>
+                  <p className="text-[10px] font-bold text-emerald-700 uppercase">Residential Area</p>
+                  <p className="font-semibold text-slate-800 mt-0.5 flex items-center gap-1">
+                    <MapPin className="w-3 h-3 text-emerald-600 shrink-0" />
+                    {profileWorker.area}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-[10px] font-bold text-emerald-700 uppercase">Experience</p>
+                  <p className="font-semibold text-slate-800 mt-0.5">{profileWorker.experience}</p>
+                </div>
+                <div>
+                  <p className="text-[10px] font-bold text-emerald-700 uppercase">Languages</p>
+                  <p className="font-semibold text-slate-800 mt-0.5">{profileWorker.languages}</p>
+                </div>
+                <div>
+                  <p className="text-[10px] font-bold text-emerald-700 uppercase">Jobs Completed</p>
+                  <p className="font-semibold text-slate-800 mt-0.5">{profileWorker.completedJobs} verified jobs</p>
+                </div>
+              </div>
+
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <h4 className="text-xs font-extrabold text-slate-900 uppercase tracking-wide">Previous Reviews</h4>
+                  <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700">
+                    <Star className="w-3.5 h-3.5 fill-emerald-600 text-emerald-600" /> {profileWorker.rating}
+                  </span>
+                </div>
+
+                <div className="space-y-2">
+                  {profileWorker.reviews.map((rev, idx) => (
+                    <div key={idx} className="bg-slate-50 border border-slate-100 rounded-2xl p-3 space-y-1">
+                      <div className="flex justify-between items-center text-[11px]">
+                        <span className="font-bold text-slate-800">
+                          {rev.user} <span className="font-normal text-slate-400">• {rev.area}</span>
+                        </span>
+                        <span className="font-bold text-emerald-700">★ {rev.rating}.0</span>
+                      </div>
+                      <p className="text-xs text-slate-600 leading-relaxed">{rev.text}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <button
+                onClick={() => {
+                  const w = profileWorker;
+                  setProfileWorker(null);
+                  openBookingModal(w);
+                }}
+                className="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-xl text-sm shadow-md transition"
+              >
+                Book Slot • ₹{profileWorker.rate}
+              </button>
+            </div>
+          </div>
+        )}
 
         {/* Pre-Booking Modal */}
         {selectedWorker && (
@@ -931,7 +1203,6 @@ export default function App() {
                 </button>
               </div>
 
-              {/* Date Picker */}
               <div>
                 <p className="text-xs font-semibold text-slate-700 mb-2 flex items-center gap-1.5">
                   <CalendarDays className="w-3.5 h-3.5 text-emerald-700" /> Select Upcoming Date
@@ -964,7 +1235,6 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Available Time Slots */}
               <div>
                 <div className="flex items-center justify-between mb-2">
                   <p className="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
@@ -1002,7 +1272,6 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Fee Breakdown */}
               <div className="bg-emerald-50/60 border border-emerald-100 rounded-2xl p-3.5 space-y-2 text-xs">
                 <div className="flex justify-between">
                   <span className="text-slate-600">
@@ -1039,6 +1308,65 @@ export default function App() {
                   Confirm Booking
                 </button>
               </div>
+            </div>
+          </div>
+        )}
+
+        {/* Dual-Way Rating Modal */}
+        {ratingTarget && (
+          <div className="fixed inset-0 bg-emerald-950/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-4 z-50">
+            <div className="bg-white w-full max-w-sm rounded-3xl p-5 space-y-4 shadow-2xl">
+              <div className="flex justify-between items-start">
+                <div>
+                  <h3 className="font-extrabold text-slate-900 text-base">
+                    {ratingTarget.type === 'customerToWorker' ? 'Rate Skilled Worker' : 'Rate Household'}
+                  </h3>
+                  <p className="text-xs text-slate-500">
+                    {ratingTarget.type === 'customerToWorker'
+                      ? `How was your service with ${ratingTarget.name}?`
+                      : 'Rate behavior, safety & timely payment'}
+                  </p>
+                </div>
+                <button onClick={() => setRatingTarget(null)} className="p-1.5 rounded-full bg-slate-100 text-slate-500">
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="flex justify-center gap-2 py-2">
+                {[1, 2, 3, 4, 5].map((star) => (
+                  <button
+                    key={star}
+                    type="button"
+                    onClick={() => setRatingStars(star)}
+                    className="p-1 transition active:scale-90"
+                  >
+                    <Star
+                      className={`w-8 h-8 ${
+                        star <= ratingStars ? 'text-emerald-600 fill-emerald-600' : 'text-slate-200'
+                      }`}
+                    />
+                  </button>
+                ))}
+              </div>
+
+              <textarea
+                rows={3}
+                value={ratingComment}
+                onChange={(e) => setRatingComment(e.target.value)}
+                placeholder={
+                  ratingTarget.type === 'customerToWorker'
+                    ? 'Share feedback on skill, punctuality & cleanliness...'
+                    : 'Share feedback on respect, safe workspace & payment...'
+                }
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-600"
+              />
+
+              <button
+                onClick={handleSubmitRating}
+                className="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-xl text-sm shadow-md transition"
+              >
+                Submit {ratingStars}★ Rating
+              </button>
             </div>
           </div>
         )}
