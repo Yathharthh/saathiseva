@@ -7,69 +7,41 @@ import {
 } from 'lucide-react';
 
 const INITIAL_WORKERS = [
-  {
-    id: 1,
-    name: "Sunita Devi",
-    initials: "SD",
-    avatarBg: "bg-teal-600",
-    trade: "Cook",
-    rate: 450,
-    distance: "0.8 km",
-    rating: 4.9,
-    level: 2, // 1: Registered, 2: Verified, 3: Trusted Pro
-    rwaVouched: true,
-    matchScore: 94,
-    jobsValue: 18500,
-    completedJobs: 42
-  },
-  {
-    id: 2,
-    name: "Rajesh Kumar",
-    initials: "RK",
-    avatarBg: "bg-blue-600",
-    trade: "Electrician",
-    rate: 600,
-    distance: "1.4 km",
-    rating: 4.7,
-    level: 1,
-    rwaVouched: false,
-    matchScore: 86,
-    jobsValue: 4200,
-    completedJobs: 7
-  },
-  {
-    id: 3,
-    name: "Meena Sharma",
-    initials: "MS",
-    avatarBg: "bg-emerald-600",
-    trade: "Cleaner",
-    rate: 350,
-    distance: "0.5 km",
-    rating: 4.8,
-    level: 3,
-    rwaVouched: true,
-    matchScore: 96,
-    jobsValue: 26400,
-    completedJobs: 68
-  },
-  {
-    id: 4,
-    name: "Vikram Yadav",
-    initials: "VY",
-    avatarBg: "bg-amber-600",
-    trade: "Plumber",
-    rate: 500,
-    distance: "1.9 km",
-    rating: 4.6,
-    level: 2,
-    rwaVouched: true,
-    matchScore: 89,
-    jobsValue: 11200,
-    completedJobs: 23
-  }
+  { id: 1, name: "Sunita Devi", initials: "SD", avatarBg: "bg-teal-600", trade: "Cook", rate: 450, distance: "0.8 km", rating: 4.9, level: 2, rwaVouched: true, matchScore: 94, jobsValue: 18500, completedJobs: 42 },
+  { id: 2, name: "Rajesh Kumar", initials: "RK", avatarBg: "bg-blue-600", trade: "Electrician", rate: 600, distance: "1.4 km", rating: 4.7, level: 1, rwaVouched: false, matchScore: 86, jobsValue: 4200, completedJobs: 7 },
+  { id: 3, name: "Meena Sharma", initials: "MS", avatarBg: "bg-emerald-600", trade: "Cleaner", rate: 350, distance: "0.5 km", rating: 4.8, level: 3, rwaVouched: true, matchScore: 96, jobsValue: 26400, completedJobs: 68 },
+  { id: 4, name: "Vikram Yadav", initials: "VY", avatarBg: "bg-amber-600", trade: "Plumber", rate: 500, distance: "1.9 km", rating: 4.6, level: 2, rwaVouched: true, matchScore: 89, jobsValue: 11200, completedJobs: 23 },
+  { id: 5, name: "Amit Verma", initials: "AV", avatarBg: "bg-indigo-600", trade: "Electrician", rate: 550, distance: "2.1 km", rating: 4.8, level: 2, rwaVouched: true, matchScore: 91, jobsValue: 14800, completedJobs: 29 },
+  { id: 6, name: "Suresh Pal", initials: "SP", avatarBg: "bg-cyan-600", trade: "Plumber", rate: 450, distance: "1.2 km", rating: 4.7, level: 3, rwaVouched: true, matchScore: 93, jobsValue: 21500, completedJobs: 51 },
+  { id: 7, name: "Ramesh Vishwakarma", initials: "RV", avatarBg: "bg-orange-600", trade: "Carpenter", rate: 550, distance: "1.6 km", rating: 4.8, level: 2, rwaVouched: true, matchScore: 92, jobsValue: 15900, completedJobs: 31 },
+  { id: 8, name: "Deepak Singh", initials: "DS", avatarBg: "bg-sky-600", trade: "AC & Appliance", rate: 650, distance: "2.3 km", rating: 4.9, level: 3, rwaVouched: true, matchScore: 95, jobsValue: 29100, completedJobs: 54 },
+  { id: 9, name: "Kavita Nair", initials: "KN", avatarBg: "bg-rose-600", trade: "Elder Care", rate: 700, distance: "1.1 km", rating: 4.9, level: 3, rwaVouched: true, matchScore: 97, jobsValue: 32400, completedJobs: 46 },
+  { id: 10, name: "Harish Mali", initials: "HM", avatarBg: "bg-lime-600", trade: "Gardener", rate: 400, distance: "0.9 km", rating: 4.6, level: 1, rwaVouched: true, matchScore: 88, jobsValue: 6800, completedJobs: 15 }
 ];
 
-const TRADES = ["All", "Cook", "Electrician", "Cleaner", "Plumber"];
+const TRADES = [
+  "All",
+  "Cook",
+  "Electrician",
+  "Cleaner",
+  "Plumber",
+  "Carpenter",
+  "AC & Appliance",
+  "Elder Care",
+  "Gardener"
+];
+
+const CATEGORY_META = {
+  Cook: { emoji: "🍳", label: "Cooks & Kitchen Help" },
+  Electrician: { emoji: "⚡", label: "Electricians" },
+  Cleaner: { emoji: "🧹", label: "Home Cleaners" },
+  Plumber: { emoji: "🔧", label: "Plumbers" },
+  Carpenter: { emoji: "🪚", label: "Carpenters" },
+  "AC & Appliance": { emoji: "❄️", label: "AC & Appliance Repair" },
+  "Elder Care": { emoji: "👵", label: "Elder Care & Attendants" },
+  Gardener: { emoji: "🌿", label: "Gardeners (Mali)" }
+};
+
 const TIME_SLOTS = ["10:00 AM", "12:30 PM", "3:00 PM", "5:30 PM"];
 
 export default function App() {
@@ -167,6 +139,12 @@ export default function App() {
         w.trade.toLowerCase().includes(searchQuery.toLowerCase())
     )
     .sort((a, b) => b.matchScore - a.matchScore);
+
+  const groupedWorkers = filteredWorkers.reduce((acc, worker) => {
+    if (!acc[worker.trade]) acc[worker.trade] = [];
+    acc[worker.trade].push(worker);
+    return acc;
+  }, {});
 
   const activeWorker = workers[0];
   const estimatedDividend = Math.round((activeWorker.jobsValue / totalCoopValue) * (welfarePool * 0.5));
@@ -305,7 +283,7 @@ export default function App() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={lang === 'en' ? 'Search cook, electrician, name...' : 'कुक, इलेक्ट्रीशियन या नाम खोजें...'}
+                placeholder={lang === 'en' ? 'Search cook, electrician, plumber...' : 'कुक, इलेक्ट्रीशियन या प्लंबर खोजें...'}
                 className="w-full bg-white/15 placeholder-teal-100/80 text-white text-sm pl-9 pr-3 py-2 rounded-xl border border-white/20 focus:outline-none focus:bg-white/25 transition"
               />
             </div>
@@ -342,7 +320,7 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Filter Chips */}
+              {/* Category Filter Chips */}
               <div className="flex gap-2 overflow-x-auto pb-1">
                 {TRADES.map((trade) => (
                   <button
@@ -354,79 +332,96 @@ export default function App() {
                         : 'bg-white text-slate-600 border-slate-200 hover:border-teal-300'
                     }`}
                   >
+                    {trade !== 'All' && CATEGORY_META[trade] ? `${CATEGORY_META[trade].emoji} ` : ''}
                     {trade}
                   </button>
                 ))}
               </div>
 
-              {/* Worker Cards */}
-              <div className="space-y-3">
-                {filteredWorkers.map((worker) => (
-                  <div
-                    key={worker.id}
-                    className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm hover:shadow-md transition space-y-3"
-                  >
-                    <div className="flex items-start gap-3">
-                      <div
-                        className={`w-12 h-12 rounded-2xl ${worker.avatarBg} text-white font-bold flex items-center justify-center text-sm shadow-sm shrink-0`}
-                      >
-                        {worker.initials}
-                      </div>
-
-                      <div className="flex-1 min-w-0">
-                        <div className="flex justify-between items-start gap-2">
-                          <div>
-                            <h3 className="font-bold text-slate-900 truncate">{worker.name}</h3>
-                            <div className="flex items-center gap-2 text-xs text-slate-500 mt-0.5">
-                              <span>{worker.trade}</span>
-                              <span>•</span>
-                              <span className="inline-flex items-center gap-0.5">
-                                <MapPin className="w-3 h-3 text-teal-600" /> {worker.distance}
-                              </span>
-                            </div>
-                          </div>
-                          <div className="text-right shrink-0">
-                            <p className="font-extrabold text-teal-700 text-base">₹{worker.rate}</p>
-                            <p className="text-[10px] text-slate-400">per visit</p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      {renderBadge(worker.level)}
-                      {worker.rwaVouched && (
-                        <span className="inline-flex items-center gap-1 text-[11px] bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5 rounded-full font-semibold">
-                          <Award className="w-3 h-3" /> RWA Vouched
-                        </span>
-                      )}
-                      <span className="inline-flex items-center gap-1 text-xs text-slate-700 ml-auto font-bold bg-slate-100 px-2 py-0.5 rounded-full">
-                        <Star className="w-3 h-3 text-amber-500 fill-amber-500" /> {worker.rating}
+              {/* Grouped Worker Sections by Category */}
+              <div className="space-y-5">
+                {Object.entries(groupedWorkers).map(([trade, list]) => (
+                  <section key={trade} className="space-y-2.5">
+                    <div className="flex items-center justify-between px-1">
+                      <h3 className="text-sm font-extrabold text-slate-800 flex items-center gap-1.5">
+                        <span>{CATEGORY_META[trade]?.emoji}</span>
+                        <span>{CATEGORY_META[trade]?.label || trade}</span>
+                      </h3>
+                      <span className="text-[11px] font-bold text-teal-700 bg-teal-50 border border-teal-100 px-2 py-0.5 rounded-full">
+                        {list.length} available
                       </span>
                     </div>
 
-                    <div className="flex items-center gap-3 pt-2.5 border-t border-slate-100">
-                      <div className="flex-1">
-                        <div className="flex justify-between text-[11px] mb-1">
-                          <span className="text-slate-500 font-medium">Match Score</span>
-                          <span className="font-bold text-teal-700">{worker.matchScore}%</span>
+                    <div className="space-y-3">
+                      {list.map((worker) => (
+                        <div
+                          key={worker.id}
+                          className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm hover:shadow-md transition space-y-3"
+                        >
+                          <div className="flex items-start gap-3">
+                            <div
+                              className={`w-12 h-12 rounded-2xl ${worker.avatarBg} text-white font-bold flex items-center justify-center text-sm shadow-sm shrink-0`}
+                            >
+                              {worker.initials}
+                            </div>
+
+                            <div className="flex-1 min-w-0">
+                              <div className="flex justify-between items-start gap-2">
+                                <div>
+                                  <h4 className="font-bold text-slate-900 truncate">{worker.name}</h4>
+                                  <div className="flex items-center gap-2 text-xs text-slate-500 mt-0.5">
+                                    <span>{worker.trade}</span>
+                                    <span>•</span>
+                                    <span className="inline-flex items-center gap-0.5">
+                                      <MapPin className="w-3 h-3 text-teal-600" /> {worker.distance}
+                                    </span>
+                                  </div>
+                                </div>
+                                <div className="text-right shrink-0">
+                                  <p className="font-extrabold text-teal-700 text-base">₹{worker.rate}</p>
+                                  <p className="text-[10px] text-slate-400">per visit</p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            {renderBadge(worker.level)}
+                            {worker.rwaVouched && (
+                              <span className="inline-flex items-center gap-1 text-[11px] bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5 rounded-full font-semibold">
+                                <Award className="w-3 h-3" /> RWA Vouched
+                              </span>
+                            )}
+                            <span className="inline-flex items-center gap-1 text-xs text-slate-700 ml-auto font-bold bg-slate-100 px-2 py-0.5 rounded-full">
+                              <Star className="w-3 h-3 text-amber-500 fill-amber-500" /> {worker.rating}
+                            </span>
+                          </div>
+
+                          <div className="flex items-center gap-3 pt-2.5 border-t border-slate-100">
+                            <div className="flex-1">
+                              <div className="flex justify-between text-[11px] mb-1">
+                                <span className="text-slate-500 font-medium">Match Score</span>
+                                <span className="font-bold text-teal-700">{worker.matchScore}%</span>
+                              </div>
+                              <div className="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+                                <div
+                                  className="bg-gradient-to-r from-teal-500 to-emerald-500 h-full rounded-full transition-all duration-500"
+                                  style={{ width: `${worker.matchScore}%` }}
+                                />
+                              </div>
+                            </div>
+                            <button
+                              onClick={() => setSelectedWorker(worker)}
+                              className="bg-teal-700 hover:bg-teal-800 active:scale-95 text-white text-xs font-semibold px-4 py-2.5 rounded-xl flex items-center gap-1 shadow-sm transition shrink-0"
+                            >
+                              {lang === 'en' ? 'Book Now' : 'बुक करें'}
+                              <ArrowRight className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
                         </div>
-                        <div className="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
-                          <div
-                            className="bg-gradient-to-r from-teal-500 to-emerald-500 h-full rounded-full transition-all duration-500"
-                            style={{ width: `${worker.matchScore}%` }}
-                          />
-                        </div>
-                      </div>
-                      <button
-                        onClick={() => setSelectedWorker(worker)}
-                        className="bg-teal-700 hover:bg-teal-800 active:scale-95 text-white text-xs font-semibold px-4 py-2.5 rounded-xl flex items-center gap-1 shadow-sm transition shrink-0"
-                      >
-                        {lang === 'en' ? 'Book Now' : 'बुक करें'}
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </button>
+                      ))}
                     </div>
-                  </div>
+                  </section>
                 ))}
 
                 {filteredWorkers.length === 0 && (
