@@ -1,12 +1,12 @@
 import React, { useState, useRef, useEffect } from 'react';
 import {
-  ShieldCheck, UserCheck, Star, MapPin, Wallet,
+  Star, MapPin, Wallet,
   CheckCircle2, Globe, Search, Clock, CalendarDays,
   Award, Users, ClipboardCheck, LayoutDashboard,
   Briefcase, X, LogOut, BadgeCheck,
   TrendingUp, AlertTriangle, Bell, ChevronRight,
   Check, Menu, MessageSquare, Send, Image as ImageIcon,
-  Mic, Square, Play, Pause
+  Mic, Square, Play, Pause, Banknote, Smartphone
 } from 'lucide-react';
 
 const HardHatIcon = ({ color = '#16a34a', className = 'w-4 h-4' }) => (
@@ -51,24 +51,38 @@ const HardHatIcon = ({ color = '#16a34a', className = 'w-4 h-4' }) => (
 );
 
 const INITIAL_WORKERS = [
-  // Electricians
+  // Electricians (4)
   {
-    id: 1, name: "Rajesh Kumar", initials: "RK", trade: "Electrician", rate: 550, distance: "1.2 km", rating: 4.8, level: 1, itiId: "ITI-PENDING", matchScore: 86, jobsValue: 4200, completedJobs: 7,
+    id: 1, name: "Rajesh Kumar", initials: "RK", trade: "Electrician", rate: 500, distance: "1.2 km", rating: 4.8, level: 1, itiId: "ID-VER-1021", matchScore: 86, jobsValue: 4200, completedJobs: 7,
     area: "Vaishali Sec-4, Ghaziabad", experience: "3 yrs exp", languages: "Hindi",
     reviews: [
       { user: "Nitin G.", area: "Vaishali Sec-3", rating: 5, text: "Installed ceiling fans and fixed a loose switchboard neatly." },
-      { user: "Asha D.", area: "Vasundhara", rating: 4, text: "Polite and on time. Waiting on final ITI verification badge." }
+      { user: "Asha D.", area: "Vasundhara", rating: 4, text: "Polite and on time." }
     ]
   },
   {
-    id: 2, name: "Amit Verma", initials: "AV", trade: "Electrician", rate: 600, distance: "1.8 km", rating: 4.9, level: 4, itiId: "ITI-UP-2024-8821", matchScore: 95, jobsValue: 18400, completedJobs: 31,
+    id: 2, name: "Amit Verma", initials: "AV", trade: "Electrician", rate: 500, distance: "1.8 km", rating: 4.9, level: 4, itiId: "ITI-UP-2024-8821", matchScore: 97, jobsValue: 18400, completedJobs: 31,
     area: "Indirapuram, Ghaziabad", experience: "6 yrs exp", languages: "Hindi, English",
     reviews: [
       { user: "Ritu M.", area: "Vaishali Sec-4", rating: 5, text: "Fixed our MCB board quickly and explained everything clearly." },
       { user: "Sandeep K.", area: "Indirapuram", rating: 5, text: "Very punctual, neat wiring work, and fair pricing." }
     ]
   },
-  // Plumbers
+  {
+    id: 18, name: "Mahesh Tiwari", initials: "MT", trade: "Electrician", rate: 500, distance: "2.4 km", rating: 4.7, level: 2, itiId: "ITI-UP-2024-9011", matchScore: 91, jobsValue: 12100, completedJobs: 22,
+    area: "Kaushambi, Ghaziabad", experience: "5 yrs exp", languages: "Hindi",
+    reviews: [
+      { user: "Vikas R.", area: "Kaushambi", rating: 5, text: "Installed inverter wiring cleanly." }
+    ]
+  },
+  {
+    id: 19, name: "Sanjay Mishra", initials: "SM", trade: "Electrician", rate: 500, distance: "3.1 km", rating: 4.8, level: 3, itiId: "ITI-UP-2023-6230", matchScore: 93, jobsValue: 20400, completedJobs: 39,
+    area: "Vasundhara Sec-6, Ghaziabad", experience: "7 yrs exp", languages: "Hindi",
+    reviews: [
+      { user: "Pooja S.", area: "Vasundhara", rating: 5, text: "Fast short-circuit diagnosis and safe repair." }
+    ]
+  },
+  // Plumbers (4)
   {
     id: 3, name: "Suresh Pal", initials: "SP", trade: "Plumber", rate: 450, distance: "1.0 km", rating: 4.7, level: 3, itiId: "ITI-UP-2023-4109", matchScore: 94, jobsValue: 21500, completedJobs: 51,
     area: "Kaushambi, Ghaziabad", experience: "8 yrs exp", languages: "Hindi",
@@ -78,112 +92,169 @@ const INITIAL_WORKERS = [
     ]
   },
   {
-    id: 4, name: "Vikram Yadav", initials: "VY", trade: "Plumber", rate: 500, distance: "1.9 km", rating: 4.6, level: 2, itiId: "ITI-UP-2024-5532", matchScore: 89, jobsValue: 11200, completedJobs: 23,
+    id: 4, name: "Vikram Yadav", initials: "VY", trade: "Plumber", rate: 450, distance: "1.9 km", rating: 4.6, level: 2, itiId: "ITI-UP-2024-5532", matchScore: 89, jobsValue: 11200, completedJobs: 23,
     area: "Vasundhara Sec-12, Ghaziabad", experience: "5 yrs exp", languages: "Hindi",
     reviews: [
-      { user: "Deepa N.", area: "Vasundhara", rating: 5, text: "Replaced kitchen sink tap and checked all joints for leaks." },
-      { user: "Rahul S.", area: "Indirapuram", rating: 4, text: "Good work and polite behavior." }
+      { user: "Deepa N.", area: "Vasundhara", rating: 5, text: "Replaced kitchen sink tap and checked all joints for leaks." }
     ]
   },
-  // Cooks
   {
-    id: 5, name: "Sunita Devi", initials: "SD", trade: "Cook", rate: 450, distance: "0.8 km", rating: 4.9, level: 2, itiId: "ITI-UP-2024-1190", matchScore: 96, jobsValue: 18500, completedJobs: 42,
+    id: 20, name: "Dinesh Rawat", initials: "DR", trade: "Plumber", rate: 450, distance: "0.7 km", rating: 4.5, level: 1, itiId: "ID-VER-2045", matchScore: 84, jobsValue: 5400, completedJobs: 11,
+    area: "Vaishali Sec-5, Ghaziabad", experience: "3 yrs exp", languages: "Hindi",
+    reviews: [
+      { user: "Rohan P.", area: "Vaishali Sec-5", rating: 5, text: "Quick tap repair at a fair price." }
+    ]
+  },
+  {
+    id: 21, name: "Harish Chandra", initials: "HC", trade: "Plumber", rate: 450, distance: "2.8 km", rating: 4.9, level: 4, itiId: "ITI-UP-2022-1182", matchScore: 96, jobsValue: 33200, completedJobs: 64,
+    area: "Indirapuram, Ghaziabad", experience: "10 yrs exp", languages: "Hindi",
+    reviews: [
+      { user: "Meenal K.", area: "Indirapuram", rating: 5, text: "Complete bathroom pipeline upgrade done neatly." }
+    ]
+  },
+  // Cooks (4)
+  {
+    id: 5, name: "Sunita Devi", initials: "SD", trade: "Cook", rate: 400, distance: "0.8 km", rating: 4.9, level: 2, itiId: "ITI-UP-2024-1190", matchScore: 96, jobsValue: 18500, completedJobs: 42,
     area: "Vaishali Sec-2, Ghaziabad", experience: "7 yrs exp", languages: "Hindi",
     reviews: [
-      { user: "Priya K.", area: "Vaishali Sec-2", rating: 5, text: "Hygienic North Indian cooking and always leaves the kitchen spotless." },
-      { user: "Alok J.", area: "Kaushambi", rating: 5, text: "Great for family dinner prep, very reliable." }
+      { user: "Priya K.", area: "Vaishali Sec-2", rating: 5, text: "Hygienic North Indian cooking and always leaves the kitchen spotless." }
     ]
   },
   {
-    id: 6, name: "Pooja Gupta", initials: "PG", trade: "Cook", rate: 400, distance: "1.5 km", rating: 4.7, level: 1, itiId: "ITI-UP-2024-3012", matchScore: 90, jobsValue: 9600, completedJobs: 19,
+    id: 6, name: "Pooja Gupta", initials: "PG", trade: "Cook", rate: 400, distance: "1.5 km", rating: 4.7, level: 1, itiId: "ID-VER-3012", matchScore: 90, jobsValue: 9600, completedJobs: 19,
     area: "Indirapuram, Ghaziabad", experience: "4 yrs exp", languages: "Hindi",
     reviews: [
-      { user: "Neha R.", area: "Indirapuram", rating: 5, text: "Makes delicious tiffin meals with less oil." },
-      { user: "Karan V.", area: "Vasundhara", rating: 4, text: "Punctual and listens to spice preferences." }
+      { user: "Neha R.", area: "Indirapuram", rating: 5, text: "Makes delicious tiffin meals with less oil." }
     ]
   },
-  // Cleaners + Team
+  {
+    id: 22, name: "Geeta Joshi", initials: "GJ", trade: "Cook", rate: 400, distance: "2.1 km", rating: 4.8, level: 3, itiId: "ITI-UP-2023-4481", matchScore: 94, jobsValue: 21000, completedJobs: 45,
+    area: "Kaushambi, Ghaziabad", experience: "8 yrs exp", languages: "Hindi",
+    reviews: [
+      { user: "Anuj M.", area: "Kaushambi", rating: 5, text: "Great South and North Indian dishes for family gatherings." }
+    ]
+  },
+  {
+    id: 23, name: "Savita Sharma", initials: "SS", trade: "Cook", rate: 400, distance: "3.0 km", rating: 4.9, level: 4, itiId: "ITI-UP-2022-8870", matchScore: 97, jobsValue: 30200, completedJobs: 61,
+    area: "Vasundhara Sec-10, Ghaziabad", experience: "11 yrs exp", languages: "Hindi, English",
+    reviews: [
+      { user: "Shalini B.", area: "Vasundhara", rating: 5, text: "Very hygienic, punctual, and amazing healthy meals." }
+    ]
+  },
+  // Cleaners + Team (4)
   {
     id: 7, name: "Meena Sharma", initials: "MS", trade: "Cleaner", rate: 350, distance: "0.5 km", rating: 4.8, level: 3, itiId: "ITI-UP-2023-2044", matchScore: 96, jobsValue: 26400, completedJobs: 68,
     area: "Vaishali Sec-5, Ghaziabad", experience: "6 yrs exp", languages: "Hindi",
     reviews: [
-      { user: "Swati M.", area: "Vaishali Sec-5", rating: 5, text: "Deep cleaned the kitchen and balcony thoroughly." },
-      { user: "Vivek P.", area: "Vaishali Sec-3", rating: 5, text: "Very trustworthy and quick." }
+      { user: "Swati M.", area: "Vaishali Sec-5", rating: 5, text: "Deep cleaned the kitchen and balcony thoroughly." }
     ]
   },
   {
-    id: 8, name: "Rekha Kumari", initials: "RK", trade: "Cleaner", rate: 380, distance: "1.4 km", rating: 4.6, level: 2, itiId: "ITI-UP-2024-7741", matchScore: 88, jobsValue: 8100, completedJobs: 21,
+    id: 8, name: "Rekha Kumari", initials: "RK", trade: "Cleaner", rate: 350, distance: "1.4 km", rating: 4.6, level: 2, itiId: "ITI-UP-2024-7741", matchScore: 88, jobsValue: 8100, completedJobs: 21,
     area: "Vasundhara Sec-15, Ghaziabad", experience: "4 yrs exp", languages: "Hindi",
     reviews: [
-      { user: "Anita S.", area: "Vasundhara", rating: 5, text: "Did a great job on bathroom descaling and windows." },
-      { user: "Rohit G.", area: "Kaushambi", rating: 4, text: "Polite and brings her own cleaning cloths." }
+      { user: "Anita S.", area: "Vasundhara", rating: 5, text: "Did a great job on bathroom descaling and windows." }
     ]
   },
   {
-    id: 17, name: "Meena & Rekha Crew", initials: "2H", trade: "Cleaner", rate: 680, distance: "0.9 km", rating: 4.8, level: 3, itiId: "2x ITI Verified", isTeam: true, teamSize: 2, members: ["Meena Sharma", "Rekha Kumari"], matchScore: 95, jobsValue: 22400, completedJobs: 29,
+    id: 24, name: "Kiran Bala", initials: "KB", trade: "Cleaner", rate: 350, distance: "1.1 km", rating: 4.6, level: 1, itiId: "ID-VER-4099", matchScore: 85, jobsValue: 4900, completedJobs: 12,
+    area: "Kaushambi, Ghaziabad", experience: "2 yrs exp", languages: "Hindi",
+    reviews: [
+      { user: "Ravi T.", area: "Kaushambi", rating: 5, text: "Very sincere and thorough dusting." }
+    ]
+  },
+  {
+    id: 17, name: "Meena & Rekha Crew", initials: "2H", trade: "Cleaner", rate: 650, distance: "0.9 km", rating: 4.9, level: 4, itiId: "2x ITI Verified", isTeam: true, teamSize: 2, members: ["Meena Sharma", "Rekha Kumari"], matchScore: 95, jobsValue: 22400, completedJobs: 29,
     area: "Vaishali & Vasundhara, GZB", experience: "6+ yrs team exp", languages: "Hindi",
     reviews: [
-      { user: "Shruti A.", area: "Indirapuram", rating: 5, text: "Booked the 2-person crew for our 3BHK move-in clean. Finished in 3 hours!" },
-      { user: "Gaurav L.", area: "Vaishali Sec-4", rating: 5, text: "Great coordination and spotless floors." }
+      { user: "Shruti A.", area: "Indirapuram", rating: 5, text: "Booked the 2-person crew for our 3BHK move-in clean. Finished in 3 hours!" }
     ]
   },
-  // Caregivers
+  // Caregivers (4)
   {
-    id: 9, name: "Kavita Nair", initials: "KN", trade: "Caregiver", rate: 700, distance: "1.3 km", rating: 4.9, level: 3, itiId: "ITI-HC-2023-903", matchScore: 97, jobsValue: 32400, completedJobs: 46,
+    id: 9, name: "Kavita Nair", initials: "KN", trade: "Caregiver", rate: 650, distance: "1.3 km", rating: 4.9, level: 3, itiId: "ITI-HC-2023-903", matchScore: 97, jobsValue: 32400, completedJobs: 46,
     area: "Indirapuram, Ghaziabad", experience: "9 yrs exp", languages: "Hindi, English, Malayalam",
     reviews: [
-      { user: "Dr. Meera R.", area: "Indirapuram", rating: 5, text: "Took wonderful care of my mother post-surgery. Very patient." },
-      { user: "Harsh T.", area: "Vaishali Sec-2", rating: 5, text: "Reliable medication reminders and warm companionship." }
+      { user: "Dr. Meera R.", area: "Indirapuram", rating: 5, text: "Took wonderful care of my mother post-surgery. Very patient." }
     ]
   },
   {
     id: 10, name: "Neha Rawat", initials: "NR", trade: "Caregiver", rate: 650, distance: "2.0 km", rating: 4.8, level: 2, itiId: "ITI-HC-2024-412", matchScore: 91, jobsValue: 14900, completedJobs: 22,
     area: "Raj Nagar Ext, Ghaziabad", experience: "4 yrs exp", languages: "Hindi, English",
     reviews: [
-      { user: "Sunil D.", area: "Raj Nagar Ext", rating: 5, text: "Gentle and attentive with senior citizens." },
-      { user: "Bhavna K.", area: "Vasundhara", rating: 5, text: "Always punctual and updates the family regularly." }
+      { user: "Sunil D.", area: "Raj Nagar Ext", rating: 5, text: "Gentle and attentive with senior citizens." }
     ]
   },
-  // Carpenters + Team
   {
-    id: 16, name: "Sharma & Vishwakarma", initials: "2C", trade: "Carpenter", rate: 1050, distance: "1.4 km", rating: 4.9, level: 4, itiId: "2x ITI Verified", isTeam: true, teamSize: 2, members: ["Ramesh Vishwakarma", "Manoj Sharma"], matchScore: 96, jobsValue: 41200, completedJobs: 38,
+    id: 25, name: "Anjali Singh", initials: "AS", trade: "Caregiver", rate: 650, distance: "1.6 km", rating: 4.7, level: 1, itiId: "ID-VER-5120", matchScore: 86, jobsValue: 6100, completedJobs: 9,
+    area: "Vaishali Sec-3, Ghaziabad", experience: "2 yrs exp", languages: "Hindi",
+    reviews: [
+      { user: "Poonam G.", area: "Vaishali Sec-3", rating: 5, text: "Kind and reliable elder care helper." }
+    ]
+  },
+  {
+    id: 26, name: "Seema Verma", initials: "SV", trade: "Caregiver", rate: 650, distance: "2.5 km", rating: 4.9, level: 4, itiId: "ITI-HC-2022-774", matchScore: 98, jobsValue: 38900, completedJobs: 59,
+    area: "Indirapuram, Ghaziabad", experience: "10 yrs exp", languages: "Hindi, English",
+    reviews: [
+      { user: "Col. Ajay V.", area: "Indirapuram", rating: 5, text: "Certified patient care specialist. Highly dependable." }
+    ]
+  },
+  // Carpenters + Team (4)
+  {
+    id: 16, name: "Sharma & Vishwakarma", initials: "2C", trade: "Carpenter", rate: 950, distance: "1.4 km", rating: 4.9, level: 4, itiId: "2x ITI Verified", isTeam: true, teamSize: 2, members: ["Ramesh Vishwakarma", "Manoj Sharma"], matchScore: 96, jobsValue: 41200, completedJobs: 38,
     area: "Indirapuram & Vaishali, GZB", experience: "10+ yrs team exp", languages: "Hindi",
     reviews: [
-      { user: "Pankaj M.", area: "Indirapuram", rating: 5, text: "Assembled our entire wardrobe and bed in one afternoon!" },
-      { user: "Divya S.", area: "Vaishali Sec-6", rating: 5, text: "Zero mess left behind, strong precision work." }
+      { user: "Pankaj M.", area: "Indirapuram", rating: 5, text: "Assembled our entire wardrobe and bed in one afternoon!" }
     ]
   },
   {
     id: 11, name: "Ramesh Vishwakarma", initials: "RV", trade: "Carpenter", rate: 550, distance: "1.6 km", rating: 4.8, level: 2, itiId: "ITI-UP-2024-6620", matchScore: 92, jobsValue: 15900, completedJobs: 31,
     area: "Vaishali Sec-6, Ghaziabad", experience: "7 yrs exp", languages: "Hindi",
     reviews: [
-      { user: "Tarun B.", area: "Vaishali Sec-6", rating: 5, text: "Fixed sagging modular kitchen hinges perfectly." },
-      { user: "Komal P.", area: "Kaushambi", rating: 5, text: "Fair rate and brought all required tools." }
+      { user: "Tarun B.", area: "Vaishali Sec-6", rating: 5, text: "Fixed sagging modular kitchen hinges perfectly." }
     ]
   },
   {
-    id: 12, name: "Manoj Sharma", initials: "MS", trade: "Carpenter", rate: 600, distance: "1.1 km", rating: 4.9, level: 4, itiId: "ITI-UP-2022-1984", matchScore: 95, jobsValue: 28400, completedJobs: 57,
+    id: 12, name: "Manoj Sharma", initials: "MS", trade: "Carpenter", rate: 550, distance: "1.1 km", rating: 4.9, level: 3, itiId: "ITI-UP-2022-1984", matchScore: 95, jobsValue: 28400, completedJobs: 57,
     area: "Indirapuram, Ghaziabad", experience: "11 yrs exp", languages: "Hindi",
     reviews: [
-      { user: "Sanjay R.", area: "Indirapuram", rating: 5, text: "Master craftsman—repaired our main teak door lock cleanly." },
-      { user: "Preeti G.", area: "Vasundhara", rating: 5, text: "Honest pricing and very neat finishing." }
+      { user: "Sanjay R.", area: "Indirapuram", rating: 5, text: "Master craftsman—repaired our main teak door lock cleanly." }
     ]
   },
-  // AC & Appliance
   {
-    id: 14, name: "Deepak Singh", initials: "DS", trade: "AC & Appliance", rate: 650, distance: "2.3 km", rating: 4.9, level: 3, itiId: "ITI-UP-2022-3318", matchScore: 95, jobsValue: 29100, completedJobs: 54,
+    id: 27, name: "Pawan Saini", initials: "PS", trade: "Carpenter", rate: 550, distance: "2.2 km", rating: 4.6, level: 1, itiId: "ID-VER-6104", matchScore: 84, jobsValue: 5300, completedJobs: 10,
+    area: "Vasundhara Sec-2, Ghaziabad", experience: "3 yrs exp", languages: "Hindi",
+    reviews: [
+      { user: "Gaurav D.", area: "Vasundhara", rating: 4, text: "Good door latch installation." }
+    ]
+  },
+  // AC & Appliance (4)
+  {
+    id: 14, name: "Deepak Singh", initials: "DS", trade: "AC & Appliance", rate: 600, distance: "2.3 km", rating: 4.9, level: 3, itiId: "ITI-UP-2022-3318", matchScore: 95, jobsValue: 29100, completedJobs: 54,
     area: "Crossings Republik, Ghaziabad", experience: "8 yrs exp", languages: "Hindi, English",
     reviews: [
-      { user: "Abhishek N.", area: "Crossings Republik", rating: 5, text: "Foam-jet AC service made cooling like new again." },
-      { user: "Sonia L.", area: "Indirapuram", rating: 5, text: "Did not push unnecessary gas refills—very honest!" }
+      { user: "Abhishek N.", area: "Crossings Republik", rating: 5, text: "Foam-jet AC service made cooling like new again." }
     ]
   },
   {
-    id: 15, name: "Arjun Chauhan", initials: "AC", trade: "AC & Appliance", rate: 600, distance: "1.7 km", rating: 4.7, level: 1, itiId: "ITI-UP-2024-5109", matchScore: 90, jobsValue: 12800, completedJobs: 24,
+    id: 15, name: "Arjun Chauhan", initials: "AC", trade: "AC & Appliance", rate: 600, distance: "1.7 km", rating: 4.7, level: 1, itiId: "ID-VER-7109", matchScore: 90, jobsValue: 12800, completedJobs: 24,
     area: "Vasundhara Sec-9, Ghaziabad", experience: "5 yrs exp", languages: "Hindi",
     reviews: [
-      { user: "Kunal M.", area: "Vasundhara", rating: 5, text: "Fixed our washing machine drain pump on the first visit." },
-      { user: "Renu J.", area: "Vaishali Sec-3", rating: 4, text: "Quick diagnosis and clean work." }
+      { user: "Kunal M.", area: "Vasundhara", rating: 5, text: "Fixed our washing machine drain pump on the first visit." }
+    ]
+  },
+  {
+    id: 28, name: "Rohit Kashyap", initials: "RK", trade: "AC & Appliance", rate: 600, distance: "1.2 km", rating: 4.8, level: 2, itiId: "ITI-UP-2024-8210", matchScore: 92, jobsValue: 14200, completedJobs: 28,
+    area: "Indirapuram, Ghaziabad", experience: "5 yrs exp", languages: "Hindi",
+    reviews: [
+      { user: "Sonia L.", area: "Indirapuram", rating: 5, text: "Quick refrigerator cooling issue fix." }
+    ]
+  },
+  {
+    id: 29, name: "Vinod Tomar", initials: "VT", trade: "AC & Appliance", rate: 600, distance: "2.9 km", rating: 4.9, level: 4, itiId: "ITI-UP-2022-4490", matchScore: 97, jobsValue: 35600, completedJobs: 63,
+    area: "Kaushambi, Ghaziabad", experience: "9 yrs exp", languages: "Hindi, English",
+    reviews: [
+      { user: "Nikhil B.", area: "Kaushambi", rating: 5, text: "Expert split AC installation and gas check." }
     ]
   }
 ];
@@ -211,20 +282,32 @@ const CATEGORY_META = {
 
 const POPULAR_SERVICES = [
   { title: "Deep Home Cleaning", trade: "Cleaner", price: "₹350", emoji: "🧹" },
-  { title: "Wiring & Fan Repair", trade: "Electrician", price: "₹550", emoji: "⚡" },
-  { title: "Furniture Assembly", trade: "Carpenter", price: "₹1,050", emoji: "🪚" },
-  { title: "AC Servicing", trade: "AC & Appliance", price: "₹650", emoji: "❄️" }
+  { title: "Wiring & Fan Repair", trade: "Electrician", price: "₹500", emoji: "⚡" },
+  { title: "Furniture Assembly", trade: "Carpenter", price: "₹950", emoji: "🪚" },
+  { title: "AC Servicing", trade: "AC & Appliance", price: "₹600", emoji: "❄️" }
 ];
 
+// No color names in text form
 const BATCHES = [
-  { id: 'neptune', title: 'Neptune', subtitle: 'Green • Level 1', level: 1, color: '#16a34a', pillBg: 'bg-green-600 text-white border-green-600' },
-  { id: 'prime', title: 'Prime', subtitle: 'Yellow • Level 2', level: 2, color: '#eab308', pillBg: 'bg-yellow-500 text-slate-900 border-yellow-500' },
-  { id: 'audition', title: 'Audition', subtitle: 'Orange • Level 3', level: 3, color: '#f97316', pillBg: 'bg-orange-500 text-white border-orange-500' },
-  { id: 'vanguard', title: 'Vanguard', subtitle: 'Red • Level 4', level: 4, color: '#dc2626', pillBg: 'bg-red-600 text-white border-red-600' }
+  { id: 'neptune', title: 'Neptune', subtitle: 'Level 1 • Base Rate', level: 1, color: '#16a34a', pillBg: 'bg-green-600 text-white border-green-600' },
+  { id: 'prime', title: 'Prime', subtitle: 'Level 2 • +5% Level Bonus', level: 2, color: '#eab308', pillBg: 'bg-yellow-500 text-slate-900 border-yellow-500' },
+  { id: 'audition', title: 'Audition', subtitle: 'Level 3 • +10% Level Bonus', level: 3, color: '#f97316', pillBg: 'bg-orange-500 text-white border-orange-500' },
+  { id: 'vanguard', title: 'Vanguard', subtitle: 'Level 4 • +15% Level Bonus', level: 4, color: '#dc2626', pillBg: 'bg-red-600 text-white border-red-600' }
 ];
 
 const TIME_SLOTS = ["9:00 AM", "11:00 AM", "1:30 PM", "3:30 PM", "5:30 PM"];
 const PLATFORM_FEE_RATE = 0.12;
+const PER_KM_CHARGE = 20; // ₹20 per km travel fee
+
+// Dynamic pricing: +5% per level above Level 1 + distance charge
+const calculatePrice = (worker) => {
+  const distanceKm = parseFloat(worker.distance) || 1;
+  const levelMultiplier = 1 + (worker.level - 1) * 0.05;
+  const levelAdjustedBase = Math.round(worker.rate * levelMultiplier);
+  const distanceCharge = Math.round(distanceKm * PER_KM_CHARGE);
+  const total = levelAdjustedBase + distanceCharge;
+  return { base: worker.rate, levelAdjustedBase, levelBonus: levelAdjustedBase - worker.rate, distanceKm, distanceCharge, total };
+};
 
 const getUpcomingDates = () => {
   const days = [];
@@ -247,7 +330,7 @@ const formatTimeNow = () =>
 export default function App() {
   const [authScreen, setAuthScreen] = useState('splash'); // splash | login
   const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [authRole, setAuthRole] = useState(null); // Strict RBAC: 'customer' | 'worker' | 'assessor' | 'admin'
+  const [authRole, setAuthRole] = useState(null);
   const [loginInput, setLoginInput] = useState('');
   const [selectedLoginRole, setSelectedLoginRole] = useState('customer');
 
@@ -256,12 +339,13 @@ export default function App() {
   const [workers, setWorkers] = useState(INITIAL_WORKERS);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedTrade, setSelectedTrade] = useState('All');
-  const [selectedBatch, setSelectedBatch] = useState('All'); // 'All' | 'neptune' | 'prime' | 'audition' | 'vanguard'
+  const [selectedBatch, setSelectedBatch] = useState('All');
 
   const [profileWorker, setProfileWorker] = useState(null);
   const [selectedWorker, setSelectedWorker] = useState(null);
   const [selectedDate, setSelectedDate] = useState(UPCOMING_DATES[0].id);
   const [selectedSlot, setSelectedSlot] = useState(TIME_SLOTS[0]);
+  const [paymentMethod, setPaymentMethod] = useState('upi'); // 'cash' | 'upi'
   const [confirmedBooking, setConfirmedBooking] = useState(null);
   const [bookedSlots, setBookedSlots] = useState({
     [`2_${UPCOMING_DATES[0].id}_11:00 AM`]: true,
@@ -279,12 +363,13 @@ export default function App() {
       customerName: "Priya Sharma",
       area: "Indirapuram, Ghaziabad",
       trade: "Electrician",
-      rate: 600,
-      fee: 72,
-      workerEarns: 528,
+      rate: 611,
+      fee: 73,
+      workerEarns: 538,
       date: "Today",
       slot: "3:30 PM",
-      status: "pending", // 'pending' | 'accepted' | 'rejected'
+      paymentMethod: "upi",
+      status: "pending",
       workerRated: false,
       customerRated: false
     }
@@ -297,7 +382,7 @@ export default function App() {
   const [ratingStars, setRatingStars] = useState(5);
   const [ratingComment, setRatingComment] = useState('');
 
-  // Direct Chatbox state (Per-Customer Threads: `${workerId}_${customerName}`)
+  // Direct Chatbox state
   const [chatWorker, setChatWorker] = useState(null);
   const [chatCustomerName, setChatCustomerName] = useState('Household Customer');
   const [chatSender, setChatSender] = useState('customer');
@@ -378,11 +463,7 @@ export default function App() {
     setRecentBookings((prev) =>
       prev.map((b) => (b.id === bookingId ? { ...b, status: decision } : b))
     );
-    if (decision === 'accepted') {
-      showToast('Booking accepted! The customer has been notified.');
-    } else {
-      showToast('Booking rejected.');
-    }
+    showToast(decision === 'accepted' ? 'Booking accepted! Customer notified.' : 'Booking rejected.');
   };
 
   const handleTranslateMessage = async (msg) => {
@@ -417,8 +498,10 @@ export default function App() {
         setTranslatedTexts((prev) => ({ ...prev, [msg.id]: result }));
       } else {
         const preset = FALLBACK_TRANSLATIONS[translateTargetLang]?.[msg.text];
-        const fallbackResult = preset || `[${translateTargetLang.toUpperCase()}] ${msg.text}`;
-        setTranslatedTexts((prev) => ({ ...prev, [msg.id]: fallbackResult }));
+        setTranslatedTexts((prev) => ({
+          ...prev,
+          [msg.id]: preset || `[${translateTargetLang.toUpperCase()}] ${msg.text}`
+        }));
       }
     } catch {
       const preset = FALLBACK_TRANSLATIONS[translateTargetLang]?.[msg.text];
@@ -528,11 +611,13 @@ export default function App() {
     setSelectedWorker(worker);
     setSelectedDate(defaultDate);
     setSelectedSlot(firstAvailable);
+    setPaymentMethod('upi');
   };
 
   const handleConfirmBooking = (worker) => {
     if (!selectedSlot) return;
-    const total = worker.rate;
+    const pricing = calculatePrice(worker);
+    const total = pricing.total;
     const fee = Math.round(total * PLATFORM_FEE_RATE);
     const workerEarns = total - fee;
     const dateObj = UPCOMING_DATES.find((d) => d.id === selectedDate);
@@ -563,6 +648,7 @@ export default function App() {
       workerEarns,
       date: dateDisplay,
       slot: selectedSlot,
+      paymentMethod,
       isTeam: worker.isTeam,
       members: worker.members,
       status: 'pending',
@@ -750,7 +836,7 @@ export default function App() {
           </div>
 
           <div className="relative z-10 text-center text-[11px] text-emerald-200/80">
-            88% Direct to Workers • Role-Locked Security
+            88% Direct to Workers • Pay Cash or UPI After Work
           </div>
         </div>
       </div>
@@ -883,11 +969,20 @@ export default function App() {
               <div className="col-span-2">
                 <p className="text-[10px] font-semibold text-slate-400 uppercase">Assigned Professional</p>
                 <p className="font-bold text-slate-800 mt-0.5">{confirmedBooking.name}</p>
-                {confirmedBooking.isTeam && confirmedBooking.members && (
-                  <p className="text-[11px] text-emerald-700 mt-0.5">
-                    Team: {confirmedBooking.members.join(' + ')}
-                  </p>
-                )}
+              </div>
+              <div className="col-span-2">
+                <p className="text-[10px] font-semibold text-slate-400 uppercase">Payment Mode</p>
+                <p className="font-bold text-emerald-800 mt-0.5 inline-flex items-center gap-1.5">
+                  {confirmedBooking.paymentMethod === 'cash' ? (
+                    <>
+                      <Banknote className="w-4 h-4" /> Pay Cash after work finished
+                    </>
+                  ) : (
+                    <>
+                      <Smartphone className="w-4 h-4" /> Pay via UPI after work finished
+                    </>
+                  )}
+                </p>
               </div>
               <div>
                 <p className="text-[10px] font-semibold text-slate-400 uppercase">Worker Earnings (88%)</p>
@@ -938,12 +1033,12 @@ export default function App() {
     );
   }
 
-  // 4. MAIN APP VIEW (Strictly Locked to authRole)
+  // 4. MAIN APP VIEW
   return (
     <div className="min-h-screen bg-slate-100 flex justify-center sm:py-4">
       <div className="w-full max-w-md bg-white min-h-screen sm:min-h-[760px] sm:rounded-[36px] shadow-2xl flex flex-col relative overflow-hidden">
 
-        {/* Top Green Header */}
+        {/* Top Header */}
         <header className="bg-emerald-800 text-white px-4 pt-5 pb-5">
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2">
@@ -1000,14 +1095,14 @@ export default function App() {
                 <span>Ghaziabad, UP</span>
                 <span className="inline-flex items-center gap-1 bg-emerald-700/80 px-2 py-0.5 rounded-full font-semibold">
                   <Star className="w-3 h-3 fill-emerald-300 text-emerald-300" />
-                  Your Household Score: {customerRating.score} ({customerRating.count})
+                  Your Score: {customerRating.score} ({customerRating.count})
                 </span>
               </div>
             </div>
           )}
         </header>
 
-        {/* Floating Toast */}
+        {/* Toast */}
         {toast && (
           <div className="fixed top-20 left-1/2 -translate-x-1/2 w-[90%] max-w-sm z-50 p-3 bg-emerald-950 text-white text-xs font-medium rounded-2xl flex items-center gap-2 shadow-xl">
             <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
@@ -1015,10 +1110,10 @@ export default function App() {
           </div>
         )}
 
-        {/* Main Scrollable Content — Strictly Locked to authRole */}
+        {/* Main Content */}
         <main className="p-4 pb-24 flex-1 overflow-y-auto space-y-5 bg-slate-50/60">
 
-          {/* CUSTOMER / EXPLORE TAB */}
+          {/* CUSTOMER / EXPLORE */}
           {authRole === 'customer' && (
             <>
               <section className="space-y-2.5">
@@ -1046,7 +1141,7 @@ export default function App() {
                       </div>
                       <div className="p-2.5">
                         <p className="text-xs font-bold text-slate-800 truncate">{svc.title}</p>
-                        <p className="text-[10px] text-emerald-700 font-semibold mt-0.5">ITI Verified</p>
+                        <p className="text-[10px] text-emerald-700 font-semibold mt-0.5">Cash / UPI after work</p>
                       </div>
                     </button>
                   ))}
@@ -1084,7 +1179,7 @@ export default function App() {
                 </div>
               </section>
 
-              {/* 4-Batch Level Filter Pills (Green -> Yellow -> Orange -> Red) */}
+              {/* 4-Batch Level Filter Pills */}
               <div className="flex gap-2 overflow-x-auto pb-1">
                 <button
                   onClick={() => setSelectedBatch('All')}
@@ -1115,7 +1210,7 @@ export default function App() {
                 })}
               </div>
 
-              {/* Workers Grouped by Batch (Neptune -> Prime -> Audition -> Vanguard) */}
+              {/* Workers Grouped by Batch */}
               <div className="space-y-5">
                 {BATCHES.map((batch) => {
                   const list = filteredWorkers.filter((w) => w.level === batch.level);
@@ -1136,72 +1231,78 @@ export default function App() {
                       </div>
 
                       <div className="space-y-2.5">
-                        {list.map((worker) => (
-                          <div
-                            key={worker.id}
-                            className="bg-white border border-slate-100 rounded-2xl p-3.5 shadow-sm hover:shadow-md transition space-y-2.5"
-                          >
-                            <div className="flex items-start gap-3">
-                              <div className={`w-11 h-11 rounded-full flex items-center justify-center font-bold text-xs text-white shrink-0 ${
-                                worker.isTeam ? 'bg-emerald-900' : 'bg-emerald-700'
-                              }`}>
-                                {worker.initials}
+                        {list.map((worker) => {
+                          const pricing = calculatePrice(worker);
+                          return (
+                            <div
+                              key={worker.id}
+                              className="bg-white border border-slate-100 rounded-2xl p-3.5 shadow-sm hover:shadow-md transition space-y-2.5"
+                            >
+                              <div className="flex items-start gap-3">
+                                <div className={`w-11 h-11 rounded-full flex items-center justify-center font-bold text-xs text-white shrink-0 ${
+                                  worker.isTeam ? 'bg-emerald-900' : 'bg-emerald-700'
+                                }`}>
+                                  {worker.initials}
+                                </div>
+
+                                <div className="flex-1 min-w-0">
+                                  <div className="flex justify-between items-start gap-2">
+                                    <div>
+                                      <h4 className="font-bold text-slate-900 text-sm truncate">{worker.name}</h4>
+                                      <p className="text-[11px] text-slate-500 flex items-center gap-1 mt-0.5">
+                                        <MapPin className="w-3 h-3 text-emerald-600" /> {worker.area}
+                                      </p>
+                                      <p className="text-[10px] text-slate-400 flex items-center gap-1 mt-0.5">
+                                        <span>{worker.trade}</span>
+                                        <span>•</span>
+                                        <span>{worker.distance} away (+₹{pricing.distanceCharge})</span>
+                                        <span>•</span>
+                                        <Star className="w-3 h-3 text-emerald-600 fill-emerald-600" /> {worker.rating}
+                                      </p>
+                                      {worker.isTeam && worker.members && (
+                                        <p className="text-[10px] text-emerald-700 font-semibold mt-0.5">
+                                          Team of {worker.teamSize}: {worker.members.join(' + ')}
+                                        </p>
+                                      )}
+                                    </div>
+                                    <div className="text-right shrink-0">
+                                      <span className="bg-emerald-700 text-white text-[10px] font-bold px-2.5 py-1 rounded-full inline-block">
+                                        ₹{pricing.total}
+                                      </span>
+                                      <p className="text-[9px] text-slate-400 mt-0.5">incl. distance</p>
+                                    </div>
+                                  </div>
+                                </div>
                               </div>
 
-                              <div className="flex-1 min-w-0">
-                                <div className="flex justify-between items-start gap-2">
-                                  <div>
-                                    <h4 className="font-bold text-slate-900 text-sm truncate">{worker.name}</h4>
-                                    <p className="text-[11px] text-slate-500 flex items-center gap-1 mt-0.5">
-                                      <MapPin className="w-3 h-3 text-emerald-600" /> {worker.area}
-                                    </p>
-                                    <p className="text-[10px] text-slate-400 flex items-center gap-1 mt-0.5">
-                                      <span>{worker.trade}</span>
-                                      <span>•</span>
-                                      <span>{worker.distance} away</span>
-                                      <span>•</span>
-                                      <Star className="w-3 h-3 text-emerald-600 fill-emerald-600" /> {worker.rating} ({worker.completedJobs} jobs)
-                                    </p>
-                                    {worker.isTeam && worker.members && (
-                                      <p className="text-[10px] text-emerald-700 font-semibold mt-0.5">
-                                        Team of {worker.teamSize}: {worker.members.join(' + ')}
-                                      </p>
-                                    )}
-                                  </div>
-                                  <span className="bg-emerald-700 text-white text-[10px] font-bold px-2.5 py-1 rounded-full shrink-0">
-                                    ₹{worker.rate}
-                                  </span>
+                              <div className="flex items-center justify-between pt-2 border-t border-slate-100">
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                  {renderBadge(worker.level)}
+                                </div>
+                                <div className="flex items-center gap-2.5">
+                                  <button
+                                    onClick={() => openChat(worker, 'Household Customer')}
+                                    className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg hover:bg-emerald-100 transition"
+                                  >
+                                    <MessageSquare className="w-3.5 h-3.5" /> Chat
+                                  </button>
+                                  <button
+                                    onClick={() => setProfileWorker(worker)}
+                                    className="text-xs font-semibold text-slate-600 hover:text-emerald-700"
+                                  >
+                                    Profile
+                                  </button>
+                                  <button
+                                    onClick={() => openBookingModal(worker)}
+                                    className="text-xs font-bold text-emerald-700 hover:text-emerald-900 inline-flex items-center gap-0.5"
+                                  >
+                                    Book <ChevronRight className="w-3.5 h-3.5" />
+                                  </button>
                                 </div>
                               </div>
                             </div>
-
-                            <div className="flex items-center justify-between pt-2 border-t border-slate-100">
-                              <div className="flex flex-wrap items-center gap-1.5">
-                                {renderBadge(worker.level)}
-                              </div>
-                              <div className="flex items-center gap-2.5">
-                                <button
-                                  onClick={() => openChat(worker, 'Household Customer')}
-                                  className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg hover:bg-emerald-100 transition"
-                                >
-                                  <MessageSquare className="w-3.5 h-3.5" /> Chat
-                                </button>
-                                <button
-                                  onClick={() => setProfileWorker(worker)}
-                                  className="text-xs font-semibold text-slate-600 hover:text-emerald-700"
-                                >
-                                  Profile
-                                </button>
-                                <button
-                                  onClick={() => openBookingModal(worker)}
-                                  className="text-xs font-bold text-emerald-700 hover:text-emerald-900 inline-flex items-center gap-0.5"
-                                >
-                                  Book <ChevronRight className="w-3.5 h-3.5" />
-                                </button>
-                              </div>
-                            </div>
-                          </div>
-                        ))}
+                          );
+                        })}
                       </div>
                     </section>
                   );
@@ -1246,7 +1347,7 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Incoming Customer Requests (Accept / Reject + Chat with Specific Customer) */}
+              {/* Booking Requests */}
               <div className="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm space-y-3">
                 <div className="flex items-center justify-between">
                   <h3 className="text-xs font-extrabold text-slate-900 uppercase tracking-wide">
@@ -1257,113 +1358,68 @@ export default function App() {
                   </span>
                 </div>
 
-                {recentBookings.length === 0 ? (
-                  <p className="text-xs text-slate-400">No requests yet.</p>
-                ) : (
-                  recentBookings.map((b) => (
-                    <div
-                      key={b.id}
-                      className="bg-slate-50 border border-slate-100 rounded-xl p-3 space-y-2.5 text-xs"
-                    >
-                      <div className="flex justify-between items-start gap-2">
-                        <div>
-                          <p className="font-bold text-slate-900">
-                            {b.customerName || 'Household Customer'}
-                          </p>
-                          <p className="text-[11px] text-slate-500">
-                            {b.date} • {b.slot} • {b.area || 'Ghaziabad'}
-                          </p>
-                          <p className="text-[11px] font-bold text-emerald-700 mt-0.5">
-                            Your payout: ₹{b.workerEarns} (88%)
-                          </p>
-                        </div>
-
-                        {b.status === 'accepted' && (
-                          <span className="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">
-                            Accepted ✓
-                          </span>
-                        )}
-                        {b.status === 'rejected' && (
-                          <span className="text-[10px] font-bold bg-red-100 text-red-700 px-2 py-0.5 rounded-full">
-                            Rejected
-                          </span>
-                        )}
-                        {b.status === 'pending' && (
-                          <span className="text-[10px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">
-                            Pending
-                          </span>
-                        )}
-                      </div>
-
-                      {b.status === 'pending' && (
-                        <div className="flex gap-2 pt-1">
-                          <button
-                            type="button"
-                            onClick={() => handleBookingDecision(b.id, 'rejected')}
-                            className="flex-1 py-2 rounded-lg border border-red-200 bg-white text-red-600 hover:bg-red-50 font-bold text-xs transition"
-                          >
-                            Reject
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => handleBookingDecision(b.id, 'accepted')}
-                            className="flex-1 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-sm transition"
-                          >
-                            Accept
-                          </button>
-                        </div>
-                      )}
-
-                      <button
-                        type="button"
-                        onClick={() => openChat(activeWorker, b.customerName || 'Household Customer')}
-                        className="w-full py-2 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs flex items-center justify-center gap-1.5 transition"
-                      >
-                        <MessageSquare className="w-3.5 h-3.5" />
-                        Chat with {b.customerName || 'Customer'}
-                      </button>
-                    </div>
-                  ))
-                )}
-              </div>
-
-              {recentBookings.length > 0 && (
-                <div className="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm space-y-2.5">
-                  <h3 className="text-xs font-extrabold text-slate-900 uppercase tracking-wide">Rate Household (Mutual Trust)</h3>
-                  {recentBookings.map((b) => (
-                    <div key={b.id} className="flex justify-between items-center bg-slate-50 rounded-xl p-3 text-xs">
+                {recentBookings.map((b) => (
+                  <div
+                    key={b.id}
+                    className="bg-slate-50 border border-slate-100 rounded-xl p-3 space-y-2.5 text-xs"
+                  >
+                    <div className="flex justify-between items-start gap-2">
                       <div>
-                        <p className="font-bold text-slate-800">{b.customerName || 'Household'} • {b.date}</p>
+                        <p className="font-bold text-slate-900">
+                          {b.customerName || 'Household Customer'}
+                        </p>
                         <p className="text-[11px] text-slate-500">
-                          Current score: ★ {customerRating.score} ({customerRating.count})
+                          {b.date} • {b.slot} • {b.area || 'Ghaziabad'}
+                        </p>
+                        <p className="text-[11px] font-bold text-emerald-700 mt-0.5">
+                          Your payout: ₹{b.workerEarns} • {b.paymentMethod === 'cash' ? 'Cash after work' : 'UPI after work'}
                         </p>
                       </div>
-                      {b.customerRated ? (
-                        <span className="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-1 rounded-full">
-                          Rated ✓
+
+                      {b.status === 'accepted' && (
+                        <span className="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">
+                          Accepted ✓
                         </span>
-                      ) : (
-                        <button
-                          onClick={() => setRatingTarget({ bookingId: b.id, type: 'workerToCustomer', name: b.customerName || 'Household Customer' })}
-                          className="text-[11px] font-bold bg-emerald-700 text-white px-3 py-1.5 rounded-lg"
-                        >
-                          Rate Customer
-                        </button>
+                      )}
+                      {b.status === 'rejected' && (
+                        <span className="text-[10px] font-bold bg-red-100 text-red-700 px-2 py-0.5 rounded-full">
+                          Rejected
+                        </span>
+                      )}
+                      {b.status === 'pending' && (
+                        <span className="text-[10px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">
+                          Pending
+                        </span>
                       )}
                     </div>
-                  ))}
-                </div>
-              )}
 
-              <div className="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm space-y-2.5">
-                <h3 className="text-xs font-extrabold text-slate-900 uppercase tracking-wide">Recent Customer Reviews</h3>
-                {activeWorker.reviews.map((rev, idx) => (
-                  <div key={idx} className="bg-slate-50 border border-slate-100 rounded-xl p-3 space-y-1">
-                    <div className="flex justify-between items-center text-[11px]">
-                      <span className="font-bold text-slate-800">{rev.user} <span className="font-normal text-slate-400">• {rev.area}</span></span>
-                      <span className="font-bold text-emerald-700">★ {rev.rating}.0</span>
-                    </div>
-                    <p className="text-xs text-slate-600">{rev.text}</p>
+                    {b.status === 'pending' && (
+                      <div className="flex gap-2 pt-1">
+                        <button
+                          type="button"
+                          onClick={() => handleBookingDecision(b.id, 'rejected')}
+                          className="flex-1 py-2 rounded-lg border border-red-200 bg-white text-red-600 hover:bg-red-50 font-bold text-xs transition"
+                        >
+                          Reject
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleBookingDecision(b.id, 'accepted')}
+                          className="flex-1 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-sm transition"
+                        >
+                          Accept
+                        </button>
+                      </div>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={() => openChat(activeWorker, b.customerName || 'Household Customer')}
+                      className="w-full py-2 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs flex items-center justify-center gap-1.5 transition"
+                    >
+                      <MessageSquare className="w-3.5 h-3.5" />
+                      Chat with {b.customerName || 'Customer'}
+                    </button>
                   </div>
                 ))}
               </div>
@@ -1476,7 +1532,7 @@ export default function App() {
                     <div key={b.id} className="flex justify-between items-center text-xs py-1.5 border-b last:border-0 border-slate-100">
                       <div>
                         <p className="font-bold text-slate-800">{b.name} ↔ {b.customerName || 'Customer'}</p>
-                        <p className="text-[11px] text-slate-400">{b.date} • {b.slot} • {b.status}</p>
+                        <p className="text-[11px] text-slate-400">{b.date} • {b.slot} • {b.paymentMethod?.toUpperCase()}</p>
                       </div>
                       <span className="font-bold text-emerald-700">₹{b.rate}</span>
                     </div>
@@ -1487,48 +1543,32 @@ export default function App() {
           )}
         </main>
 
-        {/* Bottom Navigation — Only Shows Logged-In Role + Log Out */}
+        {/* Bottom Navigation */}
         <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md sm:rounded-b-[36px] bg-white border-t border-slate-100 px-3 py-2 flex items-center justify-around z-30">
           {authRole === 'customer' && (
-            <button
-              onClick={() => setRole('customer')}
-              className="flex flex-col items-center justify-center py-1.5 px-4 rounded-xl text-emerald-700"
-            >
+            <button onClick={() => setRole('customer')} className="flex flex-col items-center justify-center py-1.5 px-4 rounded-xl text-emerald-700">
               <Search className="w-5 h-5" />
               <span className="text-[10px] font-bold mt-0.5">Explore</span>
             </button>
           )}
-
           {authRole === 'worker' && (
-            <button
-              onClick={() => setRole('worker')}
-              className="flex flex-col items-center justify-center py-1.5 px-4 rounded-xl text-emerald-700"
-            >
+            <button onClick={() => setRole('worker')} className="flex flex-col items-center justify-center py-1.5 px-4 rounded-xl text-emerald-700">
               <Briefcase className="w-5 h-5" />
               <span className="text-[10px] font-bold mt-0.5">Worker</span>
             </button>
           )}
-
           {authRole === 'assessor' && (
-            <button
-              onClick={() => setRole('assessor')}
-              className="flex flex-col items-center justify-center py-1.5 px-4 rounded-xl text-emerald-700"
-            >
+            <button onClick={() => setRole('assessor')} className="flex flex-col items-center justify-center py-1.5 px-4 rounded-xl text-emerald-700">
               <ClipboardCheck className="w-5 h-5" />
               <span className="text-[10px] font-bold mt-0.5">ITI Verify</span>
             </button>
           )}
-
           {authRole === 'admin' && (
-            <button
-              onClick={() => setRole('admin')}
-              className="flex flex-col items-center justify-center py-1.5 px-4 rounded-xl text-emerald-700"
-            >
+            <button onClick={() => setRole('admin')} className="flex flex-col items-center justify-center py-1.5 px-4 rounded-xl text-emerald-700">
               <Menu className="w-5 h-5" />
               <span className="text-[10px] font-bold mt-0.5">Admin</span>
             </button>
           )}
-
           <button
             onClick={() => handleLogout('splash')}
             className="flex flex-col items-center justify-center py-1.5 px-4 rounded-xl text-slate-400 hover:text-red-600 transition"
@@ -1538,16 +1578,14 @@ export default function App() {
           </button>
         </nav>
 
-        {/* Direct Chatbox Modal — Per-Customer Thread */}
+        {/* Direct Chatbox Modal */}
         {chatWorker && (
           <div className="fixed inset-0 bg-emerald-950/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 z-50">
             <div className="bg-white w-full max-w-md h-[88vh] sm:h-[640px] sm:rounded-3xl rounded-t-3xl flex flex-col shadow-2xl overflow-hidden">
               <div className="bg-emerald-800 text-white px-4 py-3.5 flex items-center justify-between">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div className="w-9 h-9 rounded-full bg-emerald-600 flex items-center justify-center font-bold text-xs shrink-0">
-                    {authRole === 'worker'
-                      ? chatCustomerName.slice(0, 2).toUpperCase()
-                      : chatWorker.initials}
+                    {authRole === 'worker' ? chatCustomerName.slice(0, 2).toUpperCase() : chatWorker.initials}
                   </div>
                   <div className="min-w-0">
                     <h3 className="font-bold text-sm truncate">
@@ -1577,7 +1615,6 @@ export default function App() {
                 <span className="font-bold text-emerald-800">
                   Sending as: {chatSender === 'worker' ? 'Worker' : chatCustomerName}
                 </span>
-
                 <select
                   value={translateTargetLang}
                   onChange={(e) => {
@@ -1613,13 +1650,7 @@ export default function App() {
                           <div className="space-y-1.5">
                             <p className="leading-relaxed">{msg.text}</p>
                             {translatedTexts[msg.id] && (
-                              <p
-                                className={`text-[11px] leading-relaxed pt-1.5 border-t ${
-                                  isMine
-                                    ? 'border-emerald-500/50 text-emerald-50 italic'
-                                    : 'border-slate-200 text-emerald-800 italic'
-                                }`}
-                              >
+                              <p className={`text-[11px] leading-relaxed pt-1.5 border-t ${isMine ? 'border-emerald-500/50 text-emerald-50 italic' : 'border-slate-200 text-emerald-800 italic'}`}>
                                 {translatedTexts[msg.id]}
                               </p>
                             )}
@@ -1627,62 +1658,24 @@ export default function App() {
                               type="button"
                               onClick={() => handleTranslateMessage(msg)}
                               disabled={translatingId === msg.id}
-                              className={`text-[10px] font-bold underline underline-offset-2 flex items-center gap-1 ${
-                                isMine ? 'text-emerald-200 hover:text-white' : 'text-emerald-700 hover:text-emerald-900'
-                              }`}
+                              className={`text-[10px] font-bold underline underline-offset-2 flex items-center gap-1 ${isMine ? 'text-emerald-200 hover:text-white' : 'text-emerald-700 hover:text-emerald-900'}`}
                             >
                               <Globe className="w-3 h-3" />
-                              {translatingId === msg.id
-                                ? 'Translating...'
-                                : translatedTexts[msg.id]
-                                ? 'Hide translation'
-                                : `Translate to ${translateTargetLang.toUpperCase()}`}
+                              {translatingId === msg.id ? 'Translating...' : translatedTexts[msg.id] ? 'Hide translation' : `Translate to ${translateTargetLang.toUpperCase()}`}
                             </button>
                           </div>
                         )}
-
                         {msg.type === 'image' && (
                           <div className="space-y-1">
-                            <img
-                              src={msg.imageUrl}
-                              alt={msg.fileName || 'Sent attachment'}
-                              className="rounded-xl max-h-48 w-full object-cover border border-black/10"
-                            />
-                            {msg.fileName && (
-                              <p className={`text-[10px] truncate ${isMine ? 'text-emerald-100' : 'text-slate-400'}`}>
-                                {msg.fileName}
-                              </p>
-                            )}
+                            <img src={msg.imageUrl} alt={msg.fileName || 'Attachment'} className="rounded-xl max-h-48 w-full object-cover border border-black/10" />
                           </div>
                         )}
-
                         {msg.type === 'voice' && (
-                          <button
-                            type="button"
-                            onClick={() => togglePlayVoice(msg.id)}
-                            className="flex items-center gap-2.5 min-w-[160px]"
-                          >
-                            <div
-                              className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 ${
-                                isMine ? 'bg-white text-emerald-800' : 'bg-emerald-100 text-emerald-800'
-                              }`}
-                            >
+                          <button type="button" onClick={() => togglePlayVoice(msg.id)} className="flex items-center gap-2.5 min-w-[160px]">
+                            <div className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 ${isMine ? 'bg-white text-emerald-800' : 'bg-emerald-100 text-emerald-800'}`}>
                               {playingVoiceId === msg.id ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 ml-0.5" />}
                             </div>
-                            <div className="flex items-center gap-0.5 flex-1">
-                              {[10, 16, 8, 18, 12, 14, 9, 17, 11].map((h, i) => (
-                                <span
-                                  key={i}
-                                  className={`w-1 rounded-full ${isMine ? 'bg-emerald-200' : 'bg-emerald-600/60'} ${
-                                    playingVoiceId === msg.id ? 'animate-pulse' : ''
-                                  }`}
-                                  style={{ height: `${h}px` }}
-                                />
-                              ))}
-                            </div>
-                            <span className={`text-[10px] font-bold ${isMine ? 'text-emerald-100' : 'text-slate-500'}`}>
-                              {msg.duration}
-                            </span>
+                            <span className={`text-[10px] font-bold ${isMine ? 'text-emerald-100' : 'text-slate-500'}`}>{msg.duration}</span>
                           </button>
                         )}
                       </div>
@@ -1693,29 +1686,16 @@ export default function App() {
                 <div ref={chatEndRef} />
               </div>
 
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="image/*"
-                onChange={handleImagePick}
-                className="hidden"
-              />
+              <input ref={fileInputRef} type="file" accept="image/*" onChange={handleImagePick} className="hidden" />
 
               <form onSubmit={handleSendText} className="p-3 bg-white border-t border-slate-100 flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => fileInputRef.current?.click()}
-                  className="p-2.5 rounded-full bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition shrink-0"
-                  title="Send Image"
-                >
+                <button type="button" onClick={() => fileInputRef.current?.click()} className="p-2.5 rounded-full bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition shrink-0">
                   <ImageIcon className="w-4 h-4" />
                 </button>
-
                 {isRecording ? (
                   <div className="flex-1 bg-red-50 border border-red-200 text-red-700 rounded-full px-4 py-2 text-xs font-bold flex items-center justify-between">
                     <span className="flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-red-600 animate-pulse" />
-                      Recording voice note...
+                      <span className="w-2 h-2 rounded-full bg-red-600 animate-pulse" /> Recording...
                     </span>
                     <span>0:{recordingSeconds < 10 ? '0' : ''}{recordingSeconds}</span>
                   </div>
@@ -1728,25 +1708,15 @@ export default function App() {
                     className="flex-1 bg-slate-100 rounded-full px-4 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-600"
                   />
                 )}
-
                 {chatInput.trim() && !isRecording ? (
-                  <button
-                    type="submit"
-                    className="p-2.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white transition shrink-0"
-                    title="Send Message"
-                  >
+                  <button type="submit" className="p-2.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white transition shrink-0">
                     <Send className="w-4 h-4" />
                   </button>
                 ) : (
                   <button
                     type="button"
                     onClick={toggleVoiceRecording}
-                    className={`p-2.5 rounded-full transition shrink-0 ${
-                      isRecording
-                        ? 'bg-red-600 hover:bg-red-700 text-white'
-                        : 'bg-emerald-700 hover:bg-emerald-800 text-white'
-                    }`}
-                    title={isRecording ? 'Stop & Send Voice Note' : 'Record Voice Note'}
+                    className={`p-2.5 rounded-full transition shrink-0 ${isRecording ? 'bg-red-600 text-white' : 'bg-emerald-700 text-white'}`}
                   >
                     {isRecording ? <Square className="w-4 h-4 fill-white" /> : <Mic className="w-4 h-4" />}
                   </button>
@@ -1756,15 +1726,13 @@ export default function App() {
           </div>
         )}
 
-        {/* Worker Profile & Previous Reviews Modal */}
+        {/* Worker Profile Modal */}
         {profileWorker && (
           <div className="fixed inset-0 bg-emerald-950/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-4 z-50">
             <div className="bg-white w-full max-w-sm rounded-3xl p-5 space-y-4 shadow-2xl max-h-[88vh] overflow-y-auto">
               <div className="flex justify-between items-start">
                 <div className="flex items-center gap-3">
-                  <div className={`w-12 h-12 rounded-full flex items-center justify-center font-bold text-sm text-white shrink-0 ${
-                    profileWorker.isTeam ? 'bg-emerald-900' : 'bg-emerald-700'
-                  }`}>
+                  <div className={`w-12 h-12 rounded-full flex items-center justify-center font-bold text-sm text-white shrink-0 ${profileWorker.isTeam ? 'bg-emerald-900' : 'bg-emerald-700'}`}>
                     {profileWorker.initials}
                   </div>
                   <div>
@@ -1773,57 +1741,40 @@ export default function App() {
                     <div className="mt-1">{renderBadge(profileWorker.level)}</div>
                   </div>
                 </div>
-                <button
-                  onClick={() => setProfileWorker(null)}
-                  className="p-1.5 rounded-full bg-slate-100 text-slate-500"
-                >
+                <button onClick={() => setProfileWorker(null)} className="p-1.5 rounded-full bg-slate-100 text-slate-500">
                   <X className="w-4 h-4" />
                 </button>
               </div>
 
               <div className="bg-emerald-50/70 border border-emerald-100 rounded-2xl p-3.5 grid grid-cols-2 gap-3 text-xs">
                 <div>
-                  <p className="text-[10px] font-bold text-emerald-700 uppercase">Residential Area</p>
-                  <p className="font-semibold text-slate-800 mt-0.5 flex items-center gap-1">
-                    <MapPin className="w-3 h-3 text-emerald-600 shrink-0" />
-                    {profileWorker.area}
-                  </p>
+                  <p className="text-[10px] font-bold text-emerald-700 uppercase">Area</p>
+                  <p className="font-semibold text-slate-800 mt-0.5">{profileWorker.area}</p>
+                </div>
+                <div>
+                  <p className="text-[10px] font-bold text-emerald-700 uppercase">Distance</p>
+                  <p className="font-semibold text-slate-800 mt-0.5">{profileWorker.distance} away</p>
                 </div>
                 <div>
                   <p className="text-[10px] font-bold text-emerald-700 uppercase">Experience</p>
                   <p className="font-semibold text-slate-800 mt-0.5">{profileWorker.experience}</p>
                 </div>
                 <div>
-                  <p className="text-[10px] font-bold text-emerald-700 uppercase">Languages</p>
-                  <p className="font-semibold text-slate-800 mt-0.5">{profileWorker.languages}</p>
-                </div>
-                <div>
                   <p className="text-[10px] font-bold text-emerald-700 uppercase">Jobs Completed</p>
-                  <p className="font-semibold text-slate-800 mt-0.5">{profileWorker.completedJobs} verified jobs</p>
+                  <p className="font-semibold text-slate-800 mt-0.5">{profileWorker.completedJobs} verified</p>
                 </div>
               </div>
 
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <h4 className="text-xs font-extrabold text-slate-900 uppercase tracking-wide">Previous Reviews</h4>
-                  <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700">
-                    <Star className="w-3.5 h-3.5 fill-emerald-600 text-emerald-600" /> {profileWorker.rating}
-                  </span>
-                </div>
-
-                <div className="space-y-2">
-                  {profileWorker.reviews.map((rev, idx) => (
-                    <div key={idx} className="bg-slate-50 border border-slate-100 rounded-2xl p-3 space-y-1">
-                      <div className="flex justify-between items-center text-[11px]">
-                        <span className="font-bold text-slate-800">
-                          {rev.user} <span className="font-normal text-slate-400">• {rev.area}</span>
-                        </span>
-                        <span className="font-bold text-emerald-700">★ {rev.rating}.0</span>
-                      </div>
-                      <p className="text-xs text-slate-600 leading-relaxed">{rev.text}</p>
+              <div className="space-y-2">
+                {profileWorker.reviews.map((rev, idx) => (
+                  <div key={idx} className="bg-slate-50 border border-slate-100 rounded-2xl p-3 space-y-1">
+                    <div className="flex justify-between items-center text-[11px]">
+                      <span className="font-bold text-slate-800">{rev.user}</span>
+                      <span className="font-bold text-emerald-700">★ {rev.rating}.0</span>
                     </div>
-                  ))}
-                </div>
+                    <p className="text-xs text-slate-600">{rev.text}</p>
+                  </div>
+                ))}
               </div>
 
               <div className="flex gap-2">
@@ -1845,147 +1796,163 @@ export default function App() {
                   }}
                   className="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-xl text-xs shadow-md transition"
                 >
-                  Book Slot • ₹{profileWorker.rate}
+                  Book • ₹{calculatePrice(profileWorker).total}
                 </button>
               </div>
             </div>
           </div>
         )}
 
-        {/* Pre-Booking Modal */}
-        {selectedWorker && (
-          <div className="fixed inset-0 bg-emerald-950/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-4 z-50">
-            <div className="bg-white w-full max-w-sm rounded-3xl p-5 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
-              <div className="flex justify-between items-start">
-                <div>
-                  <h3 className="font-extrabold text-slate-900 text-lg">
-                    {selectedWorker.isTeam ? 'Pre-Book Team' : 'Pre-Book Service'}
-                  </h3>
-                  <p className="text-xs text-slate-500">
-                    {selectedWorker.name} • {selectedWorker.trade}
-                  </p>
-                  {selectedWorker.isTeam && selectedWorker.members && (
-                    <p className="text-[11px] text-emerald-700 font-semibold mt-0.5">
-                      Team of {selectedWorker.teamSize}: {selectedWorker.members.join(' & ')}
+        {/* Pre-Booking Modal with +5% Level Bonus, Distance Charge & Cash/UPI Payment */}
+        {selectedWorker && (() => {
+          const pricing = calculatePrice(selectedWorker);
+          return (
+            <div className="fixed inset-0 bg-emerald-950/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-4 z-50">
+              <div className="bg-white w-full max-w-sm rounded-3xl p-5 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
+                <div className="flex justify-between items-start">
+                  <div>
+                    <h3 className="font-extrabold text-slate-900 text-lg">Pre-Book Service</h3>
+                    <p className="text-xs text-slate-500">
+                      {selectedWorker.name} • {selectedWorker.trade}
                     </p>
-                  )}
+                  </div>
+                  <button onClick={() => setSelectedWorker(null)} className="p-1.5 rounded-full bg-slate-100 text-slate-500">
+                    <X className="w-4 h-4" />
+                  </button>
                 </div>
-                <button
-                  onClick={() => setSelectedWorker(null)}
-                  className="p-1.5 rounded-full bg-slate-100 text-slate-500"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
 
-              <div>
-                <p className="text-xs font-semibold text-slate-700 mb-2 flex items-center gap-1.5">
-                  <CalendarDays className="w-3.5 h-3.5 text-emerald-700" /> Select Upcoming Date
-                </p>
-                <div className="flex gap-2 overflow-x-auto pb-1">
-                  {UPCOMING_DATES.map((d) => {
-                    const active = selectedDate === d.id;
-                    return (
-                      <button
-                        key={d.id}
-                        type="button"
-                        onClick={() => {
-                          setSelectedDate(d.id);
-                          const firstOpen = TIME_SLOTS.find((s) => !isSlotBooked(selectedWorker.id, d.id, s)) || '';
-                          setSelectedSlot(firstOpen);
-                        }}
-                        className={`flex flex-col items-center justify-center min-w-[72px] py-2 px-2 rounded-xl border text-center transition shrink-0 ${
-                          active
-                            ? 'bg-emerald-700 text-white border-emerald-700'
-                            : 'bg-slate-50 text-slate-700 border-slate-200'
-                        }`}
-                      >
-                        <span className={`text-[10px] font-semibold ${active ? 'text-emerald-100' : 'text-slate-400'}`}>
-                          {d.dayName}
-                        </span>
-                        <span className="text-xs font-extrabold mt-0.5">{d.dateLabel}</span>
-                      </button>
-                    );
-                  })}
+                <div>
+                  <p className="text-xs font-semibold text-slate-700 mb-2 flex items-center gap-1.5">
+                    <CalendarDays className="w-3.5 h-3.5 text-emerald-700" /> Select Date
+                  </p>
+                  <div className="flex gap-2 overflow-x-auto pb-1">
+                    {UPCOMING_DATES.map((d) => {
+                      const active = selectedDate === d.id;
+                      return (
+                        <button
+                          key={d.id}
+                          type="button"
+                          onClick={() => {
+                            setSelectedDate(d.id);
+                            const firstOpen = TIME_SLOTS.find((s) => !isSlotBooked(selectedWorker.id, d.id, s)) || '';
+                            setSelectedSlot(firstOpen);
+                          }}
+                          className={`flex flex-col items-center justify-center min-w-[72px] py-2 px-2 rounded-xl border text-center transition shrink-0 ${
+                            active ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-slate-50 text-slate-700 border-slate-200'
+                          }`}
+                        >
+                          <span className={`text-[10px] font-semibold ${active ? 'text-emerald-100' : 'text-slate-400'}`}>{d.dayName}</span>
+                          <span className="text-xs font-extrabold mt-0.5">{d.dateLabel}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
-              </div>
 
-              <div>
-                <div className="flex items-center justify-between mb-2">
-                  <p className="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+                <div>
+                  <p className="text-xs font-semibold text-slate-700 mb-2 flex items-center gap-1.5">
                     <Clock className="w-3.5 h-3.5 text-emerald-700" /> Available Slots
                   </p>
-                  <span className="text-[10px] font-bold text-emerald-700">
-                    {TIME_SLOTS.filter((s) => !isSlotBooked(selectedWorker.id, selectedDate, s)).length} open
-                  </span>
+                  <div className="grid grid-cols-2 gap-2">
+                    {TIME_SLOTS.map((slot) => {
+                      const booked = isSlotBooked(selectedWorker.id, selectedDate, slot);
+                      const active = selectedSlot === slot && !booked;
+                      return (
+                        <button
+                          key={slot}
+                          type="button"
+                          disabled={booked}
+                          onClick={() => setSelectedSlot(slot)}
+                          className={`py-2 px-2 rounded-xl text-xs font-semibold border transition flex flex-col items-center ${
+                            booked
+                              ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed line-through'
+                              : active
+                              ? 'bg-emerald-700 text-white border-emerald-700'
+                              : 'bg-emerald-50/70 text-emerald-800 border-emerald-200'
+                          }`}
+                        >
+                          <span>{slot}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
-                <div className="grid grid-cols-2 gap-2">
-                  {TIME_SLOTS.map((slot) => {
-                    const booked = isSlotBooked(selectedWorker.id, selectedDate, slot);
-                    const active = selectedSlot === slot && !booked;
-                    return (
-                      <button
-                        key={slot}
-                        type="button"
-                        disabled={booked}
-                        onClick={() => setSelectedSlot(slot)}
-                        className={`py-2.5 px-2 rounded-xl text-xs font-semibold border transition flex flex-col items-center ${
-                          booked
-                            ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed line-through'
-                            : active
-                            ? 'bg-emerald-700 text-white border-emerald-700'
-                            : 'bg-emerald-50/70 text-emerald-800 border-emerald-200'
-                        }`}
-                      >
-                        <span>{slot}</span>
-                        <span className={`text-[9px] font-bold mt-0.5 ${booked ? 'text-slate-400' : active ? 'text-emerald-100' : 'text-emerald-700'}`}>
-                          {booked ? 'Booked' : 'Available'}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
 
-              <div className="bg-emerald-50/60 border border-emerald-100 rounded-2xl p-3.5 space-y-2 text-xs">
-                <div className="flex justify-between">
-                  <span className="text-slate-600">
-                    {selectedWorker.isTeam ? 'Team Earnings (88%)' : 'Worker Earnings (88%)'}
-                  </span>
-                  <span className="font-bold text-emerald-800">
-                    ₹{selectedWorker.rate - Math.round(selectedWorker.rate * PLATFORM_FEE_RATE)}
-                  </span>
+                {/* Pay Cash or UPI after work finished */}
+                <div>
+                  <p className="text-xs font-semibold text-slate-700 mb-2">
+                    Payment after work finished
+                  </p>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setPaymentMethod('upi')}
+                      className={`py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition ${
+                        paymentMethod === 'upi'
+                          ? 'bg-emerald-50 border-emerald-600 text-emerald-800'
+                          : 'bg-white border-slate-200 text-slate-600'
+                      }`}
+                    >
+                      <Smartphone className="w-4 h-4" /> UPI
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setPaymentMethod('cash')}
+                      className={`py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition ${
+                        paymentMethod === 'cash'
+                          ? 'bg-emerald-50 border-emerald-600 text-emerald-800'
+                          : 'bg-white border-slate-200 text-slate-600'
+                      }`}
+                    >
+                      <Banknote className="w-4 h-4" /> Cash
+                    </button>
+                  </div>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-slate-600">Platform Commission (12%)</span>
-                  <span className="text-emerald-700 font-bold">
-                    ₹{Math.round(selectedWorker.rate * PLATFORM_FEE_RATE)}
-                  </span>
-                </div>
-                <div className="border-t border-emerald-100 pt-2 flex justify-between text-sm font-extrabold text-slate-900">
-                  <span>Total Payable</span>
-                  <span>₹{selectedWorker.rate}</span>
-                </div>
-              </div>
 
-              <div className="flex gap-2">
-                <button
-                  onClick={() => setSelectedWorker(null)}
-                  className="flex-1 py-3 rounded-xl border border-slate-200 text-xs font-bold text-slate-600"
-                >
-                  Cancel
-                </button>
-                <button
-                  disabled={!selectedSlot}
-                  onClick={() => handleConfirmBooking(selectedWorker)}
-                  className="flex-1 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 disabled:bg-slate-300 text-white text-xs font-bold shadow-md transition"
-                >
-                  Confirm Booking
-                </button>
+                {/* Price Breakdown */}
+                <div className="bg-emerald-50/60 border border-emerald-100 rounded-2xl p-3.5 space-y-1.5 text-xs">
+                  <div className="flex justify-between">
+                    <span className="text-slate-600">Base Service Rate</span>
+                    <span className="font-semibold text-slate-800">₹{pricing.base}</span>
+                  </div>
+                  {pricing.levelBonus > 0 && (
+                    <div className="flex justify-between">
+                      <span className="text-slate-600">Level {selectedWorker.level} Bonus (+{(selectedWorker.level - 1) * 5}%)</span>
+                      <span className="font-semibold text-emerald-700">+₹{pricing.levelBonus}</span>
+                    </div>
+                  )}
+                  <div className="flex justify-between">
+                    <span className="text-slate-600">Distance ({pricing.distanceKm} km × ₹{PER_KM_CHARGE})</span>
+                    <span className="font-semibold text-slate-800">+₹{pricing.distanceCharge}</span>
+                  </div>
+                  <div className="border-t border-emerald-100 pt-2 flex justify-between text-sm font-extrabold text-slate-900">
+                    <span>Total Payable</span>
+                    <span>₹{pricing.total}</span>
+                  </div>
+                  <p className="text-[10px] text-slate-500 text-right">
+                    Pay via {paymentMethod === 'cash' ? 'Cash' : 'UPI'} after work is finished
+                  </p>
+                </div>
+
+                <div className="flex gap-2">
+                  <button
+                    onClick={() => setSelectedWorker(null)}
+                    className="flex-1 py-3 rounded-xl border border-slate-200 text-xs font-bold text-slate-600"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    disabled={!selectedSlot}
+                    onClick={() => handleConfirmBooking(selectedWorker)}
+                    className="flex-1 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 disabled:bg-slate-300 text-white text-xs font-bold shadow-md transition"
+                  >
+                    Confirm Booking
+                  </button>
+                </div>
               </div>
             </div>
-          </div>
-        )}
+          );
+        })()}
 
         {/* Dual-Way Rating Modal */}
         {ratingTarget && (
@@ -1996,46 +1963,26 @@ export default function App() {
                   <h3 className="font-extrabold text-slate-900 text-base">
                     {ratingTarget.type === 'customerToWorker' ? 'Rate Skilled Worker' : 'Rate Household'}
                   </h3>
-                  <p className="text-xs text-slate-500">
-                    {ratingTarget.type === 'customerToWorker'
-                      ? `How was your service with ${ratingTarget.name}?`
-                      : `Rate ${ratingTarget.name}'s behavior, safety & timely payment`}
-                  </p>
+                  <p className="text-xs text-slate-500">How was your experience with {ratingTarget.name}?</p>
                 </div>
                 <button onClick={() => setRatingTarget(null)} className="p-1.5 rounded-full bg-slate-100 text-slate-500">
                   <X className="w-4 h-4" />
                 </button>
               </div>
-
               <div className="flex justify-center gap-2 py-2">
                 {[1, 2, 3, 4, 5].map((star) => (
-                  <button
-                    key={star}
-                    type="button"
-                    onClick={() => setRatingStars(star)}
-                    className="p-1 transition active:scale-90"
-                  >
-                    <Star
-                      className={`w-8 h-8 ${
-                        star <= ratingStars ? 'text-emerald-600 fill-emerald-600' : 'text-slate-200'
-                      }`}
-                    />
+                  <button key={star} type="button" onClick={() => setRatingStars(star)} className="p-1 transition active:scale-90">
+                    <Star className={`w-8 h-8 ${star <= ratingStars ? 'text-emerald-600 fill-emerald-600' : 'text-slate-200'}`} />
                   </button>
                 ))}
               </div>
-
               <textarea
                 rows={3}
                 value={ratingComment}
                 onChange={(e) => setRatingComment(e.target.value)}
-                placeholder={
-                  ratingTarget.type === 'customerToWorker'
-                    ? 'Share feedback on skill, punctuality & cleanliness...'
-                    : 'Share feedback on respect, safe workspace & payment...'
-                }
+                placeholder="Share your feedback..."
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-600"
               />
-
               <button
                 onClick={handleSubmitRating}
                 className="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-xl text-sm shadow-md transition"
