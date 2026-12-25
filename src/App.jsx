@@ -199,10 +199,11 @@ const formatTimeNow = () =>
 export default function App() {
   const [authScreen, setAuthScreen] = useState('splash'); // splash | login
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [authRole, setAuthRole] = useState(null); // Strict RBAC: 'customer' | 'worker' | 'assessor' | 'admin'
   const [loginInput, setLoginInput] = useState('');
   const [selectedLoginRole, setSelectedLoginRole] = useState('customer');
 
-  const [role, setRole] = useState('customer'); // customer | worker | assessor | admin
+  const [role, setRole] = useState('customer');
   const [lang, setLang] = useState('en'); // en | hi
   const [workers, setWorkers] = useState(INITIAL_WORKERS);
   const [searchQuery, setSearchQuery] = useState('');
@@ -233,7 +234,7 @@ export default function App() {
 
   // Direct Chatbox state (Text, Image, Voice + AI Language Translator)
   const [chatWorker, setChatWorker] = useState(null);
-  const [chatSender, setChatSender] = useState('customer'); // 'customer' | 'worker'
+  const [chatSender, setChatSender] = useState('customer');
   const [chatInput, setChatInput] = useState('');
   const [isRecording, setIsRecording] = useState(false);
   const [recordingSeconds, setRecordingSeconds] = useState(0);
@@ -246,8 +247,8 @@ export default function App() {
   });
 
   // AI Language Translator state
-  const [translateTargetLang, setTranslateTargetLang] = useState('hi'); // 'hi' | 'en' | 'bn' | 'mr' | 'ta'
-  const [translatedTexts, setTranslatedTexts] = useState({}); // { [msgId]: string }
+  const [translateTargetLang, setTranslateTargetLang] = useState('hi');
+  const [translatedTexts, setTranslatedTexts] = useState({});
   const [translatingId, setTranslatingId] = useState(null);
 
   const FALLBACK_TRANSLATIONS = {
@@ -287,6 +288,22 @@ export default function App() {
   const showToast = (msg) => {
     setToast(msg);
     setTimeout(() => setToast(''), 3000);
+  };
+
+  const handleLogout = (targetScreen = 'splash') => {
+    if (isRecording) {
+      clearInterval(recordTimerRef.current);
+      setIsRecording(false);
+      setRecordingSeconds(0);
+    }
+    setChatWorker(null);
+    setProfileWorker(null);
+    setSelectedWorker(null);
+    setConfirmedBooking(null);
+    setRatingTarget(null);
+    setIsLoggedIn(false);
+    setAuthRole(null);
+    setAuthScreen(targetScreen);
   };
 
   const handleTranslateMessage = async (msg) => {
@@ -335,8 +352,10 @@ export default function App() {
     }
   };
 
-  const openChat = (worker, asSender = 'customer') => {
-    setChatSender(asSender);
+  const openChat = (worker) => {
+    // Strictly lock chat sender identity to the logged-in role
+    const lockedSender = authRole === 'worker' ? 'worker' : 'customer';
+    setChatSender(lockedSender);
     setChatWorker(worker);
     if (!messagesByWorker[worker.id]) {
       setMessagesByWorker((prev) => ({
@@ -628,6 +647,7 @@ export default function App() {
               </button>
               <button
                 onClick={() => {
+                  setAuthRole('customer');
                   setRole('customer');
                   setIsLoggedIn(true);
                 }}
@@ -639,7 +659,7 @@ export default function App() {
           </div>
 
           <div className="relative z-10 text-center text-[11px] text-emerald-200/80">
-            88% Direct to Workers • AI-Translated Chat
+            88% Direct to Workers • Role-Locked Security
           </div>
         </div>
       </div>
@@ -690,6 +710,7 @@ export default function App() {
             <form
               onSubmit={(e) => {
                 e.preventDefault();
+                setAuthRole(selectedLoginRole);
                 setRole(selectedLoginRole);
                 setIsLoggedIn(true);
                 showToast(`Signed in as ${selectedLoginRole}`);
@@ -713,21 +734,21 @@ export default function App() {
                 type="submit"
                 className="w-full bg-emerald-700 hover:bg-emerald-800 active:scale-95 text-white font-bold py-3.5 rounded-xl text-sm shadow-md transition"
               >
-                Continue to SaathiSeva
+                Continue as {selectedLoginRole.charAt(0).toUpperCase() + selectedLoginRole.slice(1)}
               </button>
             </form>
           </div>
 
           <p className="text-center text-[11px] text-slate-400">
-            ITI-Verified Skilled Labor Marketplace
+            Access is restricted strictly to your signed-in role
           </p>
         </div>
       </div>
     );
   }
 
-  // 3. BOOKING CONFIRMATION SCREEN
-  if (confirmedBooking) {
+  // 3. BOOKING CONFIRMATION SCREEN (Customer Only)
+  if (confirmedBooking && authRole === 'customer') {
     return (
       <div className="min-h-screen bg-slate-100 flex justify-center items-center p-0 sm:p-4">
         <div className="w-full max-w-md min-h-screen sm:min-h-[760px] sm:rounded-[36px] bg-white shadow-2xl flex flex-col p-6">
@@ -793,7 +814,7 @@ export default function App() {
               onClick={() => {
                 const w = workers.find((x) => x.id === confirmedBooking.workerId);
                 setConfirmedBooking(null);
-                if (w) openChat(w, 'customer');
+                if (w) openChat(w);
               }}
               className="w-full bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold py-3 rounded-xl text-xs hover:bg-emerald-100 transition flex items-center justify-center gap-1.5"
             >
@@ -826,7 +847,7 @@ export default function App() {
     );
   }
 
-  // 4. MAIN APP VIEW
+  // 4. MAIN APP VIEW (Strictly Locked to authRole)
   return (
     <div className="min-h-screen bg-slate-100 flex justify-center sm:py-4">
       <div className="w-full max-w-md bg-white min-h-screen sm:min-h-[760px] sm:rounded-[36px] shadow-2xl flex flex-col relative overflow-hidden">
@@ -842,7 +863,9 @@ export default function App() {
                 <p className="text-[11px] text-emerald-200 leading-none">
                   {lang === 'en' ? 'Good Afternoon' : 'नमस्कार'}
                 </p>
-                <h1 className="text-sm font-bold tracking-tight mt-0.5">SaathiSeva</h1>
+                <h1 className="text-sm font-bold tracking-tight mt-0.5">
+                  SaathiSeva • <span className="capitalize text-emerald-200">{authRole}</span>
+                </h1>
               </div>
             </div>
 
@@ -861,10 +884,7 @@ export default function App() {
                 <Bell className="w-4 h-4" />
               </button>
               <button
-                onClick={() => {
-                  setIsLoggedIn(false);
-                  setAuthScreen('splash');
-                }}
+                onClick={() => handleLogout('splash')}
                 className="p-1.5 rounded-full bg-emerald-700 hover:bg-emerald-600 transition"
                 title="Logout"
               >
@@ -873,7 +893,7 @@ export default function App() {
             </div>
           </div>
 
-          {role === 'customer' && (
+          {authRole === 'customer' && (
             <div className="space-y-2.5">
               <div className="relative">
                 <Search className="w-4 h-4 text-emerald-700 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -904,11 +924,11 @@ export default function App() {
           </div>
         )}
 
-        {/* Main Scrollable Content */}
+        {/* Main Scrollable Content — Strictly Locked to authRole */}
         <main className="p-4 pb-24 flex-1 overflow-y-auto space-y-5 bg-slate-50/60">
 
           {/* CUSTOMER / EXPLORE TAB */}
-          {role === 'customer' && (
+          {authRole === 'customer' && (
             <>
               <section className="space-y-2.5">
                 <div className="flex items-center justify-between">
@@ -1040,7 +1060,7 @@ export default function App() {
                             </div>
                             <div className="flex items-center gap-2.5">
                               <button
-                                onClick={() => openChat(worker, 'customer')}
+                                onClick={() => openChat(worker)}
                                 className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg hover:bg-emerald-100 transition"
                               >
                                 <MessageSquare className="w-3.5 h-3.5" /> Chat
@@ -1069,7 +1089,7 @@ export default function App() {
           )}
 
           {/* WORKER DASHBOARD */}
-          {role === 'worker' && (
+          {authRole === 'worker' && (
             <div className="space-y-4">
               <div className="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm flex items-center gap-3">
                 <div className="w-12 h-12 rounded-full bg-emerald-700 text-white font-bold flex items-center justify-center">
@@ -1104,15 +1124,13 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Open Chat as Worker */}
               <button
-                onClick={() => openChat(activeWorker, 'worker')}
+                onClick={() => openChat(activeWorker)}
                 className="w-full bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 text-emerald-900 font-bold py-3 rounded-xl text-xs flex items-center justify-center gap-2 transition"
               >
                 <MessageSquare className="w-4 h-4 text-emerald-700" /> Open Household Chat (Text / Photo / Voice / AI Translate)
               </button>
 
-              {/* Rate Household */}
               {recentBookings.length > 0 && (
                 <div className="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm space-y-2.5">
                   <h3 className="text-xs font-extrabold text-slate-900 uppercase tracking-wide">Rate Household (Mutual Trust)</h3>
@@ -1164,7 +1182,7 @@ export default function App() {
           )}
 
           {/* ITI ASSESSOR VIEW */}
-          {role === 'assessor' && (
+          {authRole === 'assessor' && (
             <div className="space-y-4">
               <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4">
                 <h2 className="text-sm font-bold text-emerald-900">ITI Practical Skill Verification</h2>
@@ -1219,8 +1237,8 @@ export default function App() {
             </div>
           )}
 
-          {/* ADMIN / MORE VIEW */}
-          {role === 'admin' && (
+          {/* ADMIN VIEW */}
+          {authRole === 'admin' && (
             <div className="space-y-4">
               <div className="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm">
                 <h2 className="text-base font-extrabold text-slate-900">Hello, Admin</h2>
@@ -1273,35 +1291,61 @@ export default function App() {
           )}
         </main>
 
-        {/* Bottom Navigation */}
-        <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md sm:rounded-b-[36px] bg-white border-t border-slate-100 px-3 py-2 grid grid-cols-4 gap-1 z-30">
-          {[
-            { id: 'customer', label: 'Explore', icon: Search },
-            { id: 'worker', label: 'Worker', icon: Briefcase },
-            { id: 'assessor', label: 'ITI Verify', icon: ClipboardCheck },
-            { id: 'admin', label: 'More', icon: Menu }
-          ].map(({ id, label, icon: Icon }) => {
-            const active = role === id;
-            return (
-              <button
-                key={id}
-                onClick={() => setRole(id)}
-                className={`flex flex-col items-center justify-center py-1.5 rounded-xl transition ${
-                  active ? 'text-emerald-700' : 'text-slate-400 hover:text-emerald-600'
-                }`}
-              >
-                <Icon className="w-5 h-5" />
-                <span className="text-[10px] font-bold mt-0.5">{label}</span>
-              </button>
-            );
-          })}
+        {/* Bottom Navigation — Only Shows Logged-In Role + Switch Role */}
+        <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md sm:rounded-b-[36px] bg-white border-t border-slate-100 px-3 py-2 flex items-center justify-around z-30">
+          {authRole === 'customer' && (
+            <button
+              onClick={() => setRole('customer')}
+              className="flex flex-col items-center justify-center py-1.5 px-4 rounded-xl text-emerald-700"
+            >
+              <Search className="w-5 h-5" />
+              <span className="text-[10px] font-bold mt-0.5">Explore</span>
+            </button>
+          )}
+
+          {authRole === 'worker' && (
+            <button
+              onClick={() => setRole('worker')}
+              className="flex flex-col items-center justify-center py-1.5 px-4 rounded-xl text-emerald-700"
+            >
+              <Briefcase className="w-5 h-5" />
+              <span className="text-[10px] font-bold mt-0.5">Worker</span>
+            </button>
+          )}
+
+          {authRole === 'assessor' && (
+            <button
+              onClick={() => setRole('assessor')}
+              className="flex flex-col items-center justify-center py-1.5 px-4 rounded-xl text-emerald-700"
+            >
+              <ClipboardCheck className="w-5 h-5" />
+              <span className="text-[10px] font-bold mt-0.5">ITI Verify</span>
+            </button>
+          )}
+
+          {authRole === 'admin' && (
+            <button
+              onClick={() => setRole('admin')}
+              className="flex flex-col items-center justify-center py-1.5 px-4 rounded-xl text-emerald-700"
+            >
+              <Menu className="w-5 h-5" />
+              <span className="text-[10px] font-bold mt-0.5">Admin</span>
+            </button>
+          )}
+
+          <button
+            onClick={() => handleLogout('login')}
+            className="flex flex-col items-center justify-center py-1.5 px-4 rounded-xl text-slate-400 hover:text-emerald-600 transition"
+          >
+            <LogOut className="w-5 h-5" />
+            <span className="text-[10px] font-bold mt-0.5">Switch Role</span>
+          </button>
         </nav>
 
-        {/* Direct Chatbox Modal (Text, Image, Voice + AI Language Translator) */}
+        {/* Direct Chatbox Modal — Sender Locked to authRole */}
         {chatWorker && (
           <div className="fixed inset-0 bg-emerald-950/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 z-50">
             <div className="bg-white w-full max-w-md h-[88vh] sm:h-[640px] sm:rounded-3xl rounded-t-3xl flex flex-col shadow-2xl overflow-hidden">
-              {/* Chat Header */}
               <div className="bg-emerald-800 text-white px-4 py-3.5 flex items-center justify-between">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div className="w-9 h-9 rounded-full bg-emerald-600 flex items-center justify-center font-bold text-xs shrink-0">
@@ -1329,28 +1373,11 @@ export default function App() {
                 </button>
               </div>
 
-              {/* Demo Sender Toggle + AI Translator Language Selector */}
+              {/* Locked Sender Badge + AI Translator Language Selector */}
               <div className="bg-emerald-50 border-b border-emerald-100 px-3 py-2 flex items-center justify-between gap-2 text-[11px]">
-                <div className="flex bg-white border border-emerald-200 rounded-lg p-0.5 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => setChatSender('customer')}
-                    className={`px-2 py-1 rounded-md font-bold transition ${
-                      chatSender === 'customer' ? 'bg-emerald-700 text-white' : 'text-slate-600'
-                    }`}
-                  >
-                    Household
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setChatSender('worker')}
-                    className={`px-2 py-1 rounded-md font-bold transition ${
-                      chatSender === 'worker' ? 'bg-emerald-700 text-white' : 'text-slate-600'
-                    }`}
-                  >
-                    Worker
-                  </button>
-                </div>
+                <span className="font-bold text-emerald-800">
+                  Sending as: {chatSender === 'worker' ? 'Worker' : 'Household'}
+                </span>
 
                 <select
                   value={translateTargetLang}
@@ -1468,7 +1495,6 @@ export default function App() {
                 <div ref={chatEndRef} />
               </div>
 
-              {/* Hidden Image File Input */}
               <input
                 ref={fileInputRef}
                 type="file"
@@ -1477,7 +1503,6 @@ export default function App() {
                 className="hidden"
               />
 
-              {/* Input Composer (Image + Textbox + Voice + Send) */}
               <form onSubmit={handleSendText} className="p-3 bg-white border-t border-slate-100 flex items-center gap-2">
                 <button
                   type="button"
@@ -1607,7 +1632,7 @@ export default function App() {
                   onClick={() => {
                     const w = profileWorker;
                     setProfileWorker(null);
-                    openChat(w, 'customer');
+                    openChat(w);
                   }}
                   className="flex-1 bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold py-3 rounded-xl text-xs hover:bg-emerald-100 transition flex items-center justify-center gap-1.5"
                 >
