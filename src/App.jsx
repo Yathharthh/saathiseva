@@ -3,7 +3,7 @@ import {
   ShieldCheck, UserCheck, Star, MapPin, Wallet,
   HeartHandshake, AlertTriangle, CheckCircle2, Globe,
   Search, Clock, Sparkles, Award, Users, ClipboardCheck,
-  LayoutDashboard, Briefcase, X, ArrowRight
+  LayoutDashboard, Briefcase, X, ArrowRight, LogOut
 } from 'lucide-react';
 
 const INITIAL_WORKERS = [
@@ -73,6 +73,10 @@ const TRADES = ["All", "Cook", "Electrician", "Cleaner", "Plumber"];
 const TIME_SLOTS = ["10:00 AM", "12:30 PM", "3:00 PM", "5:30 PM"];
 
 export default function App() {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [loginInput, setLoginInput] = useState('');
+  const [selectedLoginRole, setSelectedLoginRole] = useState('customer');
+
   const [role, setRole] = useState('customer'); // customer | worker | assessor | admin
   const [lang, setLang] = useState('en'); // en | hi
   const [workers, setWorkers] = useState(INITIAL_WORKERS);
@@ -170,6 +174,95 @@ export default function App() {
     (checklist.quality + checklist.accuracy + checklist.safety + checklist.completion) / 4
   ).toFixed(1);
 
+  // 1. LOGIN GATE SCREEN
+  if (!isLoggedIn) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-teal-800 via-teal-700 to-emerald-800 flex items-center justify-center p-4">
+        <div className="w-full max-w-sm bg-white rounded-3xl shadow-2xl p-6 space-y-5">
+          {/* Brand Header */}
+          <div className="text-center space-y-1">
+            <div className="w-14 h-14 bg-teal-100 text-teal-700 rounded-2xl flex items-center justify-center mx-auto mb-2 shadow-sm">
+              <Sparkles className="w-7 h-7" />
+            </div>
+            <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">SaathiSeva</h1>
+            <p className="text-xs text-slate-500">
+              {lang === 'en' ? 'Worker-Owned Home Services Platform' : 'कामगार-स्वामित्व गृह सेवा मंच'}
+            </p>
+          </div>
+
+          {/* Role Picker */}
+          <div className="space-y-2">
+            <p className="text-xs font-bold text-slate-700">Continue as</p>
+            <div className="grid grid-cols-2 gap-2">
+              {[
+                { id: 'customer', label: 'Customer', icon: Users },
+                { id: 'worker', label: 'Worker', icon: Briefcase },
+                { id: 'assessor', label: 'Assessor', icon: ClipboardCheck },
+                { id: 'admin', label: 'Co-op Admin', icon: LayoutDashboard }
+              ].map(({ id, label, icon: Icon }) => (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setSelectedLoginRole(id)}
+                  className={`flex items-center gap-2 p-2.5 rounded-xl border text-xs font-semibold transition ${
+                    selectedLoginRole === id
+                      ? 'bg-teal-50 border-teal-600 text-teal-800 shadow-sm'
+                      : 'bg-slate-50 border-slate-200 text-slate-600 hover:border-teal-300'
+                  }`}
+                >
+                  <Icon className="w-4 h-4 shrink-0" />
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Phone / Email Input */}
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              setRole(selectedLoginRole);
+              setIsLoggedIn(true);
+              showToast(`Welcome to SaathiSeva as ${selectedLoginRole}!`);
+            }}
+            className="space-y-3"
+          >
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 mb-1">
+                Phone Number or Email
+              </label>
+              <input
+                type="text"
+                value={loginInput}
+                onChange={(e) => setLoginInput(e.target.value)}
+                placeholder="e.g. 98765 43210 or name@email.com"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="w-full bg-teal-700 hover:bg-teal-800 active:scale-95 text-white font-bold py-3 rounded-xl text-sm shadow-md transition"
+            >
+              Sign In & Continue
+            </button>
+          </form>
+
+          {/* Language Toggle */}
+          <div className="pt-2 border-t border-slate-100 flex justify-center">
+            <button
+              onClick={() => setLang(lang === 'en' ? 'hi' : 'en')}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-teal-700"
+            >
+              <Globe className="w-3.5 h-3.5" /> {lang === 'en' ? 'हिंदी में देखें' : 'View in English'}
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // 2. MAIN APP VIEW
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-100 via-teal-50/40 to-slate-200 flex justify-center">
       {/* Mobile-first App Frame */}
@@ -187,12 +280,21 @@ export default function App() {
                 {lang === 'en' ? 'Worker-Owned Home Services' : 'कामगार-स्वामित्व गृह सेवाएं'}
               </p>
             </div>
-            <button
-              onClick={() => setLang(lang === 'en' ? 'hi' : 'en')}
-              className="flex items-center gap-1.5 bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/20 px-3 py-1.5 rounded-full text-xs font-semibold transition"
-            >
-              <Globe className="w-3.5 h-3.5" /> {lang === 'en' ? 'हिंदी' : 'EN'}
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => setLang(lang === 'en' ? 'hi' : 'en')}
+                className="flex items-center gap-1 bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/20 px-2.5 py-1.5 rounded-full text-xs font-semibold transition"
+              >
+                <Globe className="w-3.5 h-3.5" /> {lang === 'en' ? 'हिंदी' : 'EN'}
+              </button>
+              <button
+                onClick={() => setIsLoggedIn(false)}
+                className="flex items-center gap-1 bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/20 px-2.5 py-1.5 rounded-full text-xs font-semibold transition"
+                title="Logout"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </div>
 
           {/* Search bar only in Customer view */}
@@ -221,10 +323,9 @@ export default function App() {
         {/* Main Content */}
         <main className="p-4 pb-24 flex-1 space-y-4">
 
-          {/* 1. CUSTOMER VIEW */}
+          {/* CUSTOMER VIEW */}
           {role === 'customer' && (
             <>
-              {/* Info Banner */}
               <div className="bg-white border border-teal-100 rounded-2xl p-3.5 shadow-sm flex items-start gap-3">
                 <div className="p-2 bg-teal-50 rounded-xl text-teal-700 shrink-0">
                   <Sparkles className="w-4 h-4" />
@@ -242,7 +343,7 @@ export default function App() {
               </div>
 
               {/* Filter Chips */}
-              <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+              <div className="flex gap-2 overflow-x-auto pb-1">
                 {TRADES.map((trade) => (
                   <button
                     key={trade}
@@ -266,7 +367,6 @@ export default function App() {
                     className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm hover:shadow-md transition space-y-3"
                   >
                     <div className="flex items-start gap-3">
-                      {/* Avatar */}
                       <div
                         className={`w-12 h-12 rounded-2xl ${worker.avatarBg} text-white font-bold flex items-center justify-center text-sm shadow-sm shrink-0`}
                       >
@@ -293,7 +393,6 @@ export default function App() {
                       </div>
                     </div>
 
-                    {/* Badges Row */}
                     <div className="flex flex-wrap items-center gap-1.5">
                       {renderBadge(worker.level)}
                       {worker.rwaVouched && (
@@ -306,7 +405,6 @@ export default function App() {
                       </span>
                     </div>
 
-                    {/* Match Score Bar + CTA */}
                     <div className="flex items-center gap-3 pt-2.5 border-t border-slate-100">
                       <div className="flex-1">
                         <div className="flex justify-between text-[11px] mb-1">
@@ -340,7 +438,7 @@ export default function App() {
             </>
           )}
 
-          {/* 2. WORKER DASHBOARD */}
+          {/* WORKER DASHBOARD */}
           {role === 'worker' && (
             <div className="space-y-4">
               <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex items-center gap-3">
@@ -401,7 +499,7 @@ export default function App() {
             </div>
           )}
 
-          {/* 3. ASSESSOR CHECKLIST VIEW */}
+          {/* ASSESSOR CHECKLIST VIEW */}
           {role === 'assessor' && (
             <div className="space-y-4">
               <div className="bg-blue-50 border border-blue-200 rounded-2xl p-3.5">
@@ -461,7 +559,7 @@ export default function App() {
             </div>
           )}
 
-          {/* 4. ADMIN CO-OP DASHBOARD */}
+          {/* ADMIN CO-OP DASHBOARD */}
           {role === 'admin' && (
             <div className="space-y-4">
               <h2 className="text-base font-bold text-slate-900">Cooperative Overview</h2>
@@ -511,7 +609,7 @@ export default function App() {
           )}
         </main>
 
-        {/* Sticky Bottom Navigation Bar (Role Switcher) */}
+        {/* Sticky Bottom Navigation Bar */}
         <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white/95 backdrop-blur-md border-t border-slate-200 px-2 py-2 grid grid-cols-4 gap-1 z-30">
           {[
             { id: 'customer', label: 'Explore', icon: Users },
@@ -554,7 +652,6 @@ export default function App() {
                 </button>
               </div>
 
-              {/* Time Slot Picker */}
               <div>
                 <p className="text-xs font-semibold text-slate-700 mb-2 flex items-center gap-1">
                   <Clock className="w-3.5 h-3.5 text-teal-600" /> Choose Time Slot
@@ -576,7 +673,6 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Transparent Split Breakdown */}
               <div className="bg-slate-50 border border-slate-100 rounded-2xl p-3.5 space-y-2 text-xs">
                 <p className="font-bold text-slate-800 mb-1">Transparent 3-Way Split</p>
                 <div className="flex justify-between">
