@@ -1,50 +1,76 @@
 import React, { useState } from 'react';
 import {
   ShieldCheck, UserCheck, Star, MapPin, Wallet,
-  CheckCircle2, Globe, Search, Clock, Sparkles,
+  CheckCircle2, Globe, Search, Clock, CalendarDays,
   Award, Users, ClipboardCheck, LayoutDashboard,
   Briefcase, X, ArrowRight, LogOut, BadgeCheck,
   TrendingUp, AlertTriangle
 } from 'lucide-react';
 
 const INITIAL_WORKERS = [
+  // Electricians (2)
   { id: 1, name: "Rajesh Kumar", initials: "RK", avatarBg: "bg-blue-600", trade: "Electrician", rate: 550, distance: "1.2 km", rating: 4.8, level: 1, itiId: "ITI-PENDING", matchScore: 86, jobsValue: 4200, completedJobs: 7 },
   { id: 2, name: "Amit Verma", initials: "AV", avatarBg: "bg-indigo-600", trade: "Electrician", rate: 600, distance: "1.8 km", rating: 4.9, level: 2, itiId: "ITI-UP-2024-8821", matchScore: 95, jobsValue: 18400, completedJobs: 31 },
+  // Plumbers (2)
   { id: 3, name: "Suresh Pal", initials: "SP", avatarBg: "bg-cyan-600", trade: "Plumber", rate: 450, distance: "1.0 km", rating: 4.7, level: 3, itiId: "ITI-UP-2023-4109", matchScore: 94, jobsValue: 21500, completedJobs: 51 },
   { id: 4, name: "Vikram Yadav", initials: "VY", avatarBg: "bg-amber-600", trade: "Plumber", rate: 500, distance: "1.9 km", rating: 4.6, level: 2, itiId: "ITI-UP-2024-5532", matchScore: 89, jobsValue: 11200, completedJobs: 23 },
+  // Cooks (2)
   { id: 5, name: "Sunita Devi", initials: "SD", avatarBg: "bg-teal-600", trade: "Cook", rate: 450, distance: "0.8 km", rating: 4.9, level: 2, itiId: "ITI-UP-2024-1190", matchScore: 96, jobsValue: 18500, completedJobs: 42 },
-  { id: 6, name: "Meena Sharma", initials: "MS", avatarBg: "bg-emerald-600", trade: "Cleaner", rate: 350, distance: "0.5 km", rating: 4.8, level: 3, itiId: "ITI-UP-2023-2044", matchScore: 96, jobsValue: 26400, completedJobs: 68 },
-  
-  { id: 8, name: "Kavita Nair", initials: "KN", avatarBg: "bg-rose-600", trade: "Caregiver", rate: 700, distance: "1.3 km", rating: 4.9, level: 3, itiId: "ITI-HC-2023-903", matchScore: 97, jobsValue: 32400, completedJobs: 46 },
-  { id: 9, name: "Ramesh Vishwakarma", initials: "RV", avatarBg: "bg-orange-600", trade: "Carpenter", rate: 550, distance: "1.6 km", rating: 4.8, level: 2, itiId: "ITI-UP-2024-6620", matchScore: 92, jobsValue: 15900, completedJobs: 31 },
-  { id: 10, name: "Deepak Singh", initials: "DS", avatarBg: "bg-sky-600", trade: "AC & Appliance", rate: 650, distance: "2.3 km", rating: 4.9, level: 3, itiId: "ITI-UP-2022-3318", matchScore: 95, jobsValue: 29100, completedJobs: 54 }
+  { id: 6, name: "Pooja Gupta", initials: "PG", avatarBg: "bg-emerald-700", trade: "Cook", rate: 400, distance: "1.5 km", rating: 4.7, level: 2, itiId: "ITI-UP-2024-3012", matchScore: 90, jobsValue: 9600, completedJobs: 19 },
+  // Cleaners (2)
+  { id: 7, name: "Meena Sharma", initials: "MS", avatarBg: "bg-emerald-600", trade: "Cleaner", rate: 350, distance: "0.5 km", rating: 4.8, level: 3, itiId: "ITI-UP-2023-2044", matchScore: 96, jobsValue: 26400, completedJobs: 68 },
+  { id: 8, name: "Rekha Kumari", initials: "RK", avatarBg: "bg-lime-600", trade: "Cleaner", rate: 380, distance: "1.4 km", rating: 4.6, level: 2, itiId: "ITI-UP-2024-7741", matchScore: 88, jobsValue: 8100, completedJobs: 21 },
+  // Caregivers (2)
+  { id: 9, name: "Kavita Nair", initials: "KN", avatarBg: "bg-rose-600", trade: "Caregiver", rate: 700, distance: "1.3 km", rating: 4.9, level: 3, itiId: "ITI-HC-2023-903", matchScore: 97, jobsValue: 32400, completedJobs: 46 },
+  { id: 10, name: "Neha Rawat", initials: "NR", avatarBg: "bg-pink-600", trade: "Caregiver", rate: 650, distance: "2.0 km", rating: 4.8, level: 2, itiId: "ITI-HC-2024-412", matchScore: 91, jobsValue: 14900, completedJobs: 22 },
+  // Carpenters (3)
+  { id: 11, name: "Ramesh Vishwakarma", initials: "RV", avatarBg: "bg-orange-600", trade: "Carpenter", rate: 550, distance: "1.6 km", rating: 4.8, level: 2, itiId: "ITI-UP-2024-6620", matchScore: 92, jobsValue: 15900, completedJobs: 31 },
+  { id: 12, name: "Manoj Sharma", initials: "MS", avatarBg: "bg-amber-700", trade: "Carpenter", rate: 600, distance: "1.1 km", rating: 4.9, level: 3, itiId: "ITI-UP-2022-1984", matchScore: 95, jobsValue: 28400, completedJobs: 57 },
+  { id: 13, name: "Dinesh Mistri", initials: "DM", avatarBg: "bg-yellow-600", trade: "Carpenter", rate: 500, distance: "2.4 km", rating: 4.6, level: 2, itiId: "ITI-UP-2024-8210", matchScore: 87, jobsValue: 9200, completedJobs: 18 },
+  // AC & Appliance (2)
+  { id: 14, name: "Deepak Singh", initials: "DS", avatarBg: "bg-sky-600", trade: "AC & Appliance", rate: 650, distance: "2.3 km", rating: 4.9, level: 3, itiId: "ITI-UP-2022-3318", matchScore: 95, jobsValue: 29100, completedJobs: 54 },
+  { id: 15, name: "Arjun Chauhan", initials: "AC", avatarBg: "bg-blue-700", trade: "AC & Appliance", rate: 600, distance: "1.7 km", rating: 4.7, level: 2, itiId: "ITI-UP-2024-5109", matchScore: 90, jobsValue: 12800, completedJobs: 24 }
 ];
 
 const TRADES = [
   "All",
+  "Carpenter",
   "Electrician",
   "Plumber",
   "Cook",
   "Cleaner",
-  
   "Caregiver",
-  "Carpenter",
   "AC & Appliance"
 ];
 
 const CATEGORY_META = {
+  Carpenter: { emoji: "🪚", label: "Carpenters" },
   Electrician: { emoji: "⚡", label: "Electricians" },
   Plumber: { emoji: "🔧", label: "Plumbers" },
   Cook: { emoji: "🍳", label: "Cooks & Kitchen Help" },
   Cleaner: { emoji: "🧹", label: "Home Cleaners" },
-  
   Caregiver: { emoji: "👵", label: "Caregivers" },
-  Carpenter: { emoji: "🪚", label: "Carpenters" },
   "AC & Appliance": { emoji: "❄️", label: "AC & Appliance Repair" }
 };
 
-const TIME_SLOTS = ["10:00 AM", "12:30 PM", "3:00 PM", "5:30 PM"];
+const TIME_SLOTS = ["9:00 AM", "11:00 AM", "1:30 PM", "3:30 PM", "5:30 PM"];
 const PLATFORM_FEE_RATE = 0.12; // 12% transparent commission, 88% direct to worker
+
+// Generate next 5 upcoming dates dynamically
+const getUpcomingDates = () => {
+  const days = [];
+  for (let i = 0; i < 5; i++) {
+    const d = new Date();
+    d.setDate(d.getDate() + i);
+    const id = d.toISOString().split('T')[0];
+    const dayName = i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : d.toLocaleDateString('en-IN', { weekday: 'short' });
+    const dateLabel = d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+    days.push({ id, dayName, dateLabel });
+  }
+  return days;
+};
+
+const UPCOMING_DATES = getUpcomingDates();
 
 export default function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -57,8 +83,18 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedTrade, setSelectedTrade] = useState('All');
   const [onlyVerified, setOnlyVerified] = useState(false);
+
+  // Booking & Pre-booking state
   const [selectedWorker, setSelectedWorker] = useState(null);
+  const [selectedDate, setSelectedDate] = useState(UPCOMING_DATES[0].id);
   const [selectedSlot, setSelectedSlot] = useState(TIME_SLOTS[0]);
+  // Track already-booked slots as keys: `${workerId}_${dateId}_${slot}`
+  const [bookedSlots, setBookedSlots] = useState({
+    [`2_${UPCOMING_DATES[0].id}_11:00 AM`]: true,
+    [`11_${UPCOMING_DATES[0].id}_1:30 PM`]: true,
+    [`5_${UPCOMING_DATES[1].id}_9:00 AM`]: true
+  });
+
   const [totalCommission, setTotalCommission] = useState(24480);
   const [totalBookingValue, setTotalBookingValue] = useState(204000);
   const [recentBookings, setRecentBookings] = useState([]);
@@ -77,12 +113,31 @@ export default function App() {
     setTimeout(() => setToast(''), 3200);
   };
 
+  const isSlotBooked = (workerId, dateId, slot) => {
+    return Boolean(bookedSlots[`${workerId}_${dateId}_${slot}`]);
+  };
+
+  const openBookingModal = (worker) => {
+    const defaultDate = UPCOMING_DATES[0].id;
+    const firstAvailable = TIME_SLOTS.find((s) => !isSlotBooked(worker.id, defaultDate, s)) || '';
+    setSelectedWorker(worker);
+    setSelectedDate(defaultDate);
+    setSelectedSlot(firstAvailable);
+  };
+
   // Commission-driven direct booking (88% worker / 12% platform fee)
   const handleConfirmBooking = (worker) => {
+    if (!selectedSlot) return;
     const total = worker.rate;
     const fee = Math.round(total * PLATFORM_FEE_RATE);
     const workerEarns = total - fee;
+    const dateObj = UPCOMING_DATES.find((d) => d.id === selectedDate);
+    const dateDisplay = dateObj ? `${dateObj.dayName}, ${dateObj.dateLabel}` : selectedDate;
 
+    setBookedSlots((prev) => ({
+      ...prev,
+      [`${worker.id}_${selectedDate}_${selectedSlot}`]: true
+    }));
     setTotalCommission((prev) => prev + fee);
     setTotalBookingValue((prev) => prev + total);
     setWorkers((prev) =>
@@ -93,11 +148,11 @@ export default function App() {
       )
     );
     setRecentBookings((prev) => [
-      { id: Date.now(), name: worker.name, trade: worker.trade, rate: total, fee, slot: selectedSlot },
+      { id: Date.now(), name: worker.name, trade: worker.trade, rate: total, fee, date: dateDisplay, slot: selectedSlot },
       ...prev.slice(0, 4)
     ]);
     setSelectedWorker(null);
-    showToast(`Booked ${worker.name} for ${selectedSlot}! ₹${workerEarns} goes directly to worker.`);
+    showToast(`Pre-booked ${worker.name} for ${dateDisplay} at ${selectedSlot}!`);
   };
 
   const handlePassAssessment = (workerId) => {
@@ -161,8 +216,8 @@ export default function App() {
   }, {});
 
   const verifiedCount = workers.filter((w) => w.level >= 2).length;
-  const activeWorker = workers[1]; // Amit Verma (ITI Verified Electrician)
-  const pendingWorker = workers[0]; // Rajesh Kumar (Pending ITI Check)
+  const activeWorker = workers[1]; // Amit Verma
+  const pendingWorker = workers[0]; // Rajesh Kumar
   const avgChecklistScore = (
     (checklist.skill + checklist.safety + checklist.accuracy + checklist.professionalism) / 4
   ).toFixed(1);
@@ -294,7 +349,7 @@ export default function App() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={lang === 'en' ? 'Search electrician, plumber, tutor...' : 'इलेक्ट्रीशियन, प्लंबर या ट्यूटर खोजें...'}
+                placeholder={lang === 'en' ? 'Search carpenter, electrician, plumber...' : 'बढ़ई, इलेक्ट्रीशियन या प्लंबर खोजें...'}
                 className="w-full bg-white/15 placeholder-teal-100/80 text-white text-sm pl-9 pr-3 py-2 rounded-xl border border-white/20 focus:outline-none focus:bg-white/25 transition"
               />
             </div>
@@ -325,7 +380,7 @@ export default function App() {
                       {lang === 'en' ? 'Skill-First Matching' : 'कौशल-आधारित मिलान'}
                     </h2>
                     <p className="text-[11px] text-slate-500 mt-0.5">
-                      No middlemen. Verified before listing.
+                      Pre-book ITI-verified helpers for upcoming dates.
                     </p>
                   </div>
                 </div>
@@ -369,7 +424,7 @@ export default function App() {
                         <span>{CATEGORY_META[trade]?.label || trade}</span>
                       </h3>
                       <span className="text-[11px] font-bold text-teal-700 bg-teal-50 border border-teal-100 px-2 py-0.5 rounded-full">
-                        {list.length} listed
+                        {list.length} helpers
                       </span>
                     </div>
 
@@ -432,10 +487,10 @@ export default function App() {
                               </div>
                             </div>
                             <button
-                              onClick={() => setSelectedWorker(worker)}
+                              onClick={() => openBookingModal(worker)}
                               className="bg-teal-700 hover:bg-teal-800 active:scale-95 text-white text-xs font-semibold px-4 py-2.5 rounded-xl flex items-center gap-1 shadow-sm transition shrink-0"
                             >
-                              {lang === 'en' ? 'Book Now' : 'बुक करें'}
+                              {lang === 'en' ? 'Book Slot' : 'बुक करें'}
                               <ArrowRight className="w-3.5 h-3.5" />
                             </button>
                           </div>
@@ -605,12 +660,12 @@ export default function App() {
 
               {recentBookings.length > 0 && (
                 <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-2">
-                  <h3 className="text-sm font-bold text-slate-800">Recent Bookings</h3>
+                  <h3 className="text-sm font-bold text-slate-800">Recent Pre-Bookings</h3>
                   {recentBookings.map((b) => (
                     <div key={b.id} className="flex justify-between items-center text-xs py-1.5 border-b last:border-0 border-slate-100">
                       <div>
                         <p className="font-semibold text-slate-800">{b.name} ({b.trade})</p>
-                        <p className="text-slate-400">{b.slot} • Fee: ₹{b.fee}</p>
+                        <p className="text-slate-400">{b.date} • {b.slot} • Fee: ₹{b.fee}</p>
                       </div>
                       <span className="font-bold text-teal-700">₹{b.rate}</span>
                     </div>
@@ -645,13 +700,13 @@ export default function App() {
           })}
         </nav>
 
-        {/* Booking Modal */}
+        {/* Pre-Booking Modal with Upcoming Dates & Available Slots */}
         {selectedWorker && (
           <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-4 z-50">
-            <div className="bg-white w-full max-w-sm rounded-3xl p-5 space-y-4 shadow-2xl">
+            <div className="bg-white w-full max-w-sm rounded-3xl p-5 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
               <div className="flex justify-between items-start">
                 <div>
-                  <h3 className="font-extrabold text-slate-900 text-lg">Confirm Booking</h3>
+                  <h3 className="font-extrabold text-slate-900 text-lg">Pre-Book Service</h3>
                   <p className="text-xs text-slate-500">
                     {selectedWorker.name} • {selectedWorker.trade}
                   </p>
@@ -664,36 +719,91 @@ export default function App() {
                 </button>
               </div>
 
+              {/* Date Picker (Next 5 Days) */}
               <div>
-                <p className="text-xs font-semibold text-slate-700 mb-2 flex items-center gap-1">
-                  <Clock className="w-3.5 h-3.5 text-teal-600" /> Choose Time Slot
+                <p className="text-xs font-semibold text-slate-700 mb-2 flex items-center gap-1.5">
+                  <CalendarDays className="w-3.5 h-3.5 text-teal-600" /> Select Date
                 </p>
-                <div className="grid grid-cols-2 gap-2">
-                  {TIME_SLOTS.map((slot) => (
-                    <button
-                      key={slot}
-                      onClick={() => setSelectedSlot(slot)}
-                      className={`py-2 rounded-xl text-xs font-semibold border transition ${
-                        selectedSlot === slot
-                          ? 'bg-teal-700 text-white border-teal-700'
-                          : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-teal-300'
-                      }`}
-                    >
-                      {slot}
-                    </button>
-                  ))}
+                <div className="flex gap-2 overflow-x-auto pb-1">
+                  {UPCOMING_DATES.map((d) => {
+                    const active = selectedDate === d.id;
+                    return (
+                      <button
+                        key={d.id}
+                        type="button"
+                        onClick={() => {
+                          setSelectedDate(d.id);
+                          const firstOpen = TIME_SLOTS.find((s) => !isSlotBooked(selectedWorker.id, d.id, s)) || '';
+                          setSelectedSlot(firstOpen);
+                        }}
+                        className={`flex flex-col items-center justify-center min-w-[72px] py-2 px-2 rounded-xl border text-center transition shrink-0 ${
+                          active
+                            ? 'bg-teal-700 text-white border-teal-700 shadow-sm'
+                            : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-teal-300'
+                        }`}
+                      >
+                        <span className={`text-[10px] font-semibold ${active ? 'text-teal-100' : 'text-slate-400'}`}>
+                          {d.dayName}
+                        </span>
+                        <span className="text-xs font-extrabold mt-0.5">{d.dateLabel}</span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
+              {/* Available Time Slots */}
+              <div>
+                <div className="flex items-center justify-between mb-2">
+                  <p className="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+                    <Clock className="w-3.5 h-3.5 text-teal-600" /> Available Time Slots
+                  </p>
+                  <span className="text-[10px] font-semibold text-emerald-700">
+                    {TIME_SLOTS.filter((s) => !isSlotBooked(selectedWorker.id, selectedDate, s)).length} open
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  {TIME_SLOTS.map((slot) => {
+                    const booked = isSlotBooked(selectedWorker.id, selectedDate, slot);
+                    const active = selectedSlot === slot && !booked;
+                    return (
+                      <button
+                        key={slot}
+                        type="button"
+                        disabled={booked}
+                        onClick={() => setSelectedSlot(slot)}
+                        className={`py-2.5 px-2 rounded-xl text-xs font-semibold border transition flex flex-col items-center ${
+                          booked
+                            ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed line-through'
+                            : active
+                            ? 'bg-teal-700 text-white border-teal-700 shadow-sm'
+                            : 'bg-emerald-50/60 text-emerald-800 border-emerald-200 hover:border-teal-400'
+                        }`}
+                      >
+                        <span>{slot}</span>
+                        <span className={`text-[9px] font-bold mt-0.5 ${booked ? 'text-slate-400 no-underline' : active ? 'text-teal-100' : 'text-emerald-600'}`}>
+                          {booked ? 'Booked' : 'Available'}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Fee Breakdown */}
               <div className="bg-slate-50 border border-slate-100 rounded-2xl p-3.5 space-y-2 text-xs">
                 <p className="font-bold text-slate-800 mb-1">Transparent Fee Breakdown</p>
                 <div className="flex justify-between">
                   <span className="text-slate-600">Worker Earnings (88%)</span>
-                  <span className="font-bold text-emerald-700">₹{selectedWorker.rate - Math.round(selectedWorker.rate * PLATFORM_FEE_RATE)}</span>
+                  <span className="font-bold text-emerald-700">
+                    ₹{selectedWorker.rate - Math.round(selectedWorker.rate * PLATFORM_FEE_RATE)}
+                  </span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-600">Platform Commission (12%)</span>
-                  <span className="text-teal-700 font-bold">₹{Math.round(selectedWorker.rate * PLATFORM_FEE_RATE)}</span>
+                  <span className="text-teal-700 font-bold">
+                    ₹{Math.round(selectedWorker.rate * PLATFORM_FEE_RATE)}
+                  </span>
                 </div>
                 <div className="border-t border-slate-200 pt-2 flex justify-between text-sm font-extrabold text-slate-900">
                   <span>Total Payable</span>
@@ -709,10 +819,11 @@ export default function App() {
                   Cancel
                 </button>
                 <button
+                  disabled={!selectedSlot}
                   onClick={() => handleConfirmBooking(selectedWorker)}
-                  className="flex-1 py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold shadow-md"
+                  className="flex-1 py-3 rounded-xl bg-teal-700 hover:bg-teal-800 disabled:bg-slate-300 text-white text-xs font-bold shadow-md transition"
                 >
-                  Pay & Book ₹{selectedWorker.rate}
+                  Pre-Book ₹{selectedWorker.rate}
                 </button>
               </div>
             </div>
