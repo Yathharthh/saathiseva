@@ -236,7 +236,7 @@ const POPULAR_SERVICES = [
 const BATCHES = [
   { id: 'neptune', title: 'Neptune', subtitle: 'Level 1 • Base Rate', level: 1, color: '#16a34a', pillBg: 'bg-green-600 text-white border-green-600' },
   { id: 'prime', title: 'Prime', subtitle: 'Level 2 • +5% Level Bonus', level: 2, color: '#eab308', pillBg: 'bg-yellow-500 text-slate-900 border-yellow-500' },
-  { id: 'obsidian', title: 'obsidian', subtitle: 'Level 3 • +10% Level Bonus', level: 3, color: '#f97316', pillBg: 'bg-orange-500 text-white border-orange-500' },
+  { id: 'obsidian', title: 'Obsidian', subtitle: 'Level 3 • +10% Level Bonus', level: 3, color: '#f97316', pillBg: 'bg-orange-500 text-white border-orange-500' },
   { id: 'vanguard', title: 'Vanguard', subtitle: 'Level 4 • +15% Level Bonus', level: 4, color: '#dc2626', pillBg: 'bg-red-600 text-white border-red-600' }
 ];
 
@@ -285,6 +285,9 @@ export default function App() {
   const [selectedTrade, setSelectedTrade] = useState('All');
   const [selectedBatch, setSelectedBatch] = useState('All');
 
+  // Customer Tabs: explore | bookings
+  const [customerTab, setCustomerTab] = useState('explore');
+
   // Worker 4-Tab Dashboard State
   const [workerTab, setWorkerTab] = useState('work'); // work | iti | earnings | badges
   const [workerOnline, setWorkerOnline] = useState(true);
@@ -311,25 +314,31 @@ export default function App() {
 
   const [totalCommission, setTotalCommission] = useState(24480);
   const [totalBookingValue, setTotalBookingValue] = useState(204000);
-  const [recentBookings, setRecentBookings] = useState([
-    {
-      id: 101,
-      workerId: 2,
-      name: "Amit Verma",
-      customerName: "Priya Sharma",
-      area: "Indirapuram, Ghaziabad",
-      trade: "Electrician",
-      rate: 611,
-      fee: 73,
-      workerEarns: 538,
-      date: "Today",
-      slot: "3:30 PM",
-      paymentMethod: "upi",
-      status: "pending",
-      workerRated: false,
-      customerRated: false
-    }
-  ]);
+  const [recentBookings, setRecentBookings] = useState(() => {
+    try {
+      const saved = localStorage.getItem('nailedit_bookings');
+      if (saved) return JSON.parse(saved);
+    } catch {}
+    return [
+      {
+        id: 101,
+        workerId: 2,
+        name: "Amit Verma",
+        customerName: "Priya Sharma",
+        area: "Indirapuram, Ghaziabad",
+        trade: "Electrician",
+        rate: 611,
+        fee: 73,
+        workerEarns: 538,
+        date: "Today",
+        slot: "3:30 PM",
+        paymentMethod: "upi",
+        status: "pending",
+        workerRated: false,
+        customerRated: false
+      }
+    ];
+  });
   const [toast, setToast] = useState('');
 
   const [customerRating, setCustomerRating] = useState({ score: 4.9, count: 14 });
@@ -344,11 +353,17 @@ export default function App() {
   const [isRecording, setIsRecording] = useState(false);
   const [recordingSeconds, setRecordingSeconds] = useState(0);
   const [playingVoiceId, setPlayingVoiceId] = useState(null);
-  const [messagesByWorker, setMessagesByWorker] = useState({
-    '2_Priya Sharma': [
-      { id: 1, sender: 'worker', type: 'text', text: 'Namaste! Please share a photo of the switchboard if possible.', time: '10:15 AM' },
-      { id: 2, sender: 'customer', type: 'text', text: 'Sure, sending a photo and voice note in a moment.', time: '10:16 AM' }
-    ]
+  const [messagesByWorker, setMessagesByWorker] = useState(() => {
+    try {
+      const saved = localStorage.getItem('nailedit_messages');
+      if (saved) return JSON.parse(saved);
+    } catch {}
+    return {
+      '2_Priya Sharma': [
+        { id: 1, sender: 'worker', type: 'text', text: 'Namaste! Please share a photo of the switchboard if possible.', time: '10:15 AM' },
+        { id: 2, sender: 'customer', type: 'text', text: 'Sure, sending a photo and voice note in a moment.', time: '10:16 AM' }
+      ]
+    };
   });
 
   const [translateTargetLang, setTranslateTargetLang] = useState('hi');
@@ -391,6 +406,14 @@ export default function App() {
     };
   }, []);
 
+  useEffect(() => {
+    try { localStorage.setItem('nailedit_bookings', JSON.stringify(recentBookings)); } catch {}
+  }, [recentBookings]);
+
+  useEffect(() => {
+    try { localStorage.setItem('nailedit_messages', JSON.stringify(messagesByWorker)); } catch {}
+  }, [messagesByWorker]);
+
   const showToast = (msg) => {
     setToast(msg);
     setTimeout(() => setToast(''), 3000);
@@ -407,6 +430,7 @@ export default function App() {
     setSelectedWorker(null);
     setConfirmedBooking(null);
     setRatingTarget(null);
+    setCustomerTab('explore');
     setIsLoggedIn(false);
     setAuthRole(null);
     setAuthScreen(targetScreen);
@@ -610,7 +634,7 @@ export default function App() {
       workerRated: false,
       customerRated: false
     };
-    setRecentBookings((prev) => [bookingRecord, ...prev.slice(0, 4)]);
+    setRecentBookings((prev) => [bookingRecord, ...prev.slice(0, 9)]);
     setSelectedWorker(null);
     setConfirmedBooking(bookingRecord);
   };
@@ -681,7 +705,7 @@ export default function App() {
     if (level === 3) {
       return (
         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-50 text-orange-800 border border-orange-300">
-          <HardHatIcon color="#f97316" className="w-4 h-3.5" /> obsidian
+          <HardHatIcon color="#f97316" className="w-4 h-3.5" /> Obsidian
         </span>
       );
     }
@@ -739,10 +763,10 @@ export default function App() {
 
           <div className="relative z-10 text-center space-y-3 my-auto">
             <img
-  src="/logo.webp"
-  alt="NailedIt Logo"
-  className="w-40 h-40 mx-auto object-contain rounded-3xl drop-shadow-lg"
-/>
+              src="/logo.webp"
+              alt="NailedIt Logo"
+              className="w-40 h-40 mx-auto object-contain rounded-3xl drop-shadow-lg"
+            />
             <div>
               <p className="text-xs font-bold tracking-wider uppercase text-amber-300 mt-1 max-w-[290px] mx-auto leading-relaxed">
                 {lang === 'en'
@@ -956,11 +980,7 @@ export default function App() {
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center overflow-hidden p-0.5 shrink-0">
-                <img
-  src="/logo.webp"
-  alt="NailedIt Logo"
-  className="w-40 h-40 mx-auto object-contain rounded-3xl drop-shadow-lg"
-/>
+                <img src="/logo.webp" alt="NailedIt" className="w-full h-full object-contain" />
               </div>
               <div>
                 <p className="text-[11px] text-emerald-200 leading-none">{lang === 'en' ? 'Good Afternoon' : 'नमस्कार'}</p>
@@ -982,7 +1002,7 @@ export default function App() {
             </div>
           </div>
 
-          {authRole === 'customer' && (
+          {authRole === 'customer' && customerTab === 'explore' && (
             <div className="space-y-2.5">
               <div className="relative">
                 <Search className="w-4 h-4 text-emerald-700 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -1017,7 +1037,7 @@ export default function App() {
         <main className="p-4 pb-24 flex-1 overflow-y-auto space-y-5 bg-slate-50/60">
 
           {/* CUSTOMER / EXPLORE */}
-          {authRole === 'customer' && (
+          {authRole === 'customer' && customerTab === 'explore' && (
             <>
               <section className="space-y-2.5">
                 <div className="flex items-center justify-between">
@@ -1085,82 +1105,169 @@ export default function App() {
                 })}
               </div>
 
-              <div className="space-y-5">
-                {BATCHES.map((batch) => {
-                  const list = filteredWorkers.filter((w) => w.level === batch.level);
-                  if (list.length === 0) return null;
-                  return (
-                    <section key={batch.id} className="space-y-2.5">
-                      <div className="flex items-center justify-between border-b border-slate-200 pb-1.5">
-                        <div className="flex items-center gap-2">
-                          <HardHatIcon color={batch.color} className="w-6 h-5" />
-                          <div>
-                            <h3 className="text-sm font-extrabold text-slate-900">{batch.title}</h3>
-                            <p className="text-[10px] text-slate-500">{batch.subtitle}</p>
+              {filteredWorkers.length === 0 ? (
+                <div className="bg-white border border-slate-200 rounded-2xl p-6 text-center space-y-2.5 shadow-sm">
+                  <p className="text-2xl">🔍</p>
+                  <h3 className="text-sm font-extrabold text-slate-900">No workers found</h3>
+                  <p className="text-xs text-slate-500">
+                    Try changing your search or clearing the trade/level filters.
+                  </p>
+                  <button
+                    onClick={() => {
+                      setSearchQuery('');
+                      setSelectedTrade('All');
+                      setSelectedBatch('All');
+                    }}
+                    className="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-sm transition"
+                  >
+                    Clear All Filters
+                  </button>
+                </div>
+              ) : (
+                <div className="space-y-5">
+                  {BATCHES.map((batch) => {
+                    const list = filteredWorkers.filter((w) => w.level === batch.level);
+                    if (list.length === 0) return null;
+                    return (
+                      <section key={batch.id} className="space-y-2.5">
+                        <div className="flex items-center justify-between border-b border-slate-200 pb-1.5">
+                          <div className="flex items-center gap-2">
+                            <HardHatIcon color={batch.color} className="w-6 h-5" />
+                            <div>
+                              <h3 className="text-sm font-extrabold text-slate-900">{batch.title}</h3>
+                              <p className="text-[10px] text-slate-500">{batch.subtitle}</p>
+                            </div>
                           </div>
+                          <span className="text-[10px] font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-full">
+                            {list.length} worker{list.length > 1 ? 's' : ''}
+                          </span>
                         </div>
-                        <span className="text-[10px] font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-full">
-                          {list.length} worker{list.length > 1 ? 's' : ''}
-                        </span>
-                      </div>
 
-                      <div className="space-y-2.5">
-                        {list.map((worker) => {
-                          const pricing = calculatePrice(worker);
-                          return (
-                            <div key={worker.id} className="bg-white border border-slate-100 rounded-2xl p-3.5 shadow-sm hover:shadow-md transition space-y-2.5">
-                              <div className="flex items-start gap-3">
-                                <div className={`w-11 h-11 rounded-full flex items-center justify-center font-bold text-xs text-white shrink-0 ${worker.isTeam ? 'bg-emerald-900' : 'bg-emerald-700'}`}>
-                                  {worker.initials}
-                                </div>
-                                <div className="flex-1 min-w-0">
-                                  <div className="flex justify-between items-start gap-2">
-                                    <div>
-                                      <h4 className="font-bold text-slate-900 text-sm truncate">{worker.name}</h4>
-                                      <p className="text-[11px] text-slate-500 flex items-center gap-1 mt-0.5">
-                                        <MapPin className="w-3 h-3 text-emerald-600" /> {worker.area}
-                                      </p>
-                                      <p className="text-[10px] text-slate-400 flex items-center gap-1 mt-0.5">
-                                        <span>{worker.trade}</span>
-                                        <span>•</span>
-                                        <span>{worker.distance} away (+₹{pricing.distanceCharge})</span>
-                                        <span>•</span>
-                                        <Star className="w-3 h-3 text-emerald-600 fill-emerald-600" /> {worker.rating}
-                                      </p>
-                                      {worker.isTeam && worker.members && (
-                                        <p className="text-[10px] text-emerald-700 font-semibold mt-0.5">
-                                          Team of {worker.teamSize}: {worker.members.join(' + ')}
+                        <div className="space-y-2.5">
+                          {list.map((worker) => {
+                            const pricing = calculatePrice(worker);
+                            return (
+                              <div key={worker.id} className="bg-white border border-slate-100 rounded-2xl p-3.5 shadow-sm hover:shadow-md transition space-y-2.5">
+                                <div className="flex items-start gap-3">
+                                  <div className={`w-11 h-11 rounded-full flex items-center justify-center font-bold text-xs text-white shrink-0 ${worker.isTeam ? 'bg-emerald-900' : 'bg-emerald-700'}`}>
+                                    {worker.initials}
+                                  </div>
+                                  <div className="flex-1 min-w-0">
+                                    <div className="flex justify-between items-start gap-2">
+                                      <div>
+                                        <h4 className="font-bold text-slate-900 text-sm truncate">{worker.name}</h4>
+                                        <p className="text-[11px] text-slate-500 flex items-center gap-1 mt-0.5">
+                                          <MapPin className="w-3 h-3 text-emerald-600" /> {worker.area}
                                         </p>
-                                      )}
-                                    </div>
-                                    <div className="text-right shrink-0">
-                                      <span className="bg-emerald-700 text-white text-[10px] font-bold px-2.5 py-1 rounded-full inline-block">₹{pricing.total}</span>
-                                      <p className="text-[9px] text-slate-400 mt-0.5">incl. distance</p>
+                                        <p className="text-[10px] text-slate-400 flex items-center gap-1 mt-0.5">
+                                          <span>{worker.trade}</span>
+                                          <span>•</span>
+                                          <span>{worker.distance} away (+₹{pricing.distanceCharge})</span>
+                                          <span>•</span>
+                                          <Star className="w-3 h-3 text-emerald-600 fill-emerald-600" /> {worker.rating}
+                                        </p>
+                                        {worker.isTeam && worker.members && (
+                                          <p className="text-[10px] text-emerald-700 font-semibold mt-0.5">
+                                            Team of {worker.teamSize}: {worker.members.join(' + ')}
+                                          </p>
+                                        )}
+                                      </div>
+                                      <div className="text-right shrink-0">
+                                        <span className="bg-emerald-700 text-white text-[10px] font-bold px-2.5 py-1 rounded-full inline-block">₹{pricing.total}</span>
+                                        <p className="text-[9px] text-slate-400 mt-0.5">incl. distance</p>
+                                      </div>
                                     </div>
                                   </div>
                                 </div>
-                              </div>
-                              <div className="flex items-center justify-between pt-2 border-t border-slate-100">
-                                <div className="flex flex-wrap items-center gap-1.5">{renderBadge(worker.level)}</div>
-                                <div className="flex items-center gap-2.5">
-                                  <button onClick={() => openChat(worker, 'Household Customer')} className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg hover:bg-emerald-100 transition">
-                                    <MessageSquare className="w-3.5 h-3.5" /> Chat
-                                  </button>
-                                  <button onClick={() => setProfileWorker(worker)} className="text-xs font-semibold text-slate-600 hover:text-emerald-700">Profile</button>
-                                  <button onClick={() => openBookingModal(worker)} className="text-xs font-bold text-emerald-700 hover:text-emerald-900 inline-flex items-center gap-0.5">
-                                    Book <ChevronRight className="w-3.5 h-3.5" />
-                                  </button>
+                                <div className="flex items-center justify-between pt-2 border-t border-slate-100">
+                                  <div className="flex flex-wrap items-center gap-1.5">{renderBadge(worker.level)}</div>
+                                  <div className="flex items-center gap-2.5">
+                                    <button onClick={() => openChat(worker, 'Household Customer')} className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg hover:bg-emerald-100 transition">
+                                      <MessageSquare className="w-3.5 h-3.5" /> Chat
+                                    </button>
+                                    <button onClick={() => setProfileWorker(worker)} className="text-xs font-semibold text-slate-600 hover:text-emerald-700">Profile</button>
+                                    <button onClick={() => openBookingModal(worker)} className="text-xs font-bold text-emerald-700 hover:text-emerald-900 inline-flex items-center gap-0.5">
+                                      Book <ChevronRight className="w-3.5 h-3.5" />
+                                    </button>
+                                  </div>
                                 </div>
                               </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </section>
-                  );
-                })}
-              </div>
+                            );
+                          })}
+                        </div>
+                      </section>
+                    );
+                  })}
+                </div>
+              )}
             </>
+          )}
+
+          {/* CUSTOMER MY BOOKINGS */}
+          {authRole === 'customer' && customerTab === 'bookings' && (
+            <div className="space-y-3">
+              <h2 className="text-sm font-extrabold text-slate-900">My Bookings</h2>
+              {recentBookings.length === 0 ? (
+                <div className="bg-white border border-slate-200 rounded-2xl p-6 text-center space-y-2">
+                  <p className="text-xs text-slate-500">No bookings yet.</p>
+                  <button
+                    onClick={() => setCustomerTab('explore')}
+                    className="px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold"
+                  >
+                    Explore Services
+                  </button>
+                </div>
+              ) : (
+                recentBookings.map((b) => (
+                  <div key={b.id} className="bg-white border border-slate-100 rounded-2xl p-3.5 shadow-sm space-y-2.5 text-xs">
+                    <div className="flex justify-between items-start gap-2">
+                      <div>
+                        <p className="font-bold text-slate-900">{b.name} ({b.trade})</p>
+                        <p className="text-[11px] text-slate-500">{b.date} • {b.slot}</p>
+                        <p className="text-[11px] font-bold text-emerald-700 mt-0.5">
+                          ₹{b.rate} • {b.paymentMethod === 'cash' ? 'Cash after work' : 'UPI after work'}
+                        </p>
+                      </div>
+                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full capitalize ${
+                        b.status === 'accepted'
+                          ? 'bg-emerald-100 text-emerald-800'
+                          : b.status === 'rejected'
+                          ? 'bg-red-100 text-red-700'
+                          : 'bg-amber-100 text-amber-800'
+                      }`}>
+                        {b.status}
+                      </span>
+                    </div>
+                    <div className="flex gap-2 pt-1 border-t border-slate-100">
+                      <button
+                        onClick={() => {
+                          const w = workers.find((x) => x.id === b.workerId);
+                          if (w) openChat(w, b.customerName || 'Household Customer');
+                        }}
+                        className="flex-1 py-2 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold text-[11px] flex items-center justify-center gap-1"
+                      >
+                        <MessageSquare className="w-3.5 h-3.5" /> Chat
+                      </button>
+                      {!b.workerRated && (
+                        <button
+                          onClick={() =>
+                            setRatingTarget({
+                              bookingId: b.id,
+                              workerId: b.workerId,
+                              type: 'customerToWorker',
+                              name: b.name
+                            })
+                          }
+                          className="flex-1 py-2 rounded-lg bg-white border border-slate-200 text-slate-700 font-bold text-[11px]"
+                        >
+                          ★ Rate Worker
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
           )}
 
           {/* WORKER DASHBOARD WITH 4-TAB BLUEPRINT */}
@@ -1465,7 +1572,7 @@ export default function App() {
               <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4">
                 <h2 className="text-sm font-bold text-emerald-900">ITI Practical Skill Verification</h2>
                 <p className="text-xs text-emerald-700 mt-0.5">
-                  Assess workers practically to upgrade their batch (Neptune → Prime → obsidian → Vanguard).
+                  Assess workers practically to upgrade their batch (Neptune → Prime → Obsidian → Vanguard).
                 </p>
               </div>
               <div className="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm space-y-4">
@@ -1552,11 +1659,28 @@ export default function App() {
         <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md sm:rounded-b-[36px] bg-white border-t border-slate-100 px-2 py-2 flex items-center justify-around z-30">
           {authRole === 'customer' && (
             <>
-              <button onClick={() => setRole('customer')} className="flex flex-col items-center justify-center py-1.5 px-4 rounded-xl text-emerald-700">
+              <button
+                onClick={() => setCustomerTab('explore')}
+                className={`flex flex-col items-center justify-center py-1.5 px-4 rounded-xl transition ${
+                  customerTab === 'explore' ? 'text-emerald-700 bg-emerald-50' : 'text-slate-400'
+                }`}
+              >
                 <Search className="w-5 h-5" />
                 <span className="text-[10px] font-bold mt-0.5">Explore</span>
               </button>
-              <button onClick={() => handleLogout('splash')} className="flex flex-col items-center justify-center py-1.5 px-4 rounded-xl text-slate-400 hover:text-red-600 transition">
+              <button
+                onClick={() => setCustomerTab('bookings')}
+                className={`flex flex-col items-center justify-center py-1.5 px-4 rounded-xl transition ${
+                  customerTab === 'bookings' ? 'text-emerald-700 bg-emerald-50' : 'text-slate-400'
+                }`}
+              >
+                <CalendarDays className="w-5 h-5" />
+                <span className="text-[10px] font-bold mt-0.5">Bookings</span>
+              </button>
+              <button
+                onClick={() => handleLogout('splash')}
+                className="flex flex-col items-center justify-center py-1.5 px-4 rounded-xl text-slate-400 hover:text-red-600 transition"
+              >
                 <LogOut className="w-5 h-5" />
                 <span className="text-[10px] font-bold mt-0.5">Log Out</span>
               </button>
