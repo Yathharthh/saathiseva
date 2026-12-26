@@ -1,8 +1,16 @@
 {
-  "name": "SaathiSeva Cooperative",
-  "short_name": "SaathiSeva",
+  "name": "NailedIt Cooperative",
+  "short_name": "NailedIt",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#0f766e"
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "/logo.png.webp",
+      "sizes": "1024x1024",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
 }

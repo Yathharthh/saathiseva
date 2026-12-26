@@ -1,11 +1,11 @@
-# SaathiSeva
+# NailedIt
 
-SaathiSeva is a React application built using Vite. This project serves as a template for developing modern web applications with a focus on performance and developer experience.
+NailedIt is a React application built using Vite. This project serves as a template for developing modern web applications with a focus on performance and developer experience.
 
 ## Project Structure
 
 ```
-saathiseva
+NailedIt
 ├── src
 │   ├── App.jsx          # Main component of the application
 │   ├── main.jsx         # Entry point for the React application
@@ -18,12 +18,12 @@ saathiseva
 
 ## Getting Started
 
-To get started with the SaathiSeva project, follow these steps:
+To get started with the NailedIt project, follow these steps:
 
 1. **Clone the repository:**
    ```
    git clone <repository-url>
-   cd saathiseva
+   cd NailedIt
    ```
 
 2. **Install dependencies:**
