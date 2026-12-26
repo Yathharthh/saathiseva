@@ -739,10 +739,10 @@ export default function App() {
 
           <div className="relative z-10 text-center space-y-3 my-auto">
             <img
-              src="/logo.webp"
-              alt="NailedIt Logo"
-              className="w-40 h-40 mx-auto object-contain drop-shadow-lg"
-            />
+  src="/logo.webp"
+  alt="NailedIt Logo"
+  className="w-40 h-40 mx-auto object-contain rounded-3xl drop-shadow-lg"
+/>
             <div>
               <p className="text-xs font-bold tracking-wider uppercase text-amber-300 mt-1 max-w-[290px] mx-auto leading-relaxed">
                 {lang === 'en'
@@ -956,7 +956,11 @@ export default function App() {
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center overflow-hidden p-0.5 shrink-0">
-                <img src="/logo.webp" alt="NailedIt" className="w-full h-full object-contain" />
+                <img
+  src="/logo.webp"
+  alt="NailedIt Logo"
+  className="w-40 h-40 mx-auto object-contain rounded-3xl drop-shadow-lg"
+/>
               </div>
               <div>
                 <p className="text-[11px] text-emerald-200 leading-none">{lang === 'en' ? 'Good Afternoon' : 'नमस्कार'}</p>
