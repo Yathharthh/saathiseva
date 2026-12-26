@@ -236,7 +236,7 @@ const POPULAR_SERVICES = [
 const BATCHES = [
   { id: 'neptune', title: 'Neptune', subtitle: 'Level 1 • Base Rate', level: 1, color: '#16a34a', pillBg: 'bg-green-600 text-white border-green-600' },
   { id: 'prime', title: 'Prime', subtitle: 'Level 2 • +5% Level Bonus', level: 2, color: '#eab308', pillBg: 'bg-yellow-500 text-slate-900 border-yellow-500' },
-  { id: 'audition', title: 'Audition', subtitle: 'Level 3 • +10% Level Bonus', level: 3, color: '#f97316', pillBg: 'bg-orange-500 text-white border-orange-500' },
+  { id: 'obsidian', title: 'obsidian', subtitle: 'Level 3 • +10% Level Bonus', level: 3, color: '#f97316', pillBg: 'bg-orange-500 text-white border-orange-500' },
   { id: 'vanguard', title: 'Vanguard', subtitle: 'Level 4 • +15% Level Bonus', level: 4, color: '#dc2626', pillBg: 'bg-red-600 text-white border-red-600' }
 ];
 
@@ -681,7 +681,7 @@ export default function App() {
     if (level === 3) {
       return (
         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-50 text-orange-800 border border-orange-300">
-          <HardHatIcon color="#f97316" className="w-4 h-3.5" /> Audition
+          <HardHatIcon color="#f97316" className="w-4 h-3.5" /> obsidian
         </span>
       );
     }
@@ -704,7 +704,7 @@ export default function App() {
     .filter((w) => {
       if (selectedBatch === 'neptune') return w.level === 1;
       if (selectedBatch === 'prime') return w.level === 2;
-      if (selectedBatch === 'audition') return w.level === 3;
+      if (selectedBatch === 'obsidian') return w.level === 3;
       if (selectedBatch === 'vanguard') return w.level === 4;
       return true;
     })
@@ -1465,7 +1465,7 @@ export default function App() {
               <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4">
                 <h2 className="text-sm font-bold text-emerald-900">ITI Practical Skill Verification</h2>
                 <p className="text-xs text-emerald-700 mt-0.5">
-                  Assess workers practically to upgrade their batch (Neptune → Prime → Audition → Vanguard).
+                  Assess workers practically to upgrade their batch (Neptune → Prime → obsidian → Vanguard).
                 </p>
               </div>
               <div className="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm space-y-4">
