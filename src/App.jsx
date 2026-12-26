@@ -737,13 +737,14 @@ export default function App() {
             </button>
           </div>
 
-          <div className="relative z-10 text-center space-y-4 my-auto">
-            <div className="w-20 h-20 bg-white rounded-2xl flex items-center justify-center mx-auto shadow-lg overflow-hidden p-1.5">
-              <img src="/logo.webp" alt="NailedIt Logo" className="w-full h-full object-contain" />
-            </div>
+          <div className="relative z-10 text-center space-y-3 my-auto">
+            <img
+              src="/logo.webp"
+              alt="NailedIt Logo"
+              className="w-40 h-40 mx-auto object-contain drop-shadow-lg"
+            />
             <div>
-              <h1 className="text-4xl font-extrabold tracking-tight">NailedIt</h1>
-              <p className="text-xs font-bold tracking-wider uppercase text-amber-300 mt-2 max-w-[290px] mx-auto leading-relaxed">
+              <p className="text-xs font-bold tracking-wider uppercase text-amber-300 mt-1 max-w-[290px] mx-auto leading-relaxed">
                 {lang === 'en'
                   ? 'DIGNITY IN EVERY SKILL, TRUST IN EVERY HOME'
                   : 'हर कौशल में सम्मान, हर घर में विश्वास'}
