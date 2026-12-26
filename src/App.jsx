@@ -3,7 +3,7 @@ import {
   Star, MapPin, Wallet,
   CheckCircle2, Globe, Search, Clock, CalendarDays,
   Award, Users, ClipboardCheck, LayoutDashboard,
-  Briefcase, X, LogOut, BadgeCheck,
+  Briefcase, X, LogOut,
   TrendingUp, AlertTriangle, Bell, ChevronRight,
   Check, Menu, MessageSquare, Send, Image as ImageIcon,
   Mic, Square, Play, Pause, Banknote, Smartphone,
@@ -738,15 +738,15 @@ export default function App() {
           </div>
 
           <div className="relative z-10 text-center space-y-4 my-auto">
-            <div className="w-28 h-28 mx-auto rounded-[28px] overflow-hidden shadow-2xl border border-white/20 bg-[#c9e92f]">
-              <img src="/logo.png.webp" alt="NailedIt" className="w-full h-full object-cover" />
+            <div className="w-20 h-20 bg-white rounded-2xl flex items-center justify-center mx-auto shadow-lg overflow-hidden p-1.5">
+              <img src="/logo.webp" alt="NailedIt Logo" className="w-full h-full object-contain" />
             </div>
             <div>
               <h1 className="text-4xl font-extrabold tracking-tight">NailedIt</h1>
-              <p className="text-sm text-emerald-100/90 mt-2 max-w-[260px] mx-auto leading-relaxed">
+              <p className="text-xs font-bold tracking-wider uppercase text-amber-300 mt-2 max-w-[290px] mx-auto leading-relaxed">
                 {lang === 'en'
-                  ? 'Finding and connecting with ITI-verified skilled professionals around you.'
-                  : 'अपने आसपास ITI-सत्यापित कुशल कामगारों से सीधे जुड़ें।'}
+                  ? 'DIGNITY IN EVERY SKILL, TRUST IN EVERY HOME'
+                  : 'हर कौशल में सम्मान, हर घर में विश्वास'}
               </p>
             </div>
 
@@ -943,11 +943,20 @@ export default function App() {
     <div className="min-h-screen bg-slate-100 flex justify-center sm:py-4">
       <div className="w-full max-w-md bg-white min-h-screen sm:min-h-[760px] sm:rounded-[36px] shadow-2xl flex flex-col relative overflow-hidden">
 
+        {/* Top Tagline Banner (Shown when Customer logs in) */}
+        {authRole === 'customer' && (
+          <div className="w-full bg-emerald-950 text-amber-400 text-center py-2 px-3 text-[10px] font-bold tracking-widest uppercase">
+            DIGNITY IN EVERY SKILL, TRUST IN EVERY HOME
+          </div>
+        )}
+
         {/* Top Header */}
-        <header className="bg-emerald-800 text-white px-4 pt-5 pb-5">
+        <header className="bg-emerald-800 text-white px-4 pt-4 pb-5">
           <div className="flex items-center justify-between mb-3">
-            <div className="flex items-center gap-2">
-              <img src="/logo.png.webp" alt="" className="w-9 h-9 rounded-lg object-cover border border-emerald-400/40 bg-[#c9e92f]" />
+            <div className="flex items-center gap-2.5">
+              <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center overflow-hidden p-0.5 shrink-0">
+                <img src="/logo.webp" alt="NailedIt" className="w-full h-full object-contain" />
+              </div>
               <div>
                 <p className="text-[11px] text-emerald-200 leading-none">{lang === 'en' ? 'Good Afternoon' : 'नमस्कार'}</p>
                 <h1 className="text-sm font-bold tracking-tight mt-0.5">
@@ -1168,7 +1177,6 @@ export default function App() {
               {/* TAB 1: LIVE BOOKINGS & TODAY'S WORK */}
               {workerTab === 'work' && (
                 <div className="space-y-4">
-                  {/* Online Toggle + SOS */}
                   <div className="bg-white border border-slate-100 rounded-2xl p-3.5 shadow-sm flex items-center justify-between">
                     <button
                       onClick={() => {
@@ -1193,7 +1201,6 @@ export default function App() {
                     </button>
                   </div>
 
-                  {/* Live Requests */}
                   <div className="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm space-y-3">
                     <div className="flex items-center justify-between">
                       <h3 className="text-xs font-extrabold text-slate-900 uppercase tracking-wide">Live Requests</h3>
@@ -1241,7 +1248,6 @@ export default function App() {
                     ))}
                   </div>
 
-                  {/* Today's Work Checklist */}
                   <div className="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm space-y-3">
                     <h3 className="text-xs font-extrabold text-slate-900 uppercase tracking-wide">Today's Work Checklist</h3>
                     <div className="space-y-2">
@@ -1275,7 +1281,6 @@ export default function App() {
               {/* TAB 2: ITI CERTIFICATION & UPGRADE */}
               {workerTab === 'iti' && (
                 <div className="space-y-4">
-                  {/* State A: Slot Booking Flow */}
                   <div className="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm space-y-3">
                     <div className="flex items-center justify-between">
                       <h3 className="text-xs font-extrabold text-slate-900">Upgrade via Practical Test</h3>
@@ -1315,7 +1320,6 @@ export default function App() {
                     </div>
                   </div>
 
-                  {/* State B: Digital ITI Scorecard */}
                   <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 space-y-3">
                     <div className="flex items-center justify-between">
                       <h3 className="text-xs font-extrabold text-emerald-900">Digital ITI Scorecard</h3>
