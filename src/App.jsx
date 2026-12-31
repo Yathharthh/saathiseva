@@ -3,7 +3,7 @@ import {
   Star, MapPin, Wallet,
   CheckCircle2, Globe, Search, Clock, CalendarDays,
   Award, Users, ClipboardCheck, LayoutDashboard,
-  Briefcase, X, LogOut,
+  Briefcase, X, LogOut, BadgeCheck,
   TrendingUp, AlertTriangle, Bell, ChevronRight,
   Check, Menu, MessageSquare, Send, Image as ImageIcon,
   Mic, Square, Play, Pause, Banknote, Smartphone,
@@ -236,7 +236,7 @@ const POPULAR_SERVICES = [
 const BATCHES = [
   { id: 'neptune', title: 'Neptune', subtitle: 'Level 1 • Base Rate', level: 1, color: '#16a34a', pillBg: 'bg-green-600 text-white border-green-600' },
   { id: 'prime', title: 'Prime', subtitle: 'Level 2 • +5% Level Bonus', level: 2, color: '#eab308', pillBg: 'bg-yellow-500 text-slate-900 border-yellow-500' },
-  { id: 'obsidian', title: 'Obsidian', subtitle: 'Level 3 • +10% Level Bonus', level: 3, color: '#f97316', pillBg: 'bg-orange-500 text-white border-orange-500' },
+  { id: 'audition', title: 'Audition', subtitle: 'Level 3 • +10% Level Bonus', level: 3, color: '#f97316', pillBg: 'bg-orange-500 text-white border-orange-500' },
   { id: 'vanguard', title: 'Vanguard', subtitle: 'Level 4 • +15% Level Bonus', level: 4, color: '#dc2626', pillBg: 'bg-red-600 text-white border-red-600' }
 ];
 
@@ -282,11 +282,8 @@ export default function App() {
   const [lang, setLang] = useState('en');
   const [workers, setWorkers] = useState(INITIAL_WORKERS);
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedTrade, setSelectedTrade] = useState('All');
+  const [selectedTrade, setSelectedTrade] = useState(null); // null = show category icon grid first
   const [selectedBatch, setSelectedBatch] = useState('All');
-
-  // Customer Tabs: explore | bookings
-  const [customerTab, setCustomerTab] = useState('explore');
 
   // Worker 4-Tab Dashboard State
   const [workerTab, setWorkerTab] = useState('work'); // work | iti | earnings | badges
@@ -314,31 +311,25 @@ export default function App() {
 
   const [totalCommission, setTotalCommission] = useState(24480);
   const [totalBookingValue, setTotalBookingValue] = useState(204000);
-  const [recentBookings, setRecentBookings] = useState(() => {
-    try {
-      const saved = localStorage.getItem('nailedit_bookings');
-      if (saved) return JSON.parse(saved);
-    } catch {}
-    return [
-      {
-        id: 101,
-        workerId: 2,
-        name: "Amit Verma",
-        customerName: "Priya Sharma",
-        area: "Indirapuram, Ghaziabad",
-        trade: "Electrician",
-        rate: 611,
-        fee: 73,
-        workerEarns: 538,
-        date: "Today",
-        slot: "3:30 PM",
-        paymentMethod: "upi",
-        status: "pending",
-        workerRated: false,
-        customerRated: false
-      }
-    ];
-  });
+  const [recentBookings, setRecentBookings] = useState([
+    {
+      id: 101,
+      workerId: 2,
+      name: "Amit Verma",
+      customerName: "Priya Sharma",
+      area: "Indirapuram, Ghaziabad",
+      trade: "Electrician",
+      rate: 611,
+      fee: 73,
+      workerEarns: 538,
+      date: "Today",
+      slot: "3:30 PM",
+      paymentMethod: "upi",
+      status: "pending",
+      workerRated: false,
+      customerRated: false
+    }
+  ]);
   const [toast, setToast] = useState('');
 
   const [customerRating, setCustomerRating] = useState({ score: 4.9, count: 14 });
@@ -353,17 +344,11 @@ export default function App() {
   const [isRecording, setIsRecording] = useState(false);
   const [recordingSeconds, setRecordingSeconds] = useState(0);
   const [playingVoiceId, setPlayingVoiceId] = useState(null);
-  const [messagesByWorker, setMessagesByWorker] = useState(() => {
-    try {
-      const saved = localStorage.getItem('nailedit_messages');
-      if (saved) return JSON.parse(saved);
-    } catch {}
-    return {
-      '2_Priya Sharma': [
-        { id: 1, sender: 'worker', type: 'text', text: 'Namaste! Please share a photo of the switchboard if possible.', time: '10:15 AM' },
-        { id: 2, sender: 'customer', type: 'text', text: 'Sure, sending a photo and voice note in a moment.', time: '10:16 AM' }
-      ]
-    };
+  const [messagesByWorker, setMessagesByWorker] = useState({
+    '2_Priya Sharma': [
+      { id: 1, sender: 'worker', type: 'text', text: 'Namaste! Please share a photo of the switchboard if possible.', time: '10:15 AM' },
+      { id: 2, sender: 'customer', type: 'text', text: 'Sure, sending a photo and voice note in a moment.', time: '10:16 AM' }
+    ]
   });
 
   const [translateTargetLang, setTranslateTargetLang] = useState('hi');
@@ -406,14 +391,6 @@ export default function App() {
     };
   }, []);
 
-  useEffect(() => {
-    try { localStorage.setItem('nailedit_bookings', JSON.stringify(recentBookings)); } catch {}
-  }, [recentBookings]);
-
-  useEffect(() => {
-    try { localStorage.setItem('nailedit_messages', JSON.stringify(messagesByWorker)); } catch {}
-  }, [messagesByWorker]);
-
   const showToast = (msg) => {
     setToast(msg);
     setTimeout(() => setToast(''), 3000);
@@ -430,7 +407,8 @@ export default function App() {
     setSelectedWorker(null);
     setConfirmedBooking(null);
     setRatingTarget(null);
-    setCustomerTab('explore');
+    setSelectedTrade(null);
+    setSearchQuery('');
     setIsLoggedIn(false);
     setAuthRole(null);
     setAuthScreen(targetScreen);
@@ -634,7 +612,7 @@ export default function App() {
       workerRated: false,
       customerRated: false
     };
-    setRecentBookings((prev) => [bookingRecord, ...prev.slice(0, 9)]);
+    setRecentBookings((prev) => [bookingRecord, ...prev.slice(0, 4)]);
     setSelectedWorker(null);
     setConfirmedBooking(bookingRecord);
   };
@@ -705,7 +683,7 @@ export default function App() {
     if (level === 3) {
       return (
         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-50 text-orange-800 border border-orange-300">
-          <HardHatIcon color="#f97316" className="w-4 h-3.5" /> Obsidian
+          <HardHatIcon color="#f97316" className="w-4 h-3.5" /> Audition
         </span>
       );
     }
@@ -723,12 +701,14 @@ export default function App() {
     );
   };
 
+  const showCategoryGrid = selectedTrade === null && searchQuery.trim() === '';
+
   const filteredWorkers = workers
-    .filter((w) => selectedTrade === 'All' || w.trade === selectedTrade)
+    .filter((w) => !selectedTrade || selectedTrade === 'All' || w.trade === selectedTrade)
     .filter((w) => {
       if (selectedBatch === 'neptune') return w.level === 1;
       if (selectedBatch === 'prime') return w.level === 2;
-      if (selectedBatch === 'obsidian') return w.level === 3;
+      if (selectedBatch === 'audition') return w.level === 3;
       if (selectedBatch === 'vanguard') return w.level === 4;
       return true;
     })
@@ -761,17 +741,16 @@ export default function App() {
             </button>
           </div>
 
-          <div className="relative z-10 text-center space-y-3 my-auto">
-            <img
-              src="/logo.webp"
-              alt="NailedIt Logo"
-              className="w-40 h-40 mx-auto object-contain rounded-3xl drop-shadow-lg"
-            />
+          <div className="relative z-10 text-center space-y-4 my-auto">
+            <div className="w-16 h-16 bg-white/15 border border-white/25 rounded-2xl flex items-center justify-center mx-auto backdrop-blur-sm shadow-lg">
+              <BadgeCheck className="w-9 h-9 text-emerald-200" />
+            </div>
             <div>
-              <p className="text-xs font-bold tracking-wider uppercase text-amber-300 mt-1 max-w-[290px] mx-auto leading-relaxed">
+              <h1 className="text-4xl font-extrabold tracking-tight">SaathiSeva</h1>
+              <p className="text-sm text-emerald-100/90 mt-2 max-w-[260px] mx-auto leading-relaxed">
                 {lang === 'en'
-                  ? 'DIGNITY IN EVERY SKILL, TRUST IN EVERY HOME'
-                  : 'हर कौशल में सम्मान, हर घर में विश्वास'}
+                  ? 'Finding and connecting with ITI-verified skilled professionals around you.'
+                  : 'अपने आसपास ITI-सत्यापित कुशल कामगारों से सीधे जुड़ें।'}
               </p>
             </div>
 
@@ -780,7 +759,7 @@ export default function App() {
                 onClick={() => setAuthScreen('login')}
                 className="w-full bg-white text-emerald-800 hover:bg-emerald-50 font-bold py-3.5 rounded-xl text-sm shadow-lg transition active:scale-95"
               >
-                Sign up for NailedIt
+                Sign up for SaathiSeva
               </button>
               <button
                 onClick={() => setAuthScreen('login')}
@@ -792,6 +771,7 @@ export default function App() {
                 onClick={() => {
                   setAuthRole('customer');
                   setRole('customer');
+                  setSelectedTrade(null);
                   setIsLoggedIn(true);
                 }}
                 className="w-full text-xs font-semibold text-emerald-100 underline underline-offset-4 pt-1 hover:text-white"
@@ -849,6 +829,7 @@ export default function App() {
                 e.preventDefault();
                 setAuthRole(selectedLoginRole);
                 setRole(selectedLoginRole);
+                setSelectedTrade(null);
                 setIsLoggedIn(true);
                 showToast(`Signed in as ${selectedLoginRole}`);
               }}
@@ -954,7 +935,13 @@ export default function App() {
             >
               ★ Rate {confirmedBooking.name}
             </button>
-            <button onClick={() => setConfirmedBooking(null)} className="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3.5 rounded-xl text-sm shadow-md transition">
+            <button
+              onClick={() => {
+                setConfirmedBooking(null);
+                setSelectedTrade(null);
+              }}
+              className="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3.5 rounded-xl text-sm shadow-md transition"
+            >
               Back to Explore
             </button>
           </div>
@@ -968,24 +955,17 @@ export default function App() {
     <div className="min-h-screen bg-slate-100 flex justify-center sm:py-4">
       <div className="w-full max-w-md bg-white min-h-screen sm:min-h-[760px] sm:rounded-[36px] shadow-2xl flex flex-col relative overflow-hidden">
 
-        {/* Top Tagline Banner (Shown when Customer logs in) */}
-        {authRole === 'customer' && (
-          <div className="w-full bg-emerald-950 text-amber-400 text-center py-2 px-3 text-[10px] font-bold tracking-widest uppercase">
-            DIGNITY IN EVERY SKILL, TRUST IN EVERY HOME
-          </div>
-        )}
-
         {/* Top Header */}
-        <header className="bg-emerald-800 text-white px-4 pt-4 pb-5">
+        <header className="bg-emerald-800 text-white px-4 pt-5 pb-5">
           <div className="flex items-center justify-between mb-3">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center overflow-hidden p-0.5 shrink-0">
-                <img src="/logo.webp" alt="NailedIt" className="w-full h-full object-contain" />
+            <div className="flex items-center gap-2">
+              <div className="w-7 h-7 rounded-full bg-emerald-600 flex items-center justify-center">
+                <BadgeCheck className="w-4 h-4 text-emerald-100" />
               </div>
               <div>
                 <p className="text-[11px] text-emerald-200 leading-none">{lang === 'en' ? 'Good Afternoon' : 'नमस्कार'}</p>
                 <h1 className="text-sm font-bold tracking-tight mt-0.5">
-                  NailedIt • <span className="capitalize text-emerald-200">{authRole}</span>
+                  SaathiSeva • <span className="capitalize text-emerald-200">{authRole}</span>
                 </h1>
               </div>
             </div>
@@ -1002,7 +982,7 @@ export default function App() {
             </div>
           </div>
 
-          {authRole === 'customer' && customerTab === 'explore' && (
+          {authRole === 'customer' && (
             <div className="space-y-2.5">
               <div className="relative">
                 <Search className="w-4 h-4 text-emerald-700 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -1037,237 +1017,181 @@ export default function App() {
         <main className="p-4 pb-24 flex-1 overflow-y-auto space-y-5 bg-slate-50/60">
 
           {/* CUSTOMER / EXPLORE */}
-          {authRole === 'customer' && customerTab === 'explore' && (
-            <>
-              <section className="space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <h2 className="text-sm font-extrabold text-slate-900">Popular Services</h2>
-                  <button onClick={() => setSelectedTrade('All')} className="text-[11px] font-semibold text-emerald-700">View all ›</button>
+          {authRole === 'customer' && (
+            showCategoryGrid ? (
+              /* ── VIEW 1: Clean Category Icon Grid (Front Page) ── */
+              <section className="space-y-4">
+                <div>
+                  <h2 className="text-base font-extrabold text-slate-900">
+                    {lang === 'en' ? 'Choose a service category' : 'सेवा श्रेणी चुनें'}
+                  </h2>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    {lang === 'en'
+                      ? 'Tap an icon to view ITI-verified professionals'
+                      : 'ITI-सत्यापित कामगार देखने के लिए आइकन पर टैप करें'}
+                  </p>
                 </div>
-                <div className="flex gap-3 overflow-x-auto pb-1">
-                  {POPULAR_SERVICES.map((svc) => (
-                    <button
-                      key={svc.title}
-                      onClick={() => setSelectedTrade(svc.trade)}
-                      className="min-w-[145px] bg-white border border-slate-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition text-left shrink-0"
-                    >
-                      <div className="h-20 bg-gradient-to-br from-emerald-700 to-green-600 flex items-center justify-center text-3xl relative">
-                        <span>{svc.emoji}</span>
-                        <span className="absolute top-2 right-2 bg-emerald-950/70 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">From {svc.price}</span>
-                      </div>
-                      <div className="p-2.5">
-                        <p className="text-xs font-bold text-slate-800 truncate">{svc.title}</p>
-                        <p className="text-[10px] text-emerald-700 font-semibold mt-0.5">Cash / UPI after work</p>
-                      </div>
-                    </button>
-                  ))}
-                </div>
-              </section>
 
-              <section className="space-y-2.5">
-                <h2 className="text-sm font-extrabold text-slate-900">Browse all categories</h2>
-                <div className="flex gap-3 overflow-x-auto pb-1">
-                  {TRADES.map((trade) => {
-                    const active = selectedTrade === trade;
+                <div className="grid grid-cols-2 gap-3">
+                  {TRADES.filter((t) => t !== 'All').map((trade) => {
+                    const count = workers.filter((w) => w.trade === trade).length;
                     return (
-                      <button key={trade} onClick={() => setSelectedTrade(trade)} className="flex flex-col items-center gap-1.5 shrink-0">
-                        <div className={`w-12 h-12 rounded-full flex items-center justify-center text-lg border transition ${active ? 'bg-emerald-700 text-white border-emerald-700 shadow-md' : 'bg-emerald-50 text-emerald-800 border-emerald-100'}`}>
-                          {trade === 'All' ? '✨' : CATEGORY_META[trade]?.emoji}
+                      <button
+                        key={trade}
+                        onClick={() => {
+                          setSelectedTrade(trade);
+                          setSelectedBatch('All');
+                        }}
+                        className="bg-white border border-slate-100 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-emerald-200 transition active:scale-95 flex flex-col items-center text-center gap-2"
+                      >
+                        <div className="w-14 h-14 rounded-full bg-emerald-50 border border-emerald-100 flex items-center justify-center text-3xl">
+                          {CATEGORY_META[trade]?.emoji}
                         </div>
-                        <span className={`text-[10px] font-semibold ${active ? 'text-emerald-800' : 'text-slate-600'}`}>
-                          {trade === 'All' ? 'All' : CATEGORY_META[trade]?.label}
-                        </span>
+                        <div>
+                          <p className="text-sm font-extrabold text-slate-900">{CATEGORY_META[trade]?.label}</p>
+                          <p className="text-[11px] font-semibold text-emerald-700 mt-0.5">
+                            {count} {count === 1 ? 'worker' : 'workers'}
+                          </p>
+                        </div>
                       </button>
                     );
                   })}
                 </div>
               </section>
-
-              <div className="flex gap-2 overflow-x-auto pb-1">
-                <button
-                  onClick={() => setSelectedBatch('All')}
-                  className={`px-3 py-1.5 rounded-full text-[11px] font-bold border shrink-0 transition ${selectedBatch === 'All' ? 'bg-emerald-800 text-white border-emerald-800 shadow-sm' : 'bg-white text-slate-600 border-slate-200'}`}
-                >
-                  All Levels
-                </button>
-                {BATCHES.map((batch) => {
-                  const active = selectedBatch === batch.id;
-                  return (
-                    <button
-                      key={batch.id}
-                      onClick={() => setSelectedBatch(batch.id)}
-                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold border shrink-0 transition ${active ? `${batch.pillBg} shadow-sm` : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300'}`}
-                    >
-                      <HardHatIcon color={active ? '#ffffff' : batch.color} className="w-4 h-3.5" />
-                      {batch.title}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {filteredWorkers.length === 0 ? (
-                <div className="bg-white border border-slate-200 rounded-2xl p-6 text-center space-y-2.5 shadow-sm">
-                  <p className="text-2xl">🔍</p>
-                  <h3 className="text-sm font-extrabold text-slate-900">No workers found</h3>
-                  <p className="text-xs text-slate-500">
-                    Try changing your search or clearing the trade/level filters.
-                  </p>
+            ) : (
+              /* ── VIEW 2: Workers for the Selected Category (or Search) ── */
+              <>
+                <div className="flex items-center justify-between gap-2">
                   <button
                     onClick={() => {
+                      setSelectedTrade(null);
                       setSearchQuery('');
-                      setSelectedTrade('All');
                       setSelectedBatch('All');
                     }}
-                    className="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-sm transition"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-bold text-emerald-800 hover:bg-emerald-50 shadow-sm transition active:scale-95"
                   >
-                    Clear All Filters
+                    ← Back
                   </button>
+                  <div className="flex items-center gap-1.5">
+                    {selectedTrade && selectedTrade !== 'All' && (
+                      <span className="text-base">{CATEGORY_META[selectedTrade]?.emoji}</span>
+                    )}
+                    <h2 className="text-sm font-extrabold text-slate-900">
+                      {selectedTrade && selectedTrade !== 'All'
+                        ? CATEGORY_META[selectedTrade]?.label
+                        : 'Search Results'}
+                    </h2>
+                  </div>
+                  <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-100 px-2.5 py-1 rounded-full">
+                    {filteredWorkers.length}
+                  </span>
                 </div>
-              ) : (
-                <div className="space-y-5">
-                  {BATCHES.map((batch) => {
-                    const list = filteredWorkers.filter((w) => w.level === batch.level);
-                    if (list.length === 0) return null;
-                    return (
-                      <section key={batch.id} className="space-y-2.5">
-                        <div className="flex items-center justify-between border-b border-slate-200 pb-1.5">
-                          <div className="flex items-center gap-2">
-                            <HardHatIcon color={batch.color} className="w-6 h-5" />
-                            <div>
-                              <h3 className="text-sm font-extrabold text-slate-900">{batch.title}</h3>
-                              <p className="text-[10px] text-slate-500">{batch.subtitle}</p>
-                            </div>
-                          </div>
-                          <span className="text-[10px] font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-full">
-                            {list.length} worker{list.length > 1 ? 's' : ''}
-                          </span>
-                        </div>
 
-                        <div className="space-y-2.5">
-                          {list.map((worker) => {
-                            const pricing = calculatePrice(worker);
-                            return (
-                              <div key={worker.id} className="bg-white border border-slate-100 rounded-2xl p-3.5 shadow-sm hover:shadow-md transition space-y-2.5">
-                                <div className="flex items-start gap-3">
-                                  <div className={`w-11 h-11 rounded-full flex items-center justify-center font-bold text-xs text-white shrink-0 ${worker.isTeam ? 'bg-emerald-900' : 'bg-emerald-700'}`}>
-                                    {worker.initials}
-                                  </div>
-                                  <div className="flex-1 min-w-0">
-                                    <div className="flex justify-between items-start gap-2">
-                                      <div>
-                                        <h4 className="font-bold text-slate-900 text-sm truncate">{worker.name}</h4>
-                                        <p className="text-[11px] text-slate-500 flex items-center gap-1 mt-0.5">
-                                          <MapPin className="w-3 h-3 text-emerald-600" /> {worker.area}
-                                        </p>
-                                        <p className="text-[10px] text-slate-400 flex items-center gap-1 mt-0.5">
-                                          <span>{worker.trade}</span>
-                                          <span>•</span>
-                                          <span>{worker.distance} away (+₹{pricing.distanceCharge})</span>
-                                          <span>•</span>
-                                          <Star className="w-3 h-3 text-emerald-600 fill-emerald-600" /> {worker.rating}
-                                        </p>
-                                        {worker.isTeam && worker.members && (
-                                          <p className="text-[10px] text-emerald-700 font-semibold mt-0.5">
-                                            Team of {worker.teamSize}: {worker.members.join(' + ')}
+                <div className="flex gap-2 overflow-x-auto pb-1">
+                  <button
+                    onClick={() => setSelectedBatch('All')}
+                    className={`px-3 py-1.5 rounded-full text-[11px] font-bold border shrink-0 transition ${selectedBatch === 'All' ? 'bg-emerald-800 text-white border-emerald-800 shadow-sm' : 'bg-white text-slate-600 border-slate-200'}`}
+                  >
+                    All Levels
+                  </button>
+                  {BATCHES.map((batch) => {
+                    const active = selectedBatch === batch.id;
+                    return (
+                      <button
+                        key={batch.id}
+                        onClick={() => setSelectedBatch(batch.id)}
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold border shrink-0 transition ${active ? `${batch.pillBg} shadow-sm` : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300'}`}
+                      >
+                        <HardHatIcon color={active ? '#ffffff' : batch.color} className="w-4 h-3.5" />
+                        {batch.title}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {filteredWorkers.length === 0 ? (
+                  <div className="bg-white border border-slate-100 rounded-2xl p-6 text-center text-xs text-slate-500">
+                    No professionals found matching your filter.
+                  </div>
+                ) : (
+                  <div className="space-y-5">
+                    {BATCHES.map((batch) => {
+                      const list = filteredWorkers.filter((w) => w.level === batch.level);
+                      if (list.length === 0) return null;
+                      return (
+                        <section key={batch.id} className="space-y-2.5">
+                          <div className="flex items-center justify-between border-b border-slate-200 pb-1.5">
+                            <div className="flex items-center gap-2">
+                              <HardHatIcon color={batch.color} className="w-6 h-5" />
+                              <div>
+                                <h3 className="text-sm font-extrabold text-slate-900">{batch.title}</h3>
+                                <p className="text-[10px] text-slate-500">{batch.subtitle}</p>
+                              </div>
+                            </div>
+                            <span className="text-[10px] font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-full">
+                              {list.length} worker{list.length > 1 ? 's' : ''}
+                            </span>
+                          </div>
+
+                          <div className="space-y-2.5">
+                            {list.map((worker) => {
+                              const pricing = calculatePrice(worker);
+                              return (
+                                <div key={worker.id} className="bg-white border border-slate-100 rounded-2xl p-3.5 shadow-sm hover:shadow-md transition space-y-2.5">
+                                  <div className="flex items-start gap-3">
+                                    <div className={`w-11 h-11 rounded-full flex items-center justify-center font-bold text-xs text-white shrink-0 ${worker.isTeam ? 'bg-emerald-900' : 'bg-emerald-700'}`}>
+                                      {worker.initials}
+                                    </div>
+                                    <div className="flex-1 min-w-0">
+                                      <div className="flex justify-between items-start gap-2">
+                                        <div>
+                                          <h4 className="font-bold text-slate-900 text-sm truncate">{worker.name}</h4>
+                                          <p className="text-[11px] text-slate-500 flex items-center gap-1 mt-0.5">
+                                            <MapPin className="w-3 h-3 text-emerald-600" /> {worker.area}
                                           </p>
-                                        )}
-                                      </div>
-                                      <div className="text-right shrink-0">
-                                        <span className="bg-emerald-700 text-white text-[10px] font-bold px-2.5 py-1 rounded-full inline-block">₹{pricing.total}</span>
-                                        <p className="text-[9px] text-slate-400 mt-0.5">incl. distance</p>
+                                          <p className="text-[10px] text-slate-400 flex items-center gap-1 mt-0.5">
+                                            <span>{worker.trade}</span>
+                                            <span>•</span>
+                                            <span>{worker.distance} away (+₹{pricing.distanceCharge})</span>
+                                            <span>•</span>
+                                            <Star className="w-3 h-3 text-emerald-600 fill-emerald-600" /> {worker.rating}
+                                          </p>
+                                          {worker.isTeam && worker.members && (
+                                            <p className="text-[10px] text-emerald-700 font-semibold mt-0.5">
+                                              Team of {worker.teamSize}: {worker.members.join(' + ')}
+                                            </p>
+                                          )}
+                                        </div>
+                                        <div className="text-right shrink-0">
+                                          <span className="bg-emerald-700 text-white text-[10px] font-bold px-2.5 py-1 rounded-full inline-block">₹{pricing.total}</span>
+                                          <p className="text-[9px] text-slate-400 mt-0.5">incl. distance</p>
+                                        </div>
                                       </div>
                                     </div>
                                   </div>
-                                </div>
-                                <div className="flex items-center justify-between pt-2 border-t border-slate-100">
-                                  <div className="flex flex-wrap items-center gap-1.5">{renderBadge(worker.level)}</div>
-                                  <div className="flex items-center gap-2.5">
-                                    <button onClick={() => openChat(worker, 'Household Customer')} className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg hover:bg-emerald-100 transition">
-                                      <MessageSquare className="w-3.5 h-3.5" /> Chat
-                                    </button>
-                                    <button onClick={() => setProfileWorker(worker)} className="text-xs font-semibold text-slate-600 hover:text-emerald-700">Profile</button>
-                                    <button onClick={() => openBookingModal(worker)} className="text-xs font-bold text-emerald-700 hover:text-emerald-900 inline-flex items-center gap-0.5">
-                                      Book <ChevronRight className="w-3.5 h-3.5" />
-                                    </button>
+                                  <div className="flex items-center justify-between pt-2 border-t border-slate-100">
+                                    <div className="flex flex-wrap items-center gap-1.5">{renderBadge(worker.level)}</div>
+                                    <div className="flex items-center gap-2.5">
+                                      <button onClick={() => openChat(worker, 'Household Customer')} className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg hover:bg-emerald-100 transition">
+                                        <MessageSquare className="w-3.5 h-3.5" /> Chat
+                                      </button>
+                                      <button onClick={() => setProfileWorker(worker)} className="text-xs font-semibold text-slate-600 hover:text-emerald-700">Profile</button>
+                                      <button onClick={() => openBookingModal(worker)} className="text-xs font-bold text-emerald-700 hover:text-emerald-900 inline-flex items-center gap-0.5">
+                                        Book <ChevronRight className="w-3.5 h-3.5" />
+                                      </button>
+                                    </div>
                                   </div>
                                 </div>
-                              </div>
-                            );
-                          })}
-                        </div>
-                      </section>
-                    );
-                  })}
-                </div>
-              )}
-            </>
-          )}
-
-          {/* CUSTOMER MY BOOKINGS */}
-          {authRole === 'customer' && customerTab === 'bookings' && (
-            <div className="space-y-3">
-              <h2 className="text-sm font-extrabold text-slate-900">My Bookings</h2>
-              {recentBookings.length === 0 ? (
-                <div className="bg-white border border-slate-200 rounded-2xl p-6 text-center space-y-2">
-                  <p className="text-xs text-slate-500">No bookings yet.</p>
-                  <button
-                    onClick={() => setCustomerTab('explore')}
-                    className="px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold"
-                  >
-                    Explore Services
-                  </button>
-                </div>
-              ) : (
-                recentBookings.map((b) => (
-                  <div key={b.id} className="bg-white border border-slate-100 rounded-2xl p-3.5 shadow-sm space-y-2.5 text-xs">
-                    <div className="flex justify-between items-start gap-2">
-                      <div>
-                        <p className="font-bold text-slate-900">{b.name} ({b.trade})</p>
-                        <p className="text-[11px] text-slate-500">{b.date} • {b.slot}</p>
-                        <p className="text-[11px] font-bold text-emerald-700 mt-0.5">
-                          ₹{b.rate} • {b.paymentMethod === 'cash' ? 'Cash after work' : 'UPI after work'}
-                        </p>
-                      </div>
-                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full capitalize ${
-                        b.status === 'accepted'
-                          ? 'bg-emerald-100 text-emerald-800'
-                          : b.status === 'rejected'
-                          ? 'bg-red-100 text-red-700'
-                          : 'bg-amber-100 text-amber-800'
-                      }`}>
-                        {b.status}
-                      </span>
-                    </div>
-                    <div className="flex gap-2 pt-1 border-t border-slate-100">
-                      <button
-                        onClick={() => {
-                          const w = workers.find((x) => x.id === b.workerId);
-                          if (w) openChat(w, b.customerName || 'Household Customer');
-                        }}
-                        className="flex-1 py-2 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold text-[11px] flex items-center justify-center gap-1"
-                      >
-                        <MessageSquare className="w-3.5 h-3.5" /> Chat
-                      </button>
-                      {!b.workerRated && (
-                        <button
-                          onClick={() =>
-                            setRatingTarget({
-                              bookingId: b.id,
-                              workerId: b.workerId,
-                              type: 'customerToWorker',
-                              name: b.name
-                            })
-                          }
-                          className="flex-1 py-2 rounded-lg bg-white border border-slate-200 text-slate-700 font-bold text-[11px]"
-                        >
-                          ★ Rate Worker
-                        </button>
-                      )}
-                    </div>
+                              );
+                            })}
+                          </div>
+                        </section>
+                      );
+                    })}
                   </div>
-                ))
-              )}
-            </div>
+                )}
+              </>
+            )
           )}
 
           {/* WORKER DASHBOARD WITH 4-TAB BLUEPRINT */}
@@ -1289,6 +1213,7 @@ export default function App() {
               {/* TAB 1: LIVE BOOKINGS & TODAY'S WORK */}
               {workerTab === 'work' && (
                 <div className="space-y-4">
+                  {/* Online Toggle + SOS */}
                   <div className="bg-white border border-slate-100 rounded-2xl p-3.5 shadow-sm flex items-center justify-between">
                     <button
                       onClick={() => {
@@ -1313,6 +1238,7 @@ export default function App() {
                     </button>
                   </div>
 
+                  {/* Live Requests */}
                   <div className="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm space-y-3">
                     <div className="flex items-center justify-between">
                       <h3 className="text-xs font-extrabold text-slate-900 uppercase tracking-wide">Live Requests</h3>
@@ -1360,6 +1286,7 @@ export default function App() {
                     ))}
                   </div>
 
+                  {/* Today's Work Checklist */}
                   <div className="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm space-y-3">
                     <h3 className="text-xs font-extrabold text-slate-900 uppercase tracking-wide">Today's Work Checklist</h3>
                     <div className="space-y-2">
@@ -1393,6 +1320,7 @@ export default function App() {
               {/* TAB 2: ITI CERTIFICATION & UPGRADE */}
               {workerTab === 'iti' && (
                 <div className="space-y-4">
+                  {/* State A: Slot Booking Flow */}
                   <div className="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm space-y-3">
                     <div className="flex items-center justify-between">
                       <h3 className="text-xs font-extrabold text-slate-900">Upgrade via Practical Test</h3>
@@ -1432,6 +1360,7 @@ export default function App() {
                     </div>
                   </div>
 
+                  {/* State B: Digital ITI Scorecard */}
                   <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 space-y-3">
                     <div className="flex items-center justify-between">
                       <h3 className="text-xs font-extrabold text-emerald-900">Digital ITI Scorecard</h3>
@@ -1572,7 +1501,7 @@ export default function App() {
               <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4">
                 <h2 className="text-sm font-bold text-emerald-900">ITI Practical Skill Verification</h2>
                 <p className="text-xs text-emerald-700 mt-0.5">
-                  Assess workers practically to upgrade their batch (Neptune → Prime → Obsidian → Vanguard).
+                  Assess workers practically to upgrade their batch (Neptune → Prime → Audition → Vanguard).
                 </p>
               </div>
               <div className="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm space-y-4">
@@ -1611,7 +1540,7 @@ export default function App() {
             <div className="space-y-4">
               <div className="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm">
                 <h2 className="text-base font-extrabold text-slate-900">Hello, Admin</h2>
-                <p className="text-xs text-slate-500 mt-0.5">NailedIt Platform Overview</p>
+                <p className="text-xs text-slate-500 mt-0.5">SaathiSeva Platform Overview</p>
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div className="bg-emerald-800 text-white rounded-2xl p-4 shadow-sm">
@@ -1660,27 +1589,18 @@ export default function App() {
           {authRole === 'customer' && (
             <>
               <button
-                onClick={() => setCustomerTab('explore')}
-                className={`flex flex-col items-center justify-center py-1.5 px-4 rounded-xl transition ${
-                  customerTab === 'explore' ? 'text-emerald-700 bg-emerald-50' : 'text-slate-400'
-                }`}
+                onClick={() => {
+                  setRole('customer');
+                  setSelectedTrade(null);
+                  setSearchQuery('');
+                  setSelectedBatch('All');
+                }}
+                className="flex flex-col items-center justify-center py-1.5 px-4 rounded-xl text-emerald-700"
               >
                 <Search className="w-5 h-5" />
                 <span className="text-[10px] font-bold mt-0.5">Explore</span>
               </button>
-              <button
-                onClick={() => setCustomerTab('bookings')}
-                className={`flex flex-col items-center justify-center py-1.5 px-4 rounded-xl transition ${
-                  customerTab === 'bookings' ? 'text-emerald-700 bg-emerald-50' : 'text-slate-400'
-                }`}
-              >
-                <CalendarDays className="w-5 h-5" />
-                <span className="text-[10px] font-bold mt-0.5">Bookings</span>
-              </button>
-              <button
-                onClick={() => handleLogout('splash')}
-                className="flex flex-col items-center justify-center py-1.5 px-4 rounded-xl text-slate-400 hover:text-red-600 transition"
-              >
+              <button onClick={() => handleLogout('splash')} className="flex flex-col items-center justify-center py-1.5 px-4 rounded-xl text-slate-400 hover:text-red-600 transition">
                 <LogOut className="w-5 h-5" />
                 <span className="text-[10px] font-bold mt-0.5">Log Out</span>
               </button>
