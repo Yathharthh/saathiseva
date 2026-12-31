@@ -7,8 +7,7 @@ import {
   TrendingUp, AlertTriangle, Bell, ChevronRight,
   Check, Menu, MessageSquare, Send, Image as ImageIcon,
   Mic, Square, Play, Pause, Banknote, Smartphone,
-  Download, Share2, ShieldCheck,
-  Hammer, Zap, Wrench, ChefHat, Sparkles, HeartHandshake, Snowflake
+  Download, Share2, ShieldCheck
 } from 'lucide-react';
 
 const HardHatIcon = ({ color = '#16a34a', className = 'w-4 h-4' }) => (
@@ -218,13 +217,13 @@ const TRADES = [
 ];
 
 const CATEGORY_META = {
-  Carpenter: { icon: Hammer, label: "Carpentry" },
-  Electrician: { icon: Zap, label: "Electrical" },
-  Plumber: { icon: Wrench, label: "Plumbing" },
-  Cook: { icon: ChefHat, label: "Cooking" },
-  Cleaner: { icon: Sparkles, label: "Cleaning" },
-  Caregiver: { icon: HeartHandshake, label: "Caregiving" },
-  "AC & Appliance": { icon: Snowflake, label: "AC Repair" }
+  Carpenter: { emoji: "🪚", label: "Carpentry" },
+  Electrician: { emoji: "⚡", label: "Electrical" },
+  Plumber: { emoji: "🔧", label: "Plumbing" },
+  Cook: { emoji: "🍳", label: "Cooking" },
+  Cleaner: { emoji: "🧹", label: "Cleaning" },
+  Caregiver: { emoji: "👵", label: "Caregiving" },
+  "AC & Appliance": { emoji: "❄️", label: "AC Repair" }
 };
 
 const BATCHES = [
@@ -273,6 +272,7 @@ export default function App() {
   const [selectedLoginRole, setSelectedLoginRole] = useState('customer');
 
   const [role, setRole] = useState('customer');
+  const [customerTab, setCustomerTab] = useState('explore'); // explore | bookings
   const [lang, setLang] = useState('en');
   const [workers, setWorkers] = useState(INITIAL_WORKERS);
   const [searchQuery, setSearchQuery] = useState('');
@@ -317,11 +317,29 @@ export default function App() {
       fee: 73,
       workerEarns: 538,
       date: "Today",
+      dateId: UPCOMING_DATES[0].id,
       slot: "3:30 PM",
       paymentMethod: "upi",
       status: "pending",
       workerRated: false,
       customerRated: false
+    },
+    {
+      id: 100,
+      workerId: 3,
+      name: "Suresh Pal",
+      customerName: "Household Customer",
+      area: "Kaushambi, Ghaziabad",
+      trade: "Plumber",
+      rate: 515,
+      fee: 62,
+      workerEarns: 453,
+      date: "Last Week",
+      slot: "11:00 AM",
+      paymentMethod: "cash",
+      status: "completed",
+      workerRated: true,
+      customerRated: true
     }
   ]);
   const [toast, setToast] = useState('');
@@ -402,6 +420,7 @@ export default function App() {
     setConfirmedBooking(null);
     setRatingTarget(null);
     setSelectedTrade(null);
+    setCustomerTab('explore');
     setSearchQuery('');
     setIsLoggedIn(false);
     setAuthRole(null);
@@ -413,6 +432,20 @@ export default function App() {
       prev.map((b) => (b.id === bookingId ? { ...b, status: decision } : b))
     );
     showToast(decision === 'accepted' ? 'Booking accepted! Customer notified.' : 'Booking rejected.');
+  };
+
+  const handleCancelBooking = (booking) => {
+    setRecentBookings((prev) =>
+      prev.map((b) => (b.id === booking.id ? { ...b, status: 'cancelled' } : b))
+    );
+    if (booking.dateId && booking.slot) {
+      setBookedSlots((prev) => {
+        const copy = { ...prev };
+        delete copy[`${booking.workerId}_${booking.dateId}_${booking.slot}`];
+        return copy;
+      });
+    }
+    showToast(`Booking with ${booking.name} has been cancelled.`);
   };
 
   const toggleTodayTask = (task) => {
@@ -598,6 +631,7 @@ export default function App() {
       fee,
       workerEarns,
       date: dateDisplay,
+      dateId: selectedDate,
       slot: selectedSlot,
       paymentMethod,
       isTeam: worker.isTeam,
@@ -606,7 +640,7 @@ export default function App() {
       workerRated: false,
       customerRated: false
     };
-    setRecentBookings((prev) => [bookingRecord, ...prev.slice(0, 4)]);
+    setRecentBookings((prev) => [bookingRecord, ...prev]);
     setSelectedWorker(null);
     setConfirmedBooking(bookingRecord);
   };
@@ -759,6 +793,7 @@ export default function App() {
                 onClick={() => {
                   setAuthRole('customer');
                   setRole('customer');
+                  setCustomerTab('explore');
                   setSelectedTrade(null);
                   setIsLoggedIn(true);
                 }}
@@ -817,6 +852,7 @@ export default function App() {
                 e.preventDefault();
                 setAuthRole(selectedLoginRole);
                 setRole(selectedLoginRole);
+                setCustomerTab('explore');
                 setSelectedTrade(null);
                 setIsLoggedIn(true);
                 showToast(`Signed in as ${selectedLoginRole}`);
@@ -926,6 +962,16 @@ export default function App() {
             <button
               onClick={() => {
                 setConfirmedBooking(null);
+                setCustomerTab('bookings');
+              }}
+              className="w-full bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold py-3 rounded-xl text-xs hover:bg-emerald-100 transition"
+            >
+              View My Bookings
+            </button>
+            <button
+              onClick={() => {
+                setConfirmedBooking(null);
+                setCustomerTab('explore');
                 setSelectedTrade(null);
               }}
               className="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3.5 rounded-xl text-sm shadow-md transition"
@@ -974,7 +1020,7 @@ export default function App() {
             </div>
           </div>
 
-          {authRole === 'customer' && (
+          {authRole === 'customer' && customerTab === 'explore' && (
             <div className="space-y-2.5">
               <div className="relative">
                 <Search className="w-4 h-4 text-emerald-700 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -1009,7 +1055,7 @@ export default function App() {
         <main className="p-4 pb-24 flex-1 overflow-y-auto space-y-5 bg-slate-50/60">
 
           {/* CUSTOMER / EXPLORE */}
-          {authRole === 'customer' && (
+          {authRole === 'customer' && customerTab === 'explore' && (
             showCategoryGrid ? (
               /* ── VIEW 1: Clean Category Icon Grid (Front Page) ── */
               <section className="space-y-4">
@@ -1027,7 +1073,6 @@ export default function App() {
                 <div className="grid grid-cols-2 gap-3">
                   {TRADES.filter((t) => t !== 'All').map((trade) => {
                     const count = workers.filter((w) => w.trade === trade).length;
-                    const Icon = CATEGORY_META[trade]?.icon;
                     return (
                       <button
                         key={trade}
@@ -1037,8 +1082,8 @@ export default function App() {
                         }}
                         className="bg-white border border-slate-100 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-emerald-200 transition active:scale-95 flex flex-col items-center text-center gap-2"
                       >
-                        <div className="w-14 h-14 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700">
-                          {Icon && <Icon className="w-7 h-7 stroke-[2]" />}
+                        <div className="w-14 h-14 rounded-full bg-emerald-50 border border-emerald-100 flex items-center justify-center text-3xl">
+                          {CATEGORY_META[trade]?.emoji}
                         </div>
                         <div>
                           <p className="text-sm font-extrabold text-slate-900">{CATEGORY_META[trade]?.label}</p>
@@ -1066,10 +1111,9 @@ export default function App() {
                     ← Back
                   </button>
                   <div className="flex items-center gap-1.5">
-                    {selectedTrade && selectedTrade !== 'All' && CATEGORY_META[selectedTrade]?.icon && (() => {
-                      const HeaderIcon = CATEGORY_META[selectedTrade].icon;
-                      return <HeaderIcon className="w-4 h-4 text-emerald-700" />;
-                    })()}
+                    {selectedTrade && selectedTrade !== 'All' && (
+                      <span className="text-base">{CATEGORY_META[selectedTrade]?.emoji}</span>
+                    )}
                     <h2 className="text-sm font-extrabold text-slate-900">
                       {selectedTrade && selectedTrade !== 'All'
                         ? CATEGORY_META[selectedTrade]?.label
@@ -1188,6 +1232,115 @@ export default function App() {
             )
           )}
 
+          {/* CUSTOMER / MY BOOKINGS (Previous & Active + Cancel) */}
+          {authRole === 'customer' && customerTab === 'bookings' && (
+            <section className="space-y-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h2 className="text-base font-extrabold text-slate-900">
+                    {lang === 'en' ? 'My Bookings' : 'मेरी बुकिंग'}
+                  </h2>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    {lang === 'en'
+                      ? 'View active and previous bookings'
+                      : 'वर्तमान और पिछली बुकिंग देखें'}
+                  </p>
+                </div>
+                <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-100 px-2.5 py-1 rounded-full">
+                  {recentBookings.length} total
+                </span>
+              </div>
+
+              {recentBookings.length === 0 ? (
+                <div className="bg-white border border-slate-100 rounded-2xl p-6 text-center space-y-2">
+                  <CalendarDays className="w-8 h-8 text-slate-300 mx-auto" />
+                  <p className="text-xs font-semibold text-slate-600">No bookings yet.</p>
+                  <button
+                    onClick={() => {
+                      setCustomerTab('explore');
+                      setSelectedTrade(null);
+                    }}
+                    className="text-xs font-bold text-emerald-700 underline underline-offset-2"
+                  >
+                    Explore services
+                  </button>
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  {recentBookings.map((b) => {
+                    const canCancel = b.status === 'pending' || b.status === 'accepted';
+                    const workerObj = workers.find((x) => x.id === b.workerId);
+                    return (
+                      <div key={b.id} className="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm space-y-3 text-xs">
+                        <div className="flex items-start justify-between gap-2">
+                          <div>
+                            <p className="text-sm font-extrabold text-slate-900">{b.name}</p>
+                            <p className="text-[11px] text-slate-500 mt-0.5">{b.trade} • {b.area}</p>
+                            <p className="text-[11px] font-semibold text-slate-700 mt-1">
+                              {b.date} • {b.slot}
+                            </p>
+                          </div>
+                          <div className="text-right shrink-0 space-y-1">
+                            <p className="text-sm font-extrabold text-emerald-700">₹{b.rate}</p>
+                            {b.status === 'pending' && <span className="inline-block text-[10px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">Pending</span>}
+                            {b.status === 'accepted' && <span className="inline-block text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">Confirmed ✓</span>}
+                            {b.status === 'completed' && <span className="inline-block text-[10px] font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full">Completed</span>}
+                            {b.status === 'rejected' && <span className="inline-block text-[10px] font-bold bg-red-100 text-red-700 px-2 py-0.5 rounded-full">Declined</span>}
+                            {b.status === 'cancelled' && <span className="inline-block text-[10px] font-bold bg-red-50 text-red-600 border border-red-200 px-2 py-0.5 rounded-full">Cancelled</span>}
+                          </div>
+                        </div>
+
+                        <div className="flex items-center justify-between text-[11px] text-slate-500 pt-2 border-t border-slate-100">
+                          <span className="inline-flex items-center gap-1">
+                            {b.paymentMethod === 'cash' ? <Banknote className="w-3.5 h-3.5" /> : <Smartphone className="w-3.5 h-3.5" />}
+                            {b.paymentMethod === 'cash' ? 'Pay Cash' : 'Pay UPI'}
+                          </span>
+                          <span>88% to worker (₹{b.workerEarns})</span>
+                        </div>
+
+                        <div className="flex gap-2 pt-1">
+                          {workerObj && b.status !== 'cancelled' && (
+                            <button
+                              onClick={() => openChat(workerObj, b.customerName || 'Household Customer')}
+                              className="flex-1 py-2 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs flex items-center justify-center gap-1 transition"
+                            >
+                              <MessageSquare className="w-3.5 h-3.5" /> Chat
+                            </button>
+                          )}
+
+                          {canCancel && (
+                            <button
+                              onClick={() => handleCancelBooking(b)}
+                              className="flex-1 py-2 rounded-xl border border-red-200 bg-white hover:bg-red-50 text-red-600 font-bold text-xs transition"
+                            >
+                              Cancel Booking
+                            </button>
+                          )}
+
+                          {b.status === 'completed' && !b.workerRated && (
+                            <button
+                              onClick={() =>
+                                setRatingTarget({
+                                  bookingId: b.id,
+                                  workerId: b.workerId,
+                                  type: 'customerToWorker',
+                                  name: b.name
+                                })
+                              }
+                              className="flex-1 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs transition"
+                            >
+                              ★ Rate Worker
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </section>
+          )}
+
           {/* WORKER DASHBOARD WITH 4-TAB BLUEPRINT */}
           {authRole === 'worker' && (
             <div className="space-y-4">
@@ -1256,6 +1409,8 @@ export default function App() {
                           </div>
                           {b.status === 'accepted' && <span className="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">Accepted ✓</span>}
                           {b.status === 'rejected' && <span className="text-[10px] font-bold bg-red-100 text-red-700 px-2 py-0.5 rounded-full">Declined</span>}
+                          {b.status === 'cancelled' && <span className="text-[10px] font-bold bg-red-50 text-red-600 px-2 py-0.5 rounded-full">Cancelled</span>}
+                          {b.status === 'completed' && <span className="text-[10px] font-bold bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full">Completed</span>}
                           {b.status === 'pending' && <span className="text-[10px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">Pending</span>}
                         </div>
 
@@ -1270,12 +1425,14 @@ export default function App() {
                           </div>
                         )}
 
-                        <button
-                          onClick={() => openChat(activeWorker, b.customerName || 'Household Customer')}
-                          className="w-full py-2 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs flex items-center justify-center gap-1.5 transition"
-                        >
-                          <MessageSquare className="w-3.5 h-3.5" /> Chat with {b.customerName || 'Customer'}
-                        </button>
+                        {b.status !== 'cancelled' && (
+                          <button
+                            onClick={() => openChat(activeWorker, b.customerName || 'Household Customer')}
+                            className="w-full py-2 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs flex items-center justify-center gap-1.5 transition"
+                          >
+                            <MessageSquare className="w-3.5 h-3.5" /> Chat with {b.customerName || 'Customer'}
+                          </button>
+                        )}
                       </div>
                     ))}
                   </div>
@@ -1565,7 +1722,7 @@ export default function App() {
                     <div key={b.id} className="flex justify-between items-center text-xs py-1.5 border-b last:border-0 border-slate-100">
                       <div>
                         <p className="font-bold text-slate-800">{b.name} ↔ {b.customerName || 'Customer'}</p>
-                        <p className="text-[11px] text-slate-400">{b.date} • {b.slot} • {b.paymentMethod?.toUpperCase()}</p>
+                        <p className="text-[11px] text-slate-400">{b.date} • {b.slot} • {b.paymentMethod?.toUpperCase()} • {b.status}</p>
                       </div>
                       <span className="font-bold text-emerald-700">₹{b.rate}</span>
                     </div>
@@ -1583,14 +1740,25 @@ export default function App() {
               <button
                 onClick={() => {
                   setRole('customer');
+                  setCustomerTab('explore');
                   setSelectedTrade(null);
                   setSearchQuery('');
                   setSelectedBatch('All');
                 }}
-                className="flex flex-col items-center justify-center py-1.5 px-4 rounded-xl text-emerald-700"
+                className={`flex flex-col items-center justify-center py-1.5 px-4 rounded-xl transition ${customerTab === 'explore' ? 'text-emerald-700 bg-emerald-50' : 'text-slate-400 hover:text-emerald-700'}`}
               >
                 <Search className="w-5 h-5" />
                 <span className="text-[10px] font-bold mt-0.5">Explore</span>
+              </button>
+              <button
+                onClick={() => setCustomerTab('bookings')}
+                className={`flex flex-col items-center justify-center py-1.5 px-4 rounded-xl transition relative ${customerTab === 'bookings' ? 'text-emerald-700 bg-emerald-50' : 'text-slate-400 hover:text-emerald-700'}`}
+              >
+                <CalendarDays className="w-5 h-5" />
+                <span className="text-[10px] font-bold mt-0.5">Bookings</span>
+                {recentBookings.some((b) => b.status === 'pending' || b.status === 'accepted') && (
+                  <span className="absolute top-1 right-3 w-2 h-2 rounded-full bg-emerald-600" />
+                )}
               </button>
               <button onClick={() => handleLogout('splash')} className="flex flex-col items-center justify-center py-1.5 px-4 rounded-xl text-slate-400 hover:text-red-600 transition">
                 <LogOut className="w-5 h-5" />
