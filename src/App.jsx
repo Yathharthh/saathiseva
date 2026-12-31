@@ -3,11 +3,12 @@ import {
   Star, MapPin, Wallet,
   CheckCircle2, Globe, Search, Clock, CalendarDays,
   Award, Users, ClipboardCheck, LayoutDashboard,
-  Briefcase, X, LogOut, 
+  Briefcase, X, LogOut,
   TrendingUp, AlertTriangle, Bell, ChevronRight,
   Check, Menu, MessageSquare, Send, Image as ImageIcon,
   Mic, Square, Play, Pause, Banknote, Smartphone,
-  Download, Share2, ShieldCheck
+  Download, Share2, ShieldCheck,
+  Hammer, Zap, Wrench, ChefHat, Sparkles, HeartHandshake, Snowflake
 } from 'lucide-react';
 
 const HardHatIcon = ({ color = '#16a34a', className = 'w-4 h-4' }) => (
@@ -217,21 +218,14 @@ const TRADES = [
 ];
 
 const CATEGORY_META = {
-  Carpenter: { emoji: "🪚", label: "Carpentry" },
-  Electrician: { emoji: "⚡", label: "Electrical" },
-  Plumber: { emoji: "🔧", label: "Plumbing" },
-  Cook: { emoji: "🍳", label: "Cooking" },
-  Cleaner: { emoji: "🧹", label: "Cleaning" },
-  Caregiver: { emoji: "👵", label: "Caregiving" },
-  "AC & Appliance": { emoji: "❄️", label: "AC Repair" }
+  Carpenter: { icon: Hammer, label: "Carpentry" },
+  Electrician: { icon: Zap, label: "Electrical" },
+  Plumber: { icon: Wrench, label: "Plumbing" },
+  Cook: { icon: ChefHat, label: "Cooking" },
+  Cleaner: { icon: Sparkles, label: "Cleaning" },
+  Caregiver: { icon: HeartHandshake, label: "Caregiving" },
+  "AC & Appliance": { icon: Snowflake, label: "AC Repair" }
 };
-
-const POPULAR_SERVICES = [
-  { title: "Deep Home Cleaning", trade: "Cleaner", price: "₹350", emoji: "🧹" },
-  { title: "Wiring & Fan Repair", trade: "Electrician", price: "₹500", emoji: "⚡" },
-  { title: "Furniture Assembly", trade: "Carpenter", price: "₹950", emoji: "🪚" },
-  { title: "AC Servicing", trade: "AC & Appliance", price: "₹600", emoji: "❄️" }
-];
 
 const BATCHES = [
   { id: 'neptune', title: 'Neptune', subtitle: 'Level 1 • Base Rate', level: 1, color: '#16a34a', pillBg: 'bg-green-600 text-white border-green-600' },
@@ -741,15 +735,14 @@ export default function App() {
             </button>
           </div>
 
-          <div className="relative z-10 text-center space-y-4 my-auto">
+          <div className="relative z-10 text-center space-y-6 my-auto">
             <img
-  src="/logo.webp"
-  alt="NailedIt Logo"
-  className="w-28 h-28 rounded-2xl object-cover mx-auto shadow-lg"
-/>
-            
+              src="/logo.webp"
+              alt="NailedIt Logo"
+              className="w-28 h-28 rounded-3xl object-cover mx-auto shadow-xl"
+            />
 
-            <div className="pt-6 space-y-3">
+            <div className="pt-4 space-y-3">
               <button
                 onClick={() => setAuthScreen('login')}
                 className="w-full bg-white text-emerald-800 hover:bg-emerald-50 font-bold py-3.5 rounded-xl text-sm shadow-lg transition active:scale-95"
@@ -952,21 +945,34 @@ export default function App() {
 
         {/* Top Header */}
         <header className="bg-emerald-800 text-white px-4 pt-5 pb-5">
-          <div className="flex items-center gap-3">
-  <img
-    src="/logo.webp"
-    alt="NailedIt Logo"
-    className="w-11 h-11 rounded-xl object-cover shadow-sm"
-  />
-  <div>
-    <p className="text-[11px] text-emerald-200 leading-none">
-      {lang === 'en' ? 'Good Afternoon' : 'नमस्कार'}
-    </p>
-    <p className="text-xs font-semibold capitalize text-emerald-100 mt-0.5">
-      {authRole}
-    </p>
-  </div>
-</div>
+          <div className="flex items-center justify-between mb-3">
+            <div className="flex items-center gap-3">
+              <img
+                src="/logo.webp"
+                alt="NailedIt Logo"
+                className="w-11 h-11 rounded-xl object-cover shadow-sm"
+              />
+              <div>
+                <p className="text-[11px] text-emerald-200 leading-none">
+                  {lang === 'en' ? 'Good Afternoon' : 'नमस्कार'}
+                </p>
+                <p className="text-xs font-semibold capitalize text-emerald-100 mt-0.5">
+                  {authRole}
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center gap-2">
+              <button onClick={() => setLang(lang === 'en' ? 'hi' : 'en')} className="text-[11px] font-bold bg-emerald-700 hover:bg-emerald-600 px-2.5 py-1 rounded-full transition">
+                {lang === 'en' ? 'हिंदी' : 'EN'}
+              </button>
+              <button onClick={() => showToast('All ITI verifications are up to date.')} className="p-1.5 rounded-full bg-emerald-700 hover:bg-emerald-600 transition" title="Notifications">
+                <Bell className="w-4 h-4" />
+              </button>
+              <button onClick={() => handleLogout('splash')} className="p-1.5 rounded-full bg-emerald-700 hover:bg-emerald-600 transition" title="Logout">
+                <LogOut className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
 
           {authRole === 'customer' && (
             <div className="space-y-2.5">
@@ -1021,6 +1027,7 @@ export default function App() {
                 <div className="grid grid-cols-2 gap-3">
                   {TRADES.filter((t) => t !== 'All').map((trade) => {
                     const count = workers.filter((w) => w.trade === trade).length;
+                    const Icon = CATEGORY_META[trade]?.icon;
                     return (
                       <button
                         key={trade}
@@ -1030,8 +1037,8 @@ export default function App() {
                         }}
                         className="bg-white border border-slate-100 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-emerald-200 transition active:scale-95 flex flex-col items-center text-center gap-2"
                       >
-                        <div className="w-14 h-14 rounded-full bg-emerald-50 border border-emerald-100 flex items-center justify-center text-3xl">
-                          {CATEGORY_META[trade]?.emoji}
+                        <div className="w-14 h-14 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700">
+                          {Icon && <Icon className="w-7 h-7 stroke-[2]" />}
                         </div>
                         <div>
                           <p className="text-sm font-extrabold text-slate-900">{CATEGORY_META[trade]?.label}</p>
@@ -1059,9 +1066,10 @@ export default function App() {
                     ← Back
                   </button>
                   <div className="flex items-center gap-1.5">
-                    {selectedTrade && selectedTrade !== 'All' && (
-                      <span className="text-base">{CATEGORY_META[selectedTrade]?.emoji}</span>
-                    )}
+                    {selectedTrade && selectedTrade !== 'All' && CATEGORY_META[selectedTrade]?.icon && (() => {
+                      const HeaderIcon = CATEGORY_META[selectedTrade].icon;
+                      return <HeaderIcon className="w-4 h-4 text-emerald-700" />;
+                    })()}
                     <h2 className="text-sm font-extrabold text-slate-900">
                       {selectedTrade && selectedTrade !== 'All'
                         ? CATEGORY_META[selectedTrade]?.label
@@ -1306,7 +1314,6 @@ export default function App() {
               {/* TAB 2: ITI CERTIFICATION & UPGRADE */}
               {workerTab === 'iti' && (
                 <div className="space-y-4">
-                  {/* State A: Slot Booking Flow */}
                   <div className="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm space-y-3">
                     <div className="flex items-center justify-between">
                       <h3 className="text-xs font-extrabold text-slate-900">Upgrade via Practical Test</h3>
@@ -1346,7 +1353,6 @@ export default function App() {
                     </div>
                   </div>
 
-                  {/* State B: Digital ITI Scorecard */}
                   <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 space-y-3">
                     <div className="flex items-center justify-between">
                       <h3 className="text-xs font-extrabold text-emerald-900">Digital ITI Scorecard</h3>
