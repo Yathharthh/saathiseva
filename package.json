@@ -8,9 +8,10 @@
     "serve": "vite preview"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.121.0",
+    "lucide-react": "latest",
     "react": "^18.0.0",
-    "react-dom": "^18.0.0",
-    "lucide-react": "latest"
+    "react-dom": "^18.0.0"
   },
   "devDependencies": {
     "vite": "^4.0.0"
