@@ -745,16 +745,9 @@ export default function App() {
             <img
   src="/logo.webp"
   alt="NailedIt Logo"
-  className="w-16 h-16 rounded-2xl object-cover mx-auto shadow-lg"
+  className="w-28 h-28 rounded-2xl object-cover mx-auto shadow-lg"
 />
-            <div>
-              <h1 className="text-4xl font-extrabold tracking-tight">NailedIt</h1>
-              <p className="text-sm text-emerald-100/90 mt-2 max-w-[260px] mx-auto leading-relaxed">
-                {lang === 'en'
-                  ? 'Finding and connecting with ITI-verified skilled professionals around you.'
-                  : 'अपने आसपास ITI-सत्यापित कुशल कामगारों से सीधे जुड़ें।'}
-              </p>
-            </div>
+            
 
             <div className="pt-6 space-y-3">
               <button
@@ -959,32 +952,21 @@ export default function App() {
 
         {/* Top Header */}
         <header className="bg-emerald-800 text-white px-4 pt-5 pb-5">
-          <div className="flex items-center justify-between mb-3">
-            <div className="flex items-center gap-2">
-              <img
-  src="/logo.webp"
-  alt="NailedIt Logo"
-  className="w-7 h-7 rounded-full object-cover"
-/>
-              <div>
-                <p className="text-[11px] text-emerald-200 leading-none">{lang === 'en' ? 'Good Afternoon' : 'नमस्कार'}</p>
-                <h1 className="text-sm font-bold tracking-tight mt-0.5">
-                  NailedIt • <span className="capitalize text-emerald-200">{authRole}</span>
-                </h1>
-              </div>
-            </div>
-            <div className="flex items-center gap-2">
-              <button onClick={() => setLang(lang === 'en' ? 'hi' : 'en')} className="text-[11px] font-bold bg-emerald-700 hover:bg-emerald-600 px-2.5 py-1 rounded-full transition">
-                {lang === 'en' ? 'हिंदी' : 'EN'}
-              </button>
-              <button onClick={() => showToast('All ITI verifications are up to date.')} className="p-1.5 rounded-full bg-emerald-700 hover:bg-emerald-600 transition" title="Notifications">
-                <Bell className="w-4 h-4" />
-              </button>
-              <button onClick={() => handleLogout('splash')} className="p-1.5 rounded-full bg-emerald-700 hover:bg-emerald-600 transition" title="Logout">
-                <LogOut className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
+          <div className="flex items-center gap-3">
+  <img
+    src="/logo.webp"
+    alt="NailedIt Logo"
+    className="w-11 h-11 rounded-xl object-cover shadow-sm"
+  />
+  <div>
+    <p className="text-[11px] text-emerald-200 leading-none">
+      {lang === 'en' ? 'Good Afternoon' : 'नमस्कार'}
+    </p>
+    <p className="text-xs font-semibold capitalize text-emerald-100 mt-0.5">
+      {authRole}
+    </p>
+  </div>
+</div>
 
           {authRole === 'customer' && (
             <div className="space-y-2.5">
