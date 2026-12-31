@@ -3,7 +3,7 @@ import {
   Star, MapPin, Wallet,
   CheckCircle2, Globe, Search, Clock, CalendarDays,
   Award, Users, ClipboardCheck, LayoutDashboard,
-  Briefcase, X, LogOut, BadgeCheck,
+  Briefcase, X, LogOut, 
   TrendingUp, AlertTriangle, Bell, ChevronRight,
   Check, Menu, MessageSquare, Send, Image as ImageIcon,
   Mic, Square, Play, Pause, Banknote, Smartphone,
@@ -742,11 +742,13 @@ export default function App() {
           </div>
 
           <div className="relative z-10 text-center space-y-4 my-auto">
-            <div className="w-16 h-16 bg-white/15 border border-white/25 rounded-2xl flex items-center justify-center mx-auto backdrop-blur-sm shadow-lg">
-              <BadgeCheck className="w-9 h-9 text-emerald-200" />
-            </div>
+            <img
+  src="/logo.webp"
+  alt="NailedIt Logo"
+  className="w-16 h-16 rounded-2xl object-cover mx-auto shadow-lg"
+/>
             <div>
-              <h1 className="text-4xl font-extrabold tracking-tight">SaathiSeva</h1>
+              <h1 className="text-4xl font-extrabold tracking-tight">NailedIt</h1>
               <p className="text-sm text-emerald-100/90 mt-2 max-w-[260px] mx-auto leading-relaxed">
                 {lang === 'en'
                   ? 'Finding and connecting with ITI-verified skilled professionals around you.'
@@ -759,7 +761,7 @@ export default function App() {
                 onClick={() => setAuthScreen('login')}
                 className="w-full bg-white text-emerald-800 hover:bg-emerald-50 font-bold py-3.5 rounded-xl text-sm shadow-lg transition active:scale-95"
               >
-                Sign up for SaathiSeva
+                Sign up for NailedIt
               </button>
               <button
                 onClick={() => setAuthScreen('login')}
@@ -959,13 +961,15 @@ export default function App() {
         <header className="bg-emerald-800 text-white px-4 pt-5 pb-5">
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-full bg-emerald-600 flex items-center justify-center">
-                <BadgeCheck className="w-4 h-4 text-emerald-100" />
-              </div>
+              <img
+  src="/logo.webp"
+  alt="NailedIt Logo"
+  className="w-7 h-7 rounded-full object-cover"
+/>
               <div>
                 <p className="text-[11px] text-emerald-200 leading-none">{lang === 'en' ? 'Good Afternoon' : 'नमस्कार'}</p>
                 <h1 className="text-sm font-bold tracking-tight mt-0.5">
-                  SaathiSeva • <span className="capitalize text-emerald-200">{authRole}</span>
+                  NailedIt • <span className="capitalize text-emerald-200">{authRole}</span>
                 </h1>
               </div>
             </div>
@@ -1540,7 +1544,7 @@ export default function App() {
             <div className="space-y-4">
               <div className="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm">
                 <h2 className="text-base font-extrabold text-slate-900">Hello, Admin</h2>
-                <p className="text-xs text-slate-500 mt-0.5">SaathiSeva Platform Overview</p>
+                <p className="text-xs text-slate-500 mt-0.5">NailedIt Platform Overview</p>
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div className="bg-emerald-800 text-white rounded-2xl p-4 shadow-sm">
