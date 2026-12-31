@@ -1057,7 +1057,7 @@ export default function App() {
           {/* CUSTOMER / EXPLORE */}
           {authRole === 'customer' && customerTab === 'explore' && (
             showCategoryGrid ? (
-              /* ── VIEW 1: Clean Category Icon Grid (Front Page) ── */
+              /* ── VIEW 1: Clean Green Category Icon Grid (Front Page) ── */
               <section className="space-y-4">
                 <div>
                   <h2 className="text-base font-extrabold text-slate-900">
@@ -1080,14 +1080,14 @@ export default function App() {
                           setSelectedTrade(trade);
                           setSelectedBatch('All');
                         }}
-                        className="bg-white border border-slate-100 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-emerald-200 transition active:scale-95 flex flex-col items-center text-center gap-2"
+                        className="bg-emerald-700 hover:bg-emerald-800 border border-emerald-800 rounded-2xl p-5 shadow-sm hover:shadow-md transition active:scale-95 flex flex-col items-center text-center gap-2"
                       >
-                        <div className="w-14 h-14 rounded-full bg-emerald-50 border border-emerald-100 flex items-center justify-center text-3xl">
+                        <div className="w-14 h-14 rounded-full bg-white/15 border border-white/25 flex items-center justify-center text-3xl">
                           {CATEGORY_META[trade]?.emoji}
                         </div>
                         <div>
-                          <p className="text-sm font-extrabold text-slate-900">{CATEGORY_META[trade]?.label}</p>
-                          <p className="text-[11px] font-semibold text-emerald-700 mt-0.5">
+                          <p className="text-sm font-extrabold text-white">{CATEGORY_META[trade]?.label}</p>
+                          <p className="text-[11px] font-semibold text-emerald-100 mt-0.5">
                             {count} {count === 1 ? 'worker' : 'workers'}
                           </p>
                         </div>
